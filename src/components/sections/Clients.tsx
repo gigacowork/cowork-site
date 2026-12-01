@@ -1,4 +1,6 @@
 import Image from "@/components/ui/Image";
+import { UPDATED_CASE_LOGOS } from "@/content/case-logos";
+import type { CaseLogo } from "@/content/cases";
 import type { CSSProperties } from "react";
 
 /**
@@ -63,36 +65,43 @@ const FEATURED_LOGOS: ClientLogo[] = [
   },
 ];
 
-/** Логотипы из кейсов: те же тёмные одноцветные SVG и прозрачный фон, что у первого ряда. */
-const caseLogo = (name: string, slug: string, width: number, height: number): ClientLogo => ({
-  name,
-  src: `/img/clients/cases/${slug}.svg`,
-  width,
-  height,
-  sizeClassName: "h-auto max-w-full object-contain",
-});
+function updatedCaseLogo(name: string, logo: CaseLogo): ClientLogo {
+  const scale = Math.min(190 / logo.width, (logo.maxHeight === 60 ? 86 : 66) / logo.height);
+
+  return {
+    name,
+    src: logo.src,
+    width: Math.round(logo.width * scale),
+    height: Math.round(logo.height * scale),
+    sizeClassName: "h-auto max-w-full object-contain",
+  };
+}
 
 const CASE_LOGOS: ClientLogo[] = [
-  caseLogo("АСП", "asp", 105, 105),
-  caseLogo("Победа", "pobeda", 82, 59),
-  caseLogo("Телефоника", "telefonika", 150, 33),
-  caseLogo("Универсал", "universal", 70, 70),
-  caseLogo("Element", "element", 210, 19),
-  caseLogo("АКС", "aks", 90, 36),
-  caseLogo("Алека", "aleka", 200, 14),
-  caseLogo("Альянс", "alliance", 135, 37),
-  caseLogo("ВМЕСТЕ", "vmeste", 150, 38),
-  caseLogo("ЛогЛаб", "loglab", 117, 46),
-  caseLogo("НВМ", "nvm", 185, 22),
-  caseLogo("Национальная юридическая коллегия", "nyuk", 105, 53),
-  caseLogo("ПЛАТО", "plato", 170, 22),
-  caseLogo("РАЗУМ", "razum", 145, 32),
-  caseLogo("СМИТ", "smit", 135, 30),
-  caseLogo("Терминал Ильинка", "terminal-ilyinka", 135, 45),
-  caseLogo("Тренд-Групп", "trend-group", 115, 95),
-  caseLogo("УралМетХим", "uralmetkhim", 67, 61),
-  caseLogo("Эволента", "evolenta", 160, 54),
-  caseLogo("Элси", "elsi", 46, 60),
+  updatedCaseLogo("АСП", UPDATED_CASE_LOGOS.asp),
+  updatedCaseLogo("Победа", UPDATED_CASE_LOGOS.pobeda),
+  updatedCaseLogo("Телефоника", UPDATED_CASE_LOGOS.telefonika),
+  updatedCaseLogo("Универсал", UPDATED_CASE_LOGOS.universal),
+  updatedCaseLogo("Element", UPDATED_CASE_LOGOS.element),
+  updatedCaseLogo("АКС", UPDATED_CASE_LOGOS.aks),
+  updatedCaseLogo("Алека", UPDATED_CASE_LOGOS.aleka),
+  updatedCaseLogo("Альянс", UPDATED_CASE_LOGOS.alliance),
+  updatedCaseLogo("ВМЕСТЕ", UPDATED_CASE_LOGOS.vmeste),
+  updatedCaseLogo("ЛогЛаб", UPDATED_CASE_LOGOS.loglab),
+  updatedCaseLogo("НВМ", UPDATED_CASE_LOGOS.nvm),
+  updatedCaseLogo("Национальная юридическая коллегия", UPDATED_CASE_LOGOS.nyuk),
+  updatedCaseLogo("ПЛАТО", UPDATED_CASE_LOGOS.plato),
+  updatedCaseLogo("РАЗУМ", UPDATED_CASE_LOGOS.razum),
+  updatedCaseLogo("СМИТ", UPDATED_CASE_LOGOS.smit),
+  updatedCaseLogo("Терминал Ильинка", UPDATED_CASE_LOGOS.terminalIlinka),
+  updatedCaseLogo("Тренд-Групп", UPDATED_CASE_LOGOS.trendGroup),
+  updatedCaseLogo("УралМетХим", UPDATED_CASE_LOGOS.uralmetkhim),
+  updatedCaseLogo("Эволента", UPDATED_CASE_LOGOS.evolenta),
+  updatedCaseLogo("Элси", UPDATED_CASE_LOGOS.elsi),
+  updatedCaseLogo("Аметист", UPDATED_CASE_LOGOS.ametist),
+  updatedCaseLogo("PERMEGI", UPDATED_CASE_LOGOS.permegi),
+  updatedCaseLogo("versta.io", UPDATED_CASE_LOGOS.versta),
+  updatedCaseLogo("FishStat", UPDATED_CASE_LOGOS.fishstat),
 ];
 
 const LOGOS = [...FEATURED_LOGOS, ...CASE_LOGOS];
@@ -247,7 +256,7 @@ function LogoItem({
         width={logo.width}
         height={logo.height}
         loading={marquee ? "eager" : undefined}
-        className={marquee ? "clients-logo-image" : logo.sizeClassName}
+        className={marquee ? "clients-logo-image company-logo-image" : logo.sizeClassName}
         style={marqueeSize}
       />
     </li>

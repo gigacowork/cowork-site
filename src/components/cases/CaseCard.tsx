@@ -59,12 +59,11 @@ function Tag({ label, icon }: { label: string; icon?: string }) {
 }
 
 /**
- * Слот логотипа фиксированной высоты 32 — логотипы разной высоты встают на
- * одну линию. Файла нет (versta.io) — в слоте название компании текстом.
+ * Обычная высота слота — 32px. Для высоких логотипов слот может быть выше.
  */
 export function LogoSlot({ study }: { study: CaseStudy }) {
   return (
-    <div className="flex h-[32px] shrink-0 items-center">
+    <div className="flex min-h-[32px] shrink-0 items-center">
       {study.logo ? (
         <>
           <Image
@@ -72,12 +71,13 @@ export function LogoSlot({ study }: { study: CaseStudy }) {
             alt={study.logoWordmark ? "" : study.company}
             width={study.logo.width}
             height={study.logo.height}
-            className={`${study.logo.className} max-h-[32px] w-auto object-contain object-left`}
+            className={`${study.logo.className} company-logo-image max-h-[32px] w-auto object-contain object-left`}
+            style={{ maxHeight: study.logo.maxHeight }}
           />
-          {study.logoWordmark ? <span className="ml-2 text-[18px] font-semibold tracking-[0.06em] text-text-primary">{study.logoWordmark}</span> : null}
+          {study.logoWordmark ? <span className="company-logo-text ml-2 text-[18px] font-semibold tracking-[0.06em]">{study.logoWordmark}</span> : null}
         </>
       ) : (
-        <span className="text-h4 font-medium text-text-primary">
+        <span className="company-logo-text text-h4 font-medium">
           {keepLegalFormWithName(study.company)}
         </span>
       )}

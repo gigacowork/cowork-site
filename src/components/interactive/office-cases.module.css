@@ -469,7 +469,7 @@
 
 .cardCompany {
   display: flex;
-  height: 29px;
+  min-height: 29px;
   align-items: center;
   margin-bottom: 18px;
   color: #171f2d;

@@ -354,15 +354,14 @@ export default function SkillPage() {
               Card / Product Preview (3832:61363) — кадр экрана редактора
               навыка. Заливки и скругления у слота нет: рамка нарисована
               в самом кадре, иначе выходит карточка в карточке. Высоту задаёт
-              сам кадр (1176×800 — два макетных слота 588×400), как в
-              `StickyScenarios` и на страницах ролей.
+              сам кадр (1336×960 при экспорте 2×).
             */}
             <img
               src={asset("/img/skills/scenario-instruction.webp")}
               alt=""
               aria-hidden
-              width={588}
-              height={400}
+              width={668}
+              height={480}
               loading="lazy"
               decoding="async"
               className="h-auto w-full drop-shadow-[0_12px_24px_#60738f33]"

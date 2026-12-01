@@ -1,4 +1,5 @@
 import { ADDITIONAL_CASES } from "./additional-cases";
+import { UPDATED_CASE_LOGOS } from "./case-logos";
 import { SEAFOOD_CASES } from "./seafood-cases";
 import { SOURCE_CASE_STORIES } from "./source-case-stories";
 
@@ -93,11 +94,12 @@ export type CaseLogo = {
   width: number;
   height: number;
   className: string;
+  maxHeight?: number;
 };
 
 /** Блок текста детальной страницы. Порядок в массиве = порядок на странице. */
 export type StoryBlock =
-  | { type: "task"; text: string }
+  | { type: "task"; text: string; titleSize?: "body" }
   | { type: "heading"; text: string }
   | { type: "subheading"; text: string }
   | { type: "text"; text: string }
@@ -107,9 +109,7 @@ export type StoryBlock =
   /** Кадр интерфейса с подписью — Article Image 5173:53988 */
   | { type: "image"; src?: string; caption: string }
   /** Цитата с кавычкой — Info Card 5173:54044 */
-  | { type: "quote"; text: string[]; author?: string; role: string }
-  /** Сноска мелким серым в конце статьи — 5173:54057 */
-  | { type: "disclaimer"; text: string };
+  | { type: "quote"; text: string[]; author?: string; role: string };
 
 export type StoryMetric = {
   /** «≥», «>», «+» — всё, что стоит перед числом */
@@ -174,7 +174,7 @@ export type CaseStudy = {
 /* ───────────────────────── общие куски текста ──────────────────────────── */
 
 /** Сноска под статьёй — одна на все кейсы (5173:54057). */
-const DISCLAIMER =
+export const CASE_DISCLAIMER =
   "Все приведённые в данном материале количественные показатели улучшения качества работы не являются гарантированными, зависят от особенностей конкретной бизнес-модели и приведены исключительно в ознакомительных целях на примере ранее реализованных проектов, не являются обещанием достижения финансовой либо иной выгоды, а также не являются соглашением об уровне услуг либо иными установленными и гарантированными клиенту условиями обслуживания.";
 
 /* ────────────────────────────── данные ─────────────────────────────────── */
@@ -255,7 +255,6 @@ const PHOSAGRO_STORY: CaseStory = {
       type: "text",
       text: "В основе успеха лежит органичное внедрение технологий искусственного интеллекта в текущие бизнес-процессы компании. Компания получила мощный инструмент повышения эффективности HR-процессов, который стал надёжным фундаментом для дальнейшего роста и развития бизнеса.",
     },
-    { type: "disclaimer", text: DISCLAIMER },
   ],
 };
 
@@ -275,7 +274,6 @@ const DIRECTUM_STORY: CaseStory = {
     description:
       "Российская IT-компания, разработчик интеллектуальных систем управления цифровыми процессами и документами.",
     automation: "Операционные задачи",
-    territorialBank: "Волго-Вятский банк\nПАО Сбербанк",
   },
   blocks: [
     { type: "heading", text: "О чём эта история" },
@@ -320,7 +318,6 @@ const DIRECTUM_STORY: CaseStory = {
       type: "text",
       text: "Отдельно в Directum отмечают, что при выборе решения ориентировались на запросы клиентов: 80% из них рассматривали внедрение только отечественной нейросети, работающей в контуре компании.",
     },
-    { type: "disclaimer", text: DISCLAIMER },
   ],
 };
 
@@ -383,7 +380,6 @@ const BI_GROUP_STORY: CaseStory = {
       type: "text",
       text: "ИИ-помощник взял на себя значительную часть взаимодействия с клиентами. В итоге компания получила инструмент, который помогает масштабировать первичную коммуникацию без потери качества и делает путь клиента до встречи с менеджером более удобным и управляемым.",
     },
-    { type: "disclaimer", text: DISCLAIMER },
   ],
 };
 
@@ -449,7 +445,6 @@ const VERSTA_STORY: CaseStory = {
       type: "text",
       text: "Для versta.io это стало способом сохранить прежний объём задач, оптимизировать работу команды и сделать сервис более устойчивым в ежедневной работе.",
     },
-    { type: "disclaimer", text: DISCLAIMER },
   ],
 };
 
@@ -478,7 +473,6 @@ const APRI_STORY: CaseStory = {
     name: "ПАО «АПРИ»",
     description: "Мультирегиональный девелопер",
     automation: "Работа с документацией",
-    territorialBank: "Уральский банк\nПАО Сбербанк",
   },
   blocks: [
     { type: "heading", text: "О чём эта история" },
@@ -522,7 +516,6 @@ const APRI_STORY: CaseStory = {
       type: "text",
       text: "Агент не принимает решения за специалиста. Приёмка и подписание документов, разбор спорных позиций и переговоры с подрядчиком остаются за сотрудниками. Агент готовит основу для решения: показывает, что было сопоставлено и где обнаружено расхождение.",
     },
-    { type: "disclaimer", text: DISCLAIMER },
   ],
 };
 
@@ -589,7 +582,6 @@ const URALMETKHIM_STORY: CaseStory = {
       type: "text",
       text: "Компания также отмечает, что перестала пропускать письма со сроками ответа, и планирует расширить использование GigaCowork на всех сотрудников.",
     },
-    { type: "disclaimer", text: DISCLAIMER },
   ],
 };
 
@@ -652,7 +644,6 @@ const AMETIST_STORY: CaseStory = {
       type: "text",
       text: "Освободившееся время можно посвятить тому, что пока не доверишь алгоритму: живому общению с компаниями и экспертами, поиску интересных тем и работе над содержанием выпусков.",
     },
-    { type: "disclaimer", text: DISCLAIMER },
   ],
 };
 
@@ -717,13 +708,7 @@ export const CASES: CaseStudy[] = [
       "ИИ-агент распознаёт вложения из писем, заполняет типовые документы и проверяет данные перед отправкой контрагентам",
     cardDescription:
       "Агент распознаёт сканы из писем, заполняет документы и проверяет данные перед отправкой.",
-    logo: {
-      src: "/img/cases/uralmetkhim-mark.svg",
-      width: 351,
-      height: 270,
-      className: "max-w-[34px]",
-    },
-    logoWordmark: "УралМетХим",
+    logo: UPDATED_CASE_LOGOS.uralmetkhim,
     tags: [
       { label: "Промышленность", icon: "factory" },
       { label: "Документооборот", icon: "document-set" },
@@ -748,12 +733,7 @@ export const CASES: CaseStudy[] = [
     metric: "90%",
     metricCaption: "соответствия авторскому замыслу по оценке автора",
     description: "ИИ-агент GigaCowork готовит сценарии еженедельной программы на «Бизнес FM Санкт-Петербург» по материалам выпуска и архиву прежних эфиров",
-    logo: {
-      src: "/img/partners/logos/ametist.svg",
-      width: 130,
-      height: 30,
-      className: "h-[30px] w-[130px]",
-    },
+    logo: UPDATED_CASE_LOGOS.ametist,
     tags: [
       { label: "ИТ и коммуникации", icon: "cpu" },
       { label: "Контент", icon: "document-set" },
@@ -826,7 +806,7 @@ export const CASES: CaseStudy[] = [
     metricCaption: "обращений анализируется без участия человека",
     description:
       "ИИ-супервайзер разбирает поток обращений, находит незавершённые диалоги, зовёт менеджера и оценивает качество ответов",
-    /* Логотипа versta.io в проекте нет — в слоте выводится название. */
+    logo: UPDATED_CASE_LOGOS.versta,
     tags: [
       { label: "Логистика", icon: "truck" },
       { label: "Клиентский сервис", icon: "thumbs-up" },

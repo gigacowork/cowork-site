@@ -149,6 +149,17 @@ export default function CareersPage() {
         </ul>
       </section>
 
+      <section aria-label="Клиенты GigaCowork" className="flex flex-col items-center pb-64">
+        <ClientLogoMarquee singleRow />
+        <Link
+          href="/special-project/"
+          className="inline-flex items-center gap-8 rounded-full px-24 py-12 text-body-m transition-colors hover:bg-action-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          Все&nbsp;кейсы
+          <Icon src="/img/icons/arrow-up-right.svg" className="size-[10px]" />
+        </Link>
+      </section>
+
       <section className="container-page flex flex-col gap-32 pb-64 md:pb-96">
         <SectionHeading kicker="Преимущества" title="Почему у нас хорошо" />
         <div className="grid gap-16 md:grid-cols-2 md:gap-24">
@@ -174,17 +185,6 @@ export default function CareersPage() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section aria-label="Клиенты GigaCowork" className="flex flex-col items-center pb-64">
-        <ClientLogoMarquee singleRow />
-        <Link
-          href="/special-project/"
-          className="inline-flex items-center gap-8 rounded-full px-24 py-12 text-body-m transition-colors hover:bg-action-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          Все&nbsp;кейсы
-          <Icon src="/img/icons/arrow-up-right.svg" className="size-[10px]" />
-        </Link>
       </section>
 
       <section id="vacancies" className={`${styles.teams} ${styles.anchor} py-64 md:py-96`}>
@@ -301,16 +301,16 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className={`${styles.cta} px-24 py-64 md:py-160`}>
+      <section className={`${styles.cta} px-16 py-64 md:py-160`}>
         <Image src={`${IMAGE_ROOT}/cta.webp`} alt="" width={1024} height={677} className={styles.ctaImage} />
-        <div className="relative mx-auto flex max-w-[588px] flex-col items-center gap-40 text-center">
+        <div className="mx-auto flex max-w-[588px] flex-col items-start gap-40">
           <div className="flex flex-col gap-32">
             <h2 className="text-h3 md:text-h2">Присоединяйтесь, если</h2>
-            <div className="flex flex-col gap-16 text-body-l">
-              <p>Хотите создавать востребованное в&nbsp;России ИИ-решение, которое уже&nbsp;работает в&nbsp;крупных компаниях</p>
-              <p>Цените скорость, прямую обратную связь и&nbsp;возможность влиять на&nbsp;продукт</p>
-              <p>Готовы отвечать за&nbsp;результат целиком, от&nbsp;идеи до&nbsp;внедрения</p>
-            </div>
+            <ul className="list-disc space-y-16 pl-24 text-body-l">
+              <li>Хотите создавать востребованное в&nbsp;России ИИ-решение, которое уже&nbsp;работает в&nbsp;крупных компаниях</li>
+              <li>Цените скорость, прямую обратную связь и&nbsp;возможность влиять на&nbsp;продукт</li>
+              <li>Готовы отвечать за&nbsp;результат целиком, от&nbsp;идеи до&nbsp;внедрения</li>
+            </ul>
           </div>
           <Button href={RECRUITMENT_MAILTO} size="lg">Отправить резюме</Button>
         </div>

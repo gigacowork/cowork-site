@@ -109,12 +109,13 @@ function ProjectCaseCard({ study }: { study: CaseStudy }) {
                 alt={study.logoWordmark ? "" : study.company}
                 width={study.logo.width}
                 height={study.logo.height}
-                className="max-h-[28px] w-auto max-w-[150px] object-contain object-left"
+                className="company-logo-image max-h-[28px] w-auto max-w-[150px] object-contain object-left"
+                style={{ maxHeight: study.logo.maxHeight }}
               />
-              {study.logoWordmark ? <span className="ml-2 text-[17px] font-semibold tracking-[0.06em]">{study.logoWordmark}</span> : null}
+              {study.logoWordmark ? <span className="company-logo-text ml-2 text-[17px] font-semibold tracking-[0.06em]">{study.logoWordmark}</span> : null}
             </>
           ) : (
-            <span>{study.company}</span>
+            <span className="company-logo-text">{study.company}</span>
           )}
         </div>
         <h3 className={styles.cardTitle}>{keepRussianShortWords(title)}</h3>

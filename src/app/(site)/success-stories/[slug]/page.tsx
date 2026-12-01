@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { keepLegalFormWithName, keepRussianShortWords } from "@/lib/typography";
+import { formatCaseQuote, keepCaseTextTogether, keepLegalFormWithName } from "@/lib/typography";
 
 import { Button } from "@/components/ui/Button";
 import { CTA_FALLBACK, CtaBackground } from "@/components/ui/CtaBackground";
@@ -10,6 +10,7 @@ import CountUp from "@/components/interactive/CountUp";
 import { LogoSlot } from "@/components/cases/CaseCard";
 import {
   CASES_WITH_STORY,
+  CASE_DISCLAIMER,
   findCase,
   type CaseStudy,
   type StoryBlock,
@@ -78,7 +79,7 @@ function Metric({ metric }: { metric: StoryMetric }) {
     <li className="flex w-full min-w-0 flex-none flex-col items-center gap-16 lg:w-auto lg:flex-1 lg:basis-0">
       <p className="flex max-w-full items-baseline justify-center whitespace-nowrap text-text-primary">
         {prefix ? <span className="mr-4 text-h3 font-normal lg:text-h2">{prefix}</span> : null}
-        <span className="text-display-l font-normal leading-none lg:text-[clamp(72px,8vw,120px)]">
+        <span className="shrink-0 text-display-l font-normal leading-none [font-variant-numeric:lining-nums_tabular-nums] lg:text-[clamp(72px,8vw,120px)]">
           {renderNumber(number)}
           {rangeEnd ? <>{rangeSeparator}{renderNumber(rangeEnd)}</> : null}
           {percent}
@@ -88,7 +89,7 @@ function Metric({ metric }: { metric: StoryMetric }) {
       <p className="w-full max-w-[307px] text-center text-body-l text-text-primary">
         {metric.label.split("\n").map((line) => (
           <span key={line} className="block">
-            {keepRussianShortWords(line)}
+            {keepCaseTextTogether(line)}
           </span>
         ))}
       </p>
@@ -109,7 +110,7 @@ function CompanyCard({ study }: { study: CaseStudy }) {
         {!study.logo || study.story?.sourceCategory ? (
           <p className="text-h3 font-medium text-text-primary">{keepLegalFormWithName(company.name)}</p>
         ) : null}
-        <p className="text-body-m text-text-secondary">{keepRussianShortWords(company.description)}</p>
+        <p className="text-body-m text-text-secondary">{keepCaseTextTogether(company.description)}</p>
       </div>
 
       {company.automation ? (
@@ -117,7 +118,7 @@ function CompanyCard({ study }: { study: CaseStudy }) {
           <p className="text-h4 font-medium text-text-primary">
             Область автоматизации
           </p>
-          <p className="text-body-l text-text-secondary">{keepRussianShortWords(company.automation)}</p>
+          <p className="text-body-l text-text-secondary">{keepCaseTextTogether(company.automation)}</p>
         </div>
       ) : null}
 
@@ -149,28 +150,30 @@ function Block({ block }: { block: StoryBlock }) {
       return (
         <div className="flex flex-col gap-12 md:gap-16">
           <h2 className="text-h3 font-medium text-text-primary md:text-h2">Задача</h2>
-          <h3 className="text-h4 font-medium text-text-primary">{keepRussianShortWords(block.text)}</h3>
+          <h3 className={`${block.titleSize === "body" ? "text-body-l" : "text-h4"} font-medium text-text-primary`}>
+            {keepCaseTextTogether(block.text)}
+          </h3>
         </div>
       );
 
     case "heading":
       return (
         <h2 className="mt-12 text-h3 font-medium text-text-primary md:mt-16 md:text-h2">
-          {keepRussianShortWords(block.text)}
+          {keepCaseTextTogether(block.text)}
         </h2>
       );
 
     case "subheading":
-      return <h3 className="text-h4 font-medium text-text-primary">{keepRussianShortWords(block.text)}</h3>;
+      return <h3 className="text-h4 font-medium text-text-primary">{keepCaseTextTogether(block.text)}</h3>;
 
     case "text":
-      return <p className="text-body-l text-text-primary">{keepRussianShortWords(block.text)}</p>;
+      return <p className="text-body-l text-text-primary">{keepCaseTextTogether(block.text)}</p>;
 
     case "richText":
       return (
         <p className="text-body-l text-text-primary">
           {block.parts.map((part, index) => (
-            <span key={index} className={part.bold ? "font-semibold" : undefined}>{keepRussianShortWords(part.text)}</span>
+            <span key={index} className={part.bold ? "font-semibold" : undefined}>{keepCaseTextTogether(part.text)}</span>
           ))}
         </p>
       );
@@ -179,7 +182,7 @@ function Block({ block }: { block: StoryBlock }) {
     case "callout":
       return (
         <div className="rounded-24 bg-bg-footer p-24 md:p-[30px]">
-          <p className="text-h4 font-medium text-text-primary">{keepRussianShortWords(block.text)}</p>
+          <p className="text-h4 font-medium text-text-primary">{keepCaseTextTogether(block.text)}</p>
         </div>
       );
 
@@ -231,21 +234,19 @@ function Block({ block }: { block: StoryBlock }) {
             className="h-[19px] w-[40px]"
           />
           <blockquote className="flex flex-col gap-16">
-            {block.text.map((paragraph) => (
-              <p key={paragraph} className="text-body-l text-text-primary">
-                {keepRussianShortWords(paragraph)}
+            {formatCaseQuote(block.text).map((paragraph, index) => (
+              <p key={index} className="text-body-l text-text-primary">
+                {keepCaseTextTogether(paragraph)}
               </p>
             ))}
           </blockquote>
           <figcaption className="flex flex-col text-body-m text-text-tertiary">
-            {block.author ? <span>{keepRussianShortWords(block.author)}</span> : null}
-            <span>{keepRussianShortWords(block.role)}</span>
+            {block.author ? <span>{keepCaseTextTogether(block.author)}</span> : null}
+            <span>{keepCaseTextTogether(block.role)}</span>
           </figcaption>
         </figure>
       );
 
-    case "disclaimer":
-      return <p className="text-body-m text-text-tertiary">{block.text}</p>;
   }
 }
 
@@ -287,9 +288,9 @@ export default async function CaseStoryPage({
             <p className="w-full text-body-m text-text-secondary">{story.sourceCategory}</p>
           ) : null}
           <h1 className="w-full text-h2 font-medium text-text-primary md:text-h1">
-            {keepRussianShortWords(story.title)}
+            {keepCaseTextTogether(story.title)}
           </h1>
-          <p className="w-full text-body-l text-text-secondary">{keepRussianShortWords(story.lead)}</p>
+          <p className="w-full text-body-l text-text-secondary">{keepCaseTextTogether(story.lead)}</p>
         </div>
       </section>
 
@@ -299,7 +300,7 @@ export default async function CaseStoryPage({
           <div className="flex flex-col gap-16 md:gap-24">
             {/* Metrics — 5160:53327 / 5173:54064 */}
             <CountUp>
-              <ul className="flex flex-col items-center gap-40 pb-48 lg:flex-row lg:justify-center lg:gap-24 lg:pb-32">
+              <ul className="flex flex-col items-center gap-40 pb-48 lg:flex-row lg:items-start lg:justify-center lg:gap-24 lg:pb-32">
                 {story.metrics.map((metric) => (
                   <Metric key={metric.label} metric={metric} />
                 ))}
@@ -312,6 +313,8 @@ export default async function CaseStoryPage({
             {story.blocks.map((block, index) => (
               <Block key={`${block.type}-${index}`} block={block} />
             ))}
+
+            <p className="text-body-m text-text-tertiary">{keepCaseTextTogether(CASE_DISCLAIMER)}</p>
 
             <div className="pt-8">
               <Button

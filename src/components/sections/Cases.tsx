@@ -87,10 +87,10 @@ function CaseCard({ study, lead = false }: { study: CaseStudy; lead?: boolean })
               alt={study.company}
               width={study.logo.width}
               height={study.logo.height}
-              className={`${study.logo.className} max-h-[32px] w-auto object-contain object-left`}
+              className={`${study.logo.className} company-logo-image max-h-[32px] w-auto object-contain object-left`}
             />
           ) : (
-            <span className="text-h4 font-medium text-text-primary">{study.company}</span>
+            <span className="company-logo-text text-h4 font-medium">{study.company}</span>
           )}
         </div>
 

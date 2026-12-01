@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="586" height="126" viewBox="0 0 586 126" role="img" aria-labelledby="title desc">
   <title id="title">СМИТ</title>
-  <desc id="desc">Цветной знак в виде четырёх кругов и белого дома, голубая надпись СМИТ. Векторный логотип на прозрачном фоне.</desc>
-  <g id="symbol">
+  <desc id="desc">Знак в виде четырёх кругов с контуром дома и надписью СМИТ.</desc>
+  <defs>
+    <mask id="house-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="126" height="126">
+      <rect width="126" height="126" fill="white"/>
+      <path d="M25 51.4 L62.1 21.2 L99.6 51.4 L99.6 103.0 H25 Z M39.2 58.3 V88.8 H85 V58.3 L62.1 39.8 Z" fill="black" fill-rule="evenodd"/>
+    </mask>
+  </defs>
+  <g id="symbol" mask="url(#house-cutout)">
     <circle cx="31.4" cy="31.2" r="31.4" fill="#384251"/>
     <circle cx="93.0" cy="31.2" r="31.4" fill="#384251"/>
     <circle cx="31.3" cy="94.6" r="31.3" fill="#384251"/>
@@ -12,8 +18,6 @@
     <path d="M62 37 L86 56 V63 H62 Z" fill="#384251"/>
     <rect x="38" y="63" width="24" height="27" fill="#384251"/>
     <rect x="62" y="63" width="24" height="27" fill="#384251"/>
-    <!-- Белый контур дома с прозрачной областью внутри. -->
-    <path d="M25 51.4 L62.1 21.2 L99.6 51.4 L99.6 103.0 H25 Z M39.2 58.3 V88.8 H85 V58.3 L62.1 39.8 Z" fill="#FFFFFF" fill-rule="evenodd"/>
   </g>
   <g id="wordmark" fill="#384251">
     <!-- С -->

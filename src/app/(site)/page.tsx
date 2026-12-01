@@ -13,7 +13,7 @@ import Cases from "@/components/sections/Cases";
 import Infrastructure from "@/components/sections/Infrastructure";
 import FinalCta from "@/components/sections/FinalCta";
 
-import HeroWithChat from "@/components/interactive/HeroWithChat";
+import Hero from "@/components/sections/Hero";
 import HorizontalScrollCards from "@/components/interactive/HorizontalScrollCards";
 import StackingCards from "@/components/interactive/StackingCards";
 import CountUp from "@/components/interactive/CountUp";
@@ -36,8 +36,8 @@ export default function Home() {
       <JsonLd data={PAGE_SEO.home.jsonLd!} />
       <SpecialProjectCapsule />
 
-      {/* 2 — Hero + анимированный чат */}
-      <HeroWithChat />
+      {/* Сценарии HeroWithChat временно скрыты. */}
+      <Hero />
 
       {/* 3 — «Не тратьте часы…» со скролл-джекингом карточек */}
       <HorizontalScrollCards>

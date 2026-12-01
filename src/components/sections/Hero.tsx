@@ -49,6 +49,21 @@ const BKG_BAND = "inset-0 md:top-0 md:bottom-auto md:h-[1200px] md:w-full";
  */
 const BKG_EDGE = "linear-gradient(to right, #ffffff 0%, #ffffff 100%)";
 
+const benefits = [
+  {
+    title: "Автономные процессы",
+    description: "Агенты действуют сами по расписанию или событию, проходят цепочки действий и передают результат на проверку команде.",
+  },
+  {
+    title: "Единая среда",
+    description: "Общее рабочее пространство для сотрудников, ИИ-агентов и корпоративных данных.",
+  },
+  {
+    title: "Непрерывное улучшение",
+    description: "Лучшие сценарии пополняют библиотеку навыков команды. Агенты следуют вашим регламентам и учитывают опыт прошлых задач, чтобы работать точнее.",
+  },
+];
+
 /*
   Раньше здесь стояла стопка слоёв с `backdrop-filter`, дававшая прогрессивное
   размытие подложки к центральной вертикали (радиусы 1.5 / 3 / 5 / 8 с
@@ -88,33 +103,18 @@ export function Hero({ chat }: HeroProps) {
         <div className={`${styles.copy} flex flex-col items-center gap-16 text-center text-text-primary md:gap-24`}>
           <h1
             id="hero-title"
-            className="max-w-[358px] text-h2 font-medium md:max-w-none md:text-h1"
+            className="max-w-[358px] text-balance text-[clamp(28px,8.2vw,36px)] leading-[1.2] font-medium tracking-[-0.02em] md:max-w-[780px] md:text-h1"
           >
-            <span className="md:hidden">
-              Платформа <br />
-              ИИ-агентов <br />
-              для&nbsp;всей компании
-            </span>
-            <span className="hidden md:inline">
-              Делегируйте работу <br />
-              ИИ-агентам
-            </span>
+            Система управления бизнесом на&nbsp;основе ИИ-агентов
           </h1>
 
-          <p className="max-w-[358px] text-body-l md:max-w-none">
-            <span className="md:hidden">
-              Делегируйте работу ИИ&nbsp;— повышайте продуктивность сотрудников и
-              ускоряйте процессы компании без&nbsp;изменения ИТ-систем
-            </span>
-            <span className="hidden md:inline">
-              Повышайте продуктивность сотрудников <br />и&nbsp;ускоряйте процессы
-              компании без&nbsp;изменения ИТ-систем
-            </span>
+          <p className="max-w-[358px] text-balance text-body-l md:max-w-[780px]">
+            Подключайте агентов к&nbsp;бизнес-процессам в&nbsp;единой среде. Они реагируют
+            на&nbsp;события в&nbsp;ваших системах, сами выполняют задачи и&nbsp;помогают принимать решения.
           </p>
         </div>
 
-        {/* Hero / CTA — только мобильный макет (1927:17366) */}
-        <div className="flex w-full max-w-[358px] flex-col items-center gap-16 md:hidden">
+        <div className={`flex w-full max-w-[358px] flex-col items-center gap-16 ${chat ? "md:hidden" : ""}`}>
           <Button
             href="/lead"
             variant="primary"
@@ -134,8 +134,16 @@ export function Hero({ chat }: HeroProps) {
           */}
         </div>
 
-        {/* PROTO / Hero Chat · Embedded 1933:85345 — только десктопный макет */}
-        {chat}
+        {chat ?? (
+          <ul className="grid w-full gap-12 md:grid-cols-3 md:gap-16">
+            {benefits.map(({ title, description }) => (
+              <li key={title} className="rounded-24 bg-white/90 p-24 text-text-primary">
+                <h2 className="text-h4">{title}</h2>
+                <p className="mt-12 text-body-m">{description}</p>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
