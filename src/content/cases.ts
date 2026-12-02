@@ -264,7 +264,7 @@ const DIRECTUM_STORY: CaseStory = {
   lead: "Directum встроил GigaChat API в систему Directum RX Intelligence, чтобы расширить возможности пользователей при работе с документами. Интеграция помогла автоматизировать создание внутренних документов, аннотаций и исходящих писем.",
   metrics: [
     {
-      value: "86",
+      value: "80",
       suffix: "%",
       label: "компаний-клиентов рассматривали\nтолько отечественное решение",
     },
@@ -754,7 +754,7 @@ export const CASES: CaseStudy[] = [
   {
     slug: "directum",
     company: "Directum",
-    metric: "86%",
+    metric: "80%",
     metricCaption: "компаний-клиентов рассматривали только отечественное решение",
     description:
       "Встроили GigaChat API в Directum RX Intelligence: система сама готовит аннотации к документам, служебные записки и драфты исходящих писем",
