@@ -26,14 +26,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-function NewsBlockView({ block }: { block: NewsBlock }) {
+function NewsBlockView({ block, preserveText }: { block: NewsBlock; preserveText?: boolean }) {
+  const text = preserveText ? block.text : keepLegalFormWithName(block.text);
+  const bodyStyle = `${preserveText ? "whitespace-pre-wrap" : "whitespace-pre-line"} text-[16px] leading-[1.6] text-text-primary md:text-[18px]`;
   if (block.kind === "heading") {
-    return <h2 className="pt-16 text-[25px] leading-[1.2] font-medium text-text-primary md:text-[36px]">{keepLegalFormWithName(block.text)}</h2>;
+    return <h2 className="pt-16 text-[25px] leading-[1.2] font-medium text-text-primary md:text-[36px]">{text}</h2>;
   }
   if (block.kind === "listItem") {
-    return <li className="ml-24 list-disc whitespace-pre-line text-[16px] leading-[1.6] text-text-primary md:text-[18px]">{keepLegalFormWithName(block.text)}</li>;
+    return <li className={`ml-24 list-disc ${bodyStyle}`}>{text}</li>;
   }
-  return <p className="whitespace-pre-line text-[16px] leading-[1.6] text-text-primary md:text-[18px]">{keepLegalFormWithName(block.text)}</p>;
+  return <p className={bodyStyle}>{text}</p>;
 }
 
 function RelatedNews({ currentSlug }: { currentSlug: string }) {
@@ -82,7 +84,7 @@ export default async function NewsPage({ params }: Props) {
         <Breadcrumbs items={[{ label: "Медиа", href: "/media/" }, { label: article.title }]} />
         <div className="container-page w-full">
           <Link href="/media/" className="mb-24 inline-block rounded-full bg-[#f1f3f5] px-12 py-4 text-[12px] text-text-secondary hover:bg-white">НОВОСТИ</Link>
-          <h1 className="max-w-[980px] text-[32px] leading-[1.2] font-medium tracking-[-0.02em] text-text-primary md:text-[48px]">{keepLegalFormWithName(article.title)}</h1>
+          <h1 className="max-w-[980px] text-[32px] leading-[1.2] font-medium tracking-[-0.02em] text-text-primary md:text-[48px]">{article.preserveText ? article.title : keepLegalFormWithName(article.title)}</h1>
         </div>
       </section>
 
@@ -90,7 +92,7 @@ export default async function NewsPage({ params }: Props) {
         <article className="max-w-[900px]">
           <p className="mb-32 text-[14px] text-text-secondary">{newsDateLabel(article.date)}</p>
           <div className="flex flex-col gap-24 md:gap-32">
-            {article.blocks.map((block, index) => <NewsBlockView key={`${index}-${block.text.slice(0, 20)}`} block={block} />)}
+            {article.blocks.map((block, index) => <NewsBlockView key={`${index}-${block.text.slice(0, 20)}`} block={block} preserveText={article.preserveText} />)}
           </div>
           {article.mediaUrl ? (
             <a className="mt-40 inline-block text-[16px] text-[#08789d] underline" href={article.mediaUrl} target="_blank" rel="noopener noreferrer">Публикация в СМИ ↗</a>

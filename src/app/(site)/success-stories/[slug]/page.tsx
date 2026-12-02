@@ -51,7 +51,7 @@ export async function generateMetadata({
   if (!study) return {};
 
   return pageMetadata({
-    title: `${study.story.company.name} — кейс GigaCowork`,
+    title: keepCaseTextTogether(study.story.title),
     description: study.story.lead,
     path: `/success-stories/${slug}/`,
   });

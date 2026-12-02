@@ -4,6 +4,7 @@ import { USE_CASES } from "@/lib/use-cases";
 import { RELEASES } from "@/content/releases";
 import { CASES_WITH_STORY } from "@/content/cases";
 import { BLOG_ARTICLES } from "@/content/blog-articles";
+import { NEWS_ARTICLES } from "@/content/news-articles";
 import { SMB_COURSE_PATH, SMB_LESSONS, smbLessonPath } from "@/content/ai-for-smb";
 import { SMB_USE_CASES, smbUseCasePath } from "@/lib/smb-use-cases";
 
@@ -98,6 +99,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     { url: url("/media/"), changeFrequency: "weekly", priority: 0.7 },
+    ...NEWS_ARTICLES.map((article) => ({
+      url: url(`/media/news/${article.slug}/`),
+      lastModified: new Date(article.date),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
     ...BLOG_ARTICLES.map((article) => ({
       url: url(`/media/blog/${article.slug}/`),
       changeFrequency: "yearly" as const,

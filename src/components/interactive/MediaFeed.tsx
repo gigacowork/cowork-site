@@ -144,7 +144,7 @@ function Card({ article, wide }: { article: Article; wide: boolean }) {
             </p>
           ) : null}
           {article.sourceLogo ? (
-            <Image {...article.sourceLogo} alt={article.source ?? ""} className="mt-8 h-[24px] w-auto max-w-[200px] shrink-0 object-contain object-left" />
+            <Image {...article.sourceLogo} alt={article.source ?? ""} className="company-logo-image mt-8 h-auto max-w-full shrink-0" />
           ) : article.source ? <span className="text-caption text-text-tertiary">{article.source}</span> : null}
         </div>
         {article.href ? <div className="absolute right-24 bottom-24 md:right-32 md:bottom-32">
@@ -202,7 +202,7 @@ export function MediaFeed({ articles }: { articles: Article[] }) {
       <div className="flex flex-col gap-40">
         <div className="grid gap-16 md:grid-cols-2 md:gap-24">
           {visible.map((article, index) => (
-            <Card key={article.title} article={article} wide={index % 3 === 2} />
+            <Card key={article.href ?? article.title} article={article} wide={index % 3 === 2} />
           ))}
         </div>
         {shown.length ? null : (

@@ -9,8 +9,9 @@ export type NewsArticle = {
   slug: string;
   date: string;
   title: string;
-  sourceUrl: string;
+  sourceUrl?: string;
   mediaUrl?: string;
+  preserveText?: boolean;
   blocks: NewsBlock[];
 };
 
