@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Icon } from "@/components/ui/Icon";
+import { Image } from "@/components/ui/Image";
 import { NEWS_ARTICLES, NEWS_ARTICLE_BY_SLUG, newsDateLabel, type NewsBlock } from "@/content/news-articles";
 import { pageMetadata } from "@/lib/site";
 import { MediaText } from "@/components/ui/MediaText";
