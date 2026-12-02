@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import { Icon } from "@/components/ui/Icon";
 import { Image } from "@/components/ui/Image";
-import { keepLegalFormWithName } from "@/lib/typography";
+import { MediaText } from "@/components/ui/MediaText";
 
 /**
  * Лента материалов на странице «Медиа» (4549:3002 / 4530:93740).
@@ -136,11 +136,15 @@ function Card({ article, wide }: { article: Article; wide: boolean }) {
         </div>
         <div className="flex min-h-0 flex-col gap-8 overflow-hidden">
           <h3 className="line-clamp-3 shrink-0 text-h4 font-medium text-text-primary">
-            {article.href ? <Link href={article.href} target={article.external ? "_blank" : undefined} rel={article.external ? "noopener noreferrer" : undefined} aria-label={article.title} title={article.title} className="after:absolute after:inset-0 focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0dace0]">{keepLegalFormWithName(article.previewTitle ?? article.title)}</Link> : keepLegalFormWithName(article.previewTitle ?? article.title)}
+            {article.href ? (
+              <Link href={article.href} target={article.external ? "_blank" : undefined} rel={article.external ? "noopener noreferrer" : undefined} aria-label={article.title} title={article.title} className="after:absolute after:inset-0 focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0dace0]">
+                <MediaText text={article.previewTitle ?? article.title} />
+              </Link>
+            ) : <MediaText text={article.previewTitle ?? article.title} />}
           </h3>
           {article.text ? (
             <p className="line-clamp-3 shrink-0 text-body-l text-text-secondary">
-              {keepLegalFormWithName(article.text)}
+              <MediaText text={article.text} />
             </p>
           ) : null}
           {article.sourceLogo ? (

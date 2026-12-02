@@ -10,7 +10,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { BLOG_ARTICLES } from "@/content/blog-articles";
 import { NEWS_ARTICLES, newsDateLabel } from "@/content/news-articles";
 import { PRESS_MENTIONS } from "@/content/press-mentions";
-import { keepLegalFormWithName } from "@/lib/typography";
+import { MediaText } from "@/components/ui/MediaText";
 
 /**
  * «Медиа» — /media
@@ -179,7 +179,7 @@ export default function MediaPage() {
                     }`}
                   >
                     <Link href={item.href} className="text-body-l text-text-primary hover:underline">
-                      {keepLegalFormWithName(item.title)}
+                      <MediaText text={item.title} />
                     </Link>
                     <p className="text-caption text-text-secondary">{item.tag}</p>
                   </li>

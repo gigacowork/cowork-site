@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { BLOG_ARTICLES, BLOG_ARTICLE_BY_SLUG, type BlogArticle, type BlogBlock } from "@/content/blog-articles";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { MediaText } from "@/components/ui/MediaText";
 import { ProductivityVisual } from "@/components/ui/ProductivityVisual";
 import { pageMetadata } from "@/lib/site";
 
@@ -46,7 +47,7 @@ function Toc({ article }: { article: BlogArticle }) {
         {headings.map((heading) => (
           <li key={heading.index}>
             <a className="text-[14px] leading-[1.2] text-text-secondary hover:text-[#0dace0]" href={`#${headingId(heading.index)}`}>
-              {heading.text}
+              <MediaText text={heading.text} />
             </a>
           </li>
         ))}
@@ -57,15 +58,15 @@ function Toc({ article }: { article: BlogArticle }) {
 
 function ArticleBlock({ block, index }: { block: BlogBlock; index: number }) {
   if (block.kind === "heading") {
-    return <h2 id={headingId(index)} className="scroll-mt-112 pt-24 text-[25px] leading-[1.2] font-medium tracking-[-0.02em] text-text-primary md:pt-0 md:text-[36px]">{block.text.replace("5 готовых сценариев", "5\u00a0готовых сценариев")}</h2>;
+    return <h2 id={headingId(index)} className="scroll-mt-112 pt-24 text-[25px] leading-[1.2] font-medium tracking-[-0.02em] text-text-primary md:pt-0 md:text-[36px]"><MediaText text={block.text.replace("5 готовых сценариев", "5\u00a0готовых сценариев")} /></h2>;
   }
   if (block.kind === "subheading") {
-    return <h3 className="text-[20px] leading-[1.25] font-medium text-text-primary md:text-[24px]">{block.text}</h3>;
+    return <h3 className="text-[20px] leading-[1.25] font-medium text-text-primary md:text-[24px]"><MediaText text={block.text} /></h3>;
   }
   if (block.kind === "listItem") {
-    return <p className="border-l-2 border-[#a6fddc] pl-16 text-[16px] leading-[1.6] text-text-primary md:text-[18px]">{block.text.replace(/^[-–•]\s+/, "")}</p>;
+    return <p className="border-l-2 border-[#a6fddc] pl-16 text-[16px] leading-[1.6] text-text-primary md:text-[18px]"><MediaText text={block.text.replace(/^[-–•]\s+/, "")} /></p>;
   }
-  return <p className="text-[16px] leading-[1.6] text-text-primary md:text-[18px]">{block.text}</p>;
+  return <p className="text-[16px] leading-[1.6] text-text-primary md:text-[18px]"><MediaText text={block.text} /></p>;
 }
 
 const PRODUCTIVITY_METRICS = [
@@ -80,7 +81,7 @@ function Metrics() {
       {PRODUCTIVITY_METRICS.map((metric) => (
         <div key={metric.value} className="flex items-center gap-16 border-t border-border-subtle py-16 first:border-t-0 md:flex-col md:gap-16 md:border-0 md:py-0">
           <strong className="w-[88px] shrink-0 text-[36px] leading-none font-medium tracking-[-0.02em] text-text-primary md:w-auto md:text-[96px] md:font-normal">{metric.value}</strong>
-          <span className="text-[14px] leading-[1.2] text-text-secondary md:text-center md:text-[16px] md:text-text-primary">{metric.label}</span>
+          <span className="text-[14px] leading-[1.2] text-text-secondary md:text-center md:text-[16px] md:text-text-primary"><MediaText text={metric.label} /></span>
         </div>
       ))}
     </div>
@@ -99,7 +100,7 @@ function ProductivityFigure() {
   return (
     <figure className="flex flex-col gap-12">
       <ProductivityVisual />
-      <figcaption className="text-[12px] text-text-tertiary">Агент собирает данные из корпоративных систем, решение подтверждает сотрудник</figcaption>
+      <figcaption className="text-[12px] text-text-tertiary"><MediaText text="Агент собирает данные из корпоративных систем, решение подтверждает сотрудник" /></figcaption>
     </figure>
   );
 }
@@ -107,20 +108,20 @@ function ProductivityFigure() {
 function ProductivityBlocks({ article }: { article: BlogArticle }) {
   return article.blocks.map((block, index) => {
     if (index === 8) {
-      return <div key={index} className="flex flex-col gap-24"><ArticleBlock block={block} index={index} /><ProductivityFigure /><blockquote className="rounded-24 bg-[#f7f8fa] p-24 text-[20px] leading-[1.2] font-medium md:p-32">Сотрудник перестает быть «диспетчером между системами» и начинает управлять результатом.</blockquote></div>;
+      return <div key={index} className="flex flex-col gap-24"><ArticleBlock block={block} index={index} /><ProductivityFigure /><blockquote className="rounded-24 bg-[#f7f8fa] p-24 text-[20px] leading-[1.2] font-medium md:p-32"><MediaText text="Сотрудник перестает быть «диспетчером между системами» и начинает управлять результатом." /></blockquote></div>;
     }
     if (index >= 9 && index <= 18) {
       if (index % 2 === 0) return null;
       const scenario = Math.floor((index - 9) / 2);
       return <section key={index} className="flex flex-col gap-24 rounded-24 bg-[#f7f8fa] p-24 md:p-32">
-        <h3 className="text-[20px] leading-[1.2] font-medium md:text-[24px]">{block.text}</h3>
-        <p className="text-[16px] leading-[1.6] md:text-[18px]">{article.blocks[index + 1].text}</p>
+        <h3 className="text-[20px] leading-[1.2] font-medium md:text-[24px]"><MediaText text={block.text} /></h3>
+        <p className="text-[16px] leading-[1.6] md:text-[18px]"><MediaText text={article.blocks[index + 1].text} /></p>
         <div className="border-t border-border-subtle pt-16 text-[16px] font-medium text-text-primary">{SCENARIO_RESULTS[scenario]}</div>
       </section>;
     }
     if (index >= 20 && index <= 25) {
       if (index !== 20) return null;
-      return <div key={index} className="grid gap-16 md:grid-cols-2">{article.blocks.slice(20, 26).map((step, stepIndex) => <div key={stepIndex} className="flex min-h-[160px] flex-col justify-start gap-[16px] rounded-24 bg-[#f7f8fa] p-24"><span className="text-[14px] text-[#0dace0]">{String(stepIndex + 1).padStart(2, "0")}</span><p className="text-[16px] leading-[1.4]">{step.text.replace(/^\d+[.)]\s*/, "")}</p></div>)}</div>;
+      return <div key={index} className="grid gap-16 md:grid-cols-2">{article.blocks.slice(20, 26).map((step, stepIndex) => <div key={stepIndex} className="flex min-h-[160px] flex-col justify-start gap-[16px] rounded-24 bg-[#f7f8fa] p-24"><span className="text-[14px] text-[#0dace0]">{String(stepIndex + 1).padStart(2, "0")}</span><p className="text-[16px] leading-[1.4]"><MediaText text={step.text.replace(/^\d+[.)]\s*/, "")} /></p></div>)}</div>;
     }
     return <ArticleBlock key={`${index}-${block.text.slice(0,20)}`} block={block} index={index} />;
   });
@@ -139,8 +140,8 @@ function PlatformOverviewBlocks({ article }: { article: BlogArticle }) {
               const [label, value] = metric.text.split(/\s+–\s+/, 2);
               return (
                 <li key={metric.text} className="flex min-h-[130px] flex-col justify-start gap-[16px] rounded-24 bg-[#f7f8fa] p-24 md:min-h-[170px]">
-                  <span className="text-[16px] leading-[1.3] text-text-primary">{label}</span>
-                  <strong className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[#08789d] md:text-[32px]">{value}</strong>
+                  <span className="text-[16px] leading-[1.3] text-text-primary"><MediaText text={label} /></span>
+                  <strong className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[#08789d] md:text-[32px]">{value ? <MediaText text={value} /> : null}</strong>
                 </li>
               );
             })}
@@ -162,13 +163,13 @@ function Related({ article }: { article: BlogArticle }) {
         <h2 id="related-heading" className="text-[25px] leading-[1.2] font-medium tracking-[-0.02em] md:text-[36px]">Читайте также</h2>
         <Link href="/media/" className="text-[14px] text-text-primary hover:underline">Все статьи блога ↗</Link>
       </div>
-      <div className="grid gap-16 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-16 md:grid-cols-3">
         {related.map((item) => (
           <Link key={item.slug} href={`/media/blog/${item.slug}/`} className="group flex min-h-[230px] flex-col justify-start gap-[24px] rounded-24 bg-[#f5f5f5] p-24 transition-colors hover:bg-[#ebf3f7] md:p-32">
             <span className="w-fit rounded-full bg-[linear-gradient(35deg,#a6fddc,#b1f1ff,#cfe7ff)] px-12 py-8 text-[14px]">Блог</span>
-            <span className="flex items-end justify-between gap-16">
-              <span className="text-[20px] leading-[1.2] font-medium text-text-primary">{item.title}</span>
-              <span aria-hidden className="flex size-40 shrink-0 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-1">↗</span>
+            <span className="flex flex-col gap-12 min-[380px]:flex-row min-[380px]:items-end min-[380px]:justify-between min-[380px]:gap-16">
+              <span className="min-w-0 text-[20px] leading-[1.2] font-medium wrap-anywhere text-text-primary"><MediaText text={item.title} /></span>
+              <span aria-hidden className="flex size-40 shrink-0 items-center justify-center self-end rounded-full bg-white transition-transform group-hover:translate-x-1">↗</span>
             </span>
           </Link>
         ))}
@@ -185,13 +186,13 @@ export default async function BlogArticlePage({ params }: Props) {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[360px] items-end overflow-hidden bg-[linear-gradient(227deg,#d4e2ff_11%,#b3ebf6_80%,#b3f6e1_102%)] px-16 pb-48 pt-120 md:min-h-[500px] md:px-0 md:pb-96 md:pt-[272px]">
+      <section className="relative isolate flex min-h-[360px] items-end overflow-hidden bg-[linear-gradient(227deg,#d4e2ff_11%,#b3ebf6_80%,#b3f6e1_102%)] pb-48 pt-120 md:min-h-[500px] md:pb-96 md:pt-[272px]">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent to-white/80" />
         <Breadcrumbs items={[{ label: "Медиа", href: "/media/" }, { label: article.title }]} />
         <div className="container-page w-full">
           <Link href="/media/" className="mb-24 inline-block rounded-full bg-[#f1f3f5] px-12 py-4 text-[12px] text-text-secondary hover:bg-white">БЛОГ</Link>
-          <h1 className="max-w-[980px] text-[32px] leading-[1.2] font-medium tracking-[-0.02em] text-text-primary md:text-[48px]">{article.title}</h1>
-          {article.heroDescription ? <p className="mt-24 max-w-[820px] text-[16px] leading-[1.4] text-text-secondary">{article.heroDescription}</p> : null}
+          <h1 className="max-w-[980px] text-[clamp(26px,8.2vw,32px)] leading-[1.2] font-medium tracking-[-0.02em] text-text-primary md:text-[48px]"><MediaText text={article.title} /></h1>
+          {article.heroDescription ? <p className="mt-24 max-w-[820px] text-[16px] leading-[1.4] text-text-secondary"><MediaText text={article.heroDescription} /></p> : null}
         </div>
       </section>
 
@@ -199,7 +200,7 @@ export default async function BlogArticlePage({ params }: Props) {
         <article className="min-w-0">
           <div className="md:hidden mb-24 text-[12px] text-text-secondary">{article.date ? `${article.date} · ` : ""}{readingLabel(readingMinutes)}</div>
           {slug === "ai-agents-productivity" ? <div className="mb-40 md:mb-64"><Metrics /></div> : null}
-          {article.intro ? <p className="mb-24 text-[16px] leading-[1.6] text-text-primary md:mb-64 md:text-[18px]">{article.intro}</p> : null}
+          {article.intro ? <p className="mb-24 text-[16px] leading-[1.6] text-text-primary md:mb-64 md:text-[18px]"><MediaText text={article.intro} /></p> : null}
           <div className="mb-40 md:hidden"><Toc article={article} /></div>
           <div className="flex flex-col gap-24 md:gap-32">
             {slug === "ai-agents-productivity" ? <ProductivityBlocks article={article} /> : slug === "gigacowork-platform-overview" ? <PlatformOverviewBlocks article={article} /> : article.blocks.map((block, index) => <ArticleBlock key={`${index}-${block.text.slice(0,20)}`} block={block} index={index} />)}

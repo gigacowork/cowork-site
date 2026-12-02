@@ -1,9 +1,10 @@
 import items from "./news-articles.json";
 
-export type NewsBlock = {
-  kind: "paragraph" | "heading" | "listItem";
-  text: string;
-};
+export type NewsBlock =
+  | { kind: "paragraph"; text: string; italic?: boolean }
+  | { kind: "heading" | "listItem"; text: string }
+  | { kind: "image"; src: string; alt: string; width: number; height: number }
+  | { kind: "quote"; text: string; speaker: string; attribution?: string; attributionFirst?: true };
 
 export type NewsArticle = {
   slug: string;

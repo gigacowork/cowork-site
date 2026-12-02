@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { formatCaseQuote, keepCaseTextTogether, keepLegalFormWithName } from "@/lib/typography";
+import { QuoteCard } from "@/components/ui/QuoteCard";
 
 import { Button } from "@/components/ui/Button";
 import { CTA_FALLBACK, CtaBackground } from "@/components/ui/CtaBackground";
@@ -221,30 +222,20 @@ function Block({ block }: { block: StoryBlock }) {
     /* Info Card 5173:54044 — цитата с кавычкой */
     case "quote":
       return (
-        <figure className="flex flex-col gap-16 rounded-24 bg-bg-footer p-24 md:gap-24 md:p-[30px]">
-          {/*
-            Кавычка — не через `Icon`: в макете она залита градиентом
-            (#00B8CA → #1CBBF3 → #9FB6F8), а маска взяла бы один цвет.
-          */}
-          <Image
-            src="/img/cases/quote.svg"
-            alt=""
-            width={40}
-            height={19}
-            className="h-[19px] w-[40px]"
-          />
-          <blockquote className="flex flex-col gap-16">
-            {formatCaseQuote(block.text).map((paragraph, index) => (
-              <p key={index} className="text-body-l text-text-primary">
-                {keepCaseTextTogether(paragraph)}
-              </p>
-            ))}
-          </blockquote>
-          <figcaption className="flex flex-col text-body-m text-text-tertiary">
-            {block.author ? <span>{keepCaseTextTogether(block.author)}</span> : null}
-            <span>{keepCaseTextTogether(block.role)}</span>
-          </figcaption>
-        </figure>
+        <QuoteCard
+          attribution={
+            <>
+              {block.author ? <span>{keepCaseTextTogether(block.author)}</span> : null}
+              <span>{keepCaseTextTogether(block.role)}</span>
+            </>
+          }
+        >
+          {formatCaseQuote(block.text).map((paragraph, index) => (
+            <p key={index} className="text-body-l text-text-primary">
+              {keepCaseTextTogether(paragraph)}
+            </p>
+          ))}
+        </QuoteCard>
       );
 
   }
