@@ -5,6 +5,10 @@ import { SOURCE_CASE_STORIES } from "./source-case-stories";
 /** Материалы из «Исходники кейсы/Тексты кейсов», ноябрь 2026. */
 const GRADIENT = "md:bg-[image:linear-gradient(68.54deg,#C5F8E5_0.95%,#DCF9FF_50.8%,#E4F5FF_101.64%)]";
 
+const [, universalMetric] = SOURCE_CASE_STORIES["universal-tenders"].metrics;
+const [, razumMetric] = SOURCE_CASE_STORIES["razum-procurement"].metrics;
+const [, trendGroupMetric] = SOURCE_CASE_STORIES["trend-group-documents"].metrics;
+
 const additionalCasesDraft: CaseStudy[] = [
   {
     slug: "aleka-group",
@@ -313,8 +317,8 @@ const additionalCasesDraft: CaseStudy[] = [
   {
     slug: "universal-tenders",
     company: "ТК «Универсал»",
-    metric: ">30%",
-    metricCaption: "сократилось количество отклоненных заявок",
+    metric: universalMetric.sourceValue,
+    metricCaption: universalMetric.label,
     description: "ИИ-агент TenderOps отслеживает закупки, разбирает документацию и помогает транспортной компании готовить заявки.",
     cardDescription: "Агент находит подходящие тендеры, проверяет риски и готовит заявки к согласованию.",
     logo: UPDATED_CASE_LOGOS.universal,
@@ -353,8 +357,8 @@ const additionalCasesDraft: CaseStudy[] = [
   {
     slug: "razum-procurement",
     company: "РАЗУМ",
-    metric: "≈3 ч",
-    metricCaption: "на подготовку одной закупки",
+    metric: razumMetric.sourceValue,
+    metricCaption: razumMetric.label,
     description: "ИИ-агент девелопера РАЗУМ сопоставляет предложения подрядчиков, проверяет цены и готовит материалы для тендерного комитета.",
     cardDescription: "Агент сравнивает предложения подрядчиков и готовит материалы для закупки.",
     logo: UPDATED_CASE_LOGOS.razum,
@@ -573,8 +577,8 @@ const additionalCasesDraft: CaseStudy[] = [
   {
     slug: "trend-group-documents",
     company: "Тренд Групп",
-    metric: "11 ч/нед",
-    metricCaption: "экономит один сотрудник на типовых задачах",
+    metric: trendGroupMetric.sourceValue,
+    metricCaption: trendGroupMetric.label,
     description: "ИИ-агенты помогают девелоперу работать с договорами, закупками и внутренними запросами сразу в нескольких подразделениях.",
     cardDescription: "Агенты помогают с договорами, закупками и типовыми запросами сотрудников.",
     logo: UPDATED_CASE_LOGOS.trendGroup,

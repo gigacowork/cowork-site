@@ -5,6 +5,7 @@ import { pageMetadata, seoMetadata } from "@/lib/site";
 import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { Kicker } from "@/components/ui/Kicker";
+import { Cases } from "@/components/sections/Cases";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Lines } from "@/components/use-cases/Lines";
 import { ScenarioStack } from "@/components/use-cases/ScenarioStack";
@@ -13,6 +14,7 @@ import { UseCaseHero } from "@/components/use-cases/UseCaseHero";
 import { UseCaseMetrics } from "@/components/use-cases/UseCaseMetrics";
 import { UseCaseProcess } from "@/components/use-cases/UseCaseProcess";
 import { UseCaseSteps } from "@/components/use-cases/UseCaseSteps";
+import { findCase } from "@/content/cases";
 import {
   DEFAULT_ORDER,
   getUseCase,
@@ -59,13 +61,14 @@ const SEO_BY_SLUG: Record<string, (typeof PAGE_SEO)[string] | undefined> = {
 export const dynamicParams = false;
 
 /** Порядок секций ниже md и от md — литералами, чтобы их увидел Tailwind. */
-const ORDER = ["order-1", "order-2", "order-3", "order-4", "order-5"];
+const ORDER = ["order-1", "order-2", "order-3", "order-4", "order-5", "order-6"];
 const MD_ORDER = [
   "md:order-1",
   "md:order-2",
   "md:order-3",
   "md:order-4",
   "md:order-5",
+  "md:order-6",
 ];
 
 export function generateStaticParams() {
@@ -101,6 +104,7 @@ export default async function UseCasePage({
   const { slug } = await params;
   const useCase = getUseCase(slug);
   if (!useCase) notFound();
+  const studies = useCase.caseSlugs?.map(findCase).filter((study) => study !== undefined);
 
   const sections: Record<UseCaseSection, React.ReactNode> = {
     metrics: useCase.metrics?.length ? (
@@ -137,6 +141,8 @@ export default async function UseCasePage({
         rowAnchorIds={slug === "salesforce" ? { 1: "meeting-action-plan" } : slug === "legal-team" ? { 1: "knowledge-base-search" } : undefined}
       />
     ) : null,
+
+    cases: studies?.length ? <Cases studies={studies} /> : null,
 
     process: useCase.process ? <UseCaseProcess {...useCase.process} /> : null,
 

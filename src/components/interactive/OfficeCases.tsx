@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, type CSSProperties } from "react";
 
-import { Image } from "@/components/ui/Image";
+import { CaseCardLogo } from "@/components/cases/CaseCardLogo";
 import { Kicker } from "@/components/ui/Kicker";
 import { asset } from "@/lib/asset";
 import { keepRussianShortWords } from "@/lib/typography";
@@ -104,13 +104,11 @@ function ProjectCaseCard({ study }: { study: CaseStudy }) {
         <div className={styles.cardCompany}>
           {study.logo ? (
             <>
-              <Image
-                src={study.logo.src}
+              <CaseCardLogo
+                logo={study.logo}
                 alt={study.logoWordmark ? "" : study.company}
-                width={study.logo.width}
-                height={study.logo.height}
-                className="company-logo-image max-h-[28px] w-auto max-w-[150px] object-contain object-left"
-                style={{ maxHeight: study.logo.maxHeight }}
+                defaultHeight={28}
+                className="max-w-[150px]"
               />
               {study.logoWordmark ? <span className="company-logo-text ml-2 text-[17px] font-semibold tracking-[0.06em]">{study.logoWordmark}</span> : null}
             </>

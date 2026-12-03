@@ -1,8 +1,10 @@
 import Link from "next/link";
 
-import Image from "@/components/ui/Image";
 import { Icon } from "@/components/ui/Icon";
+import { CaseCardLogo, cardLogoHeight } from "@/components/cases/CaseCardLogo";
+import { CaseMetricValue } from "@/components/cases/CaseMetricValue";
 import { HOME_CASES, type CaseStudy, type CaseTag } from "@/content/cases";
+import { keepCaseTextTogether } from "@/lib/typography";
 
 /**
  * Cases — «Опыт клиентов»
@@ -22,7 +24,7 @@ import { HOME_CASES, type CaseStudy, type CaseTag } from "@/content/cases";
 function Tag({ tag }: { tag: CaseTag }) {
   return (
     <li
-      className={`flex shrink-0 items-center justify-center gap-4 rounded-full bg-bg-tag py-8 ${
+      className={`flex max-w-full shrink-0 items-center justify-center gap-4 rounded-full bg-bg-tag py-8 ${
         tag.icon ? "px-8" : "px-12"
       }`}
     >
@@ -30,29 +32,37 @@ function Tag({ tag }: { tag: CaseTag }) {
       {tag.icon ? (
         <Icon
           src={`/img/icons/${tag.icon.toLowerCase()}.svg`}
-          className="size-[24px] text-icon-primary"
+          className="size-[24px] shrink-0 text-icon-primary"
         />
       ) : null}
-      <span className="text-caption whitespace-nowrap text-text-primary">{tag.label}</span>
+      <span className="text-caption text-text-primary">{keepCaseTextTogether(tag.label)}</span>
     </li>
   );
 }
 
-function CaseCard({ study, lead = false }: { study: CaseStudy; lead?: boolean }) {
+const CASE_ROW_ITEM =
+  "md:grow md:basis-[calc((100%_-_24px)/2)] lg:basis-[calc((100%_-_48px)/3)]";
+
+function CaseCard({
+  study,
+  widthClass,
+  logoSlotHeight,
+}: {
+  study: CaseStudy;
+  widthClass: string;
+  logoSlotHeight: number;
+}) {
+  const logo = study.logo;
   return (
     <li
       data-case-card
       data-case-company={study.company}
-      className={
-        lead
-          ? "min-w-0 md:flex-[486_1_0%]"
-          : "min-w-0 md:flex-[332_1_0%]"
-      }
+      className={`min-w-0 ${widthClass}`}
     >
       <article
         aria-label={`Кейс — ${study.company}`}
         className={[
-          "card-interactive relative flex h-full flex-col items-start overflow-hidden rounded-[24px] p-40",
+          "card-interactive relative flex h-full flex-col items-start overflow-hidden rounded-[24px] p-40 md:max-lg:p-24",
           "bg-[image:linear-gradient(67deg,#DAFDE4_0.95%,#E4FAFF_50.8%,#F4FBFF_101.64%)]",
           study.gradientClassName,
           /*
@@ -70,25 +80,18 @@ function CaseCard({ study, lead = false }: { study: CaseStudy; lead?: boolean })
         */}
 
         {/* Полная подпись метрики может занять несколько строк. */}
-        <div className="flex w-full shrink-0 flex-col items-start gap-12 md:min-h-[230px] xl:min-h-[180px]">
-          <p className="text-display-l w-full font-normal text-text-primary">{study.metric}</p>
-          <p className="text-body-m w-full text-text-secondary">{study.metricCaption}</p>
+        <div className="@container flex w-full shrink-0 flex-col items-start gap-12 md:min-h-[230px] xl:min-h-[180px]">
+          <CaseMetricValue value={study.metric} variant="card" />
+          <p className="text-body-m w-full text-text-secondary">{keepCaseTextTogether(study.metricCaption)}</p>
         </div>
 
         {/*
-          Logo — I1927:15620;516:222. Слот фиксированной высоты 32px, по
-          самому высокому логотипу.
+          Общий слот по высоте самого высокого логотипа выравнивает описания.
         */}
-        <div className="mt-24 flex h-[32px] shrink-0 items-center md:mt-[30px]">
+        <div className="mt-24 flex w-full shrink-0 items-center md:mt-[30px]" style={{ minHeight: logoSlotHeight }}>
           {/* Файла нет — в слоте название компании текстом. */}
-          {study.logo ? (
-            <Image
-              src={study.logo.src}
-              alt={study.company}
-              width={study.logo.width}
-              height={study.logo.height}
-              className={`${study.logo.className} company-logo-image max-h-[32px] w-auto object-contain object-left`}
-            />
+          {logo ? (
+            <CaseCardLogo logo={logo} alt={study.company} />
           ) : (
             <span className="company-logo-text text-h4 font-medium">{study.company}</span>
           )}
@@ -102,7 +105,7 @@ function CaseCard({ study, lead = false }: { study: CaseStudy; lead?: boolean })
           на чипы.
         */}
         <p className="mt-16 w-full shrink-0 text-body-l text-text-primary md:mt-[30px] md:min-h-[102px] md:text-body-m">
-          {study.description}
+          {keepCaseTextTogether(study.description)}
         </p>
 
         {/*
@@ -140,7 +143,12 @@ function CaseCard({ study, lead = false }: { study: CaseStudy; lead?: boolean })
   );
 }
 
-export function Cases() {
+export function Cases({ studies = HOME_CASES }: { studies?: readonly CaseStudy[] }) {
+  if (studies.length === 0) return null;
+
+  const logoSlotHeight = Math.max(32, ...studies.map((study) => cardLogoHeight(study.logo)));
+  const hasFeaturedRow = studies.length === 3;
+
   return (
     <section id="cases" className="bg-bg-page py-64 md:py-80">
       <div className="container-page flex flex-col items-center gap-32 md:gap-48">
@@ -176,9 +184,14 @@ export function Cases() {
           разъезжались бы по высоте, как только одно описание окажется длиннее
           других. С фиксированными 504 это было незаметно.
         */}
-        <ul className="flex w-full flex-col gap-16 md:flex-row md:gap-24">
-          {HOME_CASES.map((study, index) => (
-            <CaseCard key={study.company} study={study} lead={index === 0} />
+        <ul className="flex w-full flex-col gap-16 md:flex-row md:flex-wrap md:gap-24">
+          {studies.map((study, index) => (
+            <CaseCard
+              key={study.slug ?? study.company}
+              study={study}
+              widthClass={hasFeaturedRow ? (index === 0 ? "md:flex-[486_1_0%]" : "md:flex-[332_1_0%]") : CASE_ROW_ITEM}
+              logoSlotHeight={logoSlotHeight}
+            />
           ))}
         </ul>
       </div>

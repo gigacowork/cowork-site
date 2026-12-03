@@ -15,7 +15,7 @@ export const UPDATED_CASE_LOGOS = {
   asp: logo("asp.svg", 1388, 630, 42),
   pobeda: logo("pobeda.svg", 560, 119),
   telefonika: logo("telefonika.svg", 2034, 384),
-  universal: logo("universal.svg", 1646, 524, 38),
+  universal: { ...logo("universal-logo.svg", 792, 694, 44), cardHeight: 80, mobileCardHeight: 96 },
   element: logo("element.svg", 203, 22),
   aks: logo("aks.svg", 1112, 540, 46),
   alliance: logo("alliance.svg", 2092, 503),

@@ -95,6 +95,8 @@ export type CaseLogo = {
   height: number;
   className: string;
   maxHeight?: number;
+  cardHeight?: number;
+  mobileCardHeight?: number;
 };
 
 /** Блок текста детальной страницы. Порядок в массиве = порядок на странице. */

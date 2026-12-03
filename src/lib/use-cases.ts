@@ -72,7 +72,7 @@ export type UseCaseTag = { label: string; icon: string };
 
 /** Секции шаблона между hero и финальным CTA. */
 export type UseCaseSection =
-  "metrics" | "scenarios" | "steps" | "process" | "benefits";
+  "metrics" | "scenarios" | "steps" | "process" | "benefits" | "cases";
 
 /**
  * Порядок из большинства макетов: метрики, «Применение», «Решения»,
@@ -146,6 +146,7 @@ export type UseCase = {
   /** Короткая строка-связка под заголовком блока «Решения». */
   stepsLead?: string;
   steps: UseCaseStep[];
+  caseSlugs?: string[];
   /** Заголовок блока преимуществ. Без него секция идёт только с кикером. */
   benefitsTitle?: string;
   /**
@@ -618,7 +619,8 @@ export const USE_CASES: UseCase[] = [
     heroImage: "/img/use-cases/procurement-hero.webp",
     heroImageMobile: "/img/use-cases/procurement-hero-mob.webp",
     /* Блок преимуществ в макете стоит сразу под метриками, до «Применения». */
-    order: ["metrics", "benefits", "scenarios", "steps", "process"],
+    order: ["metrics", "benefits", "scenarios", "steps", "cases", "process"],
+    caseSlugs: ["universal-tenders", "razum-procurement", "trend-group-documents"],
     /* Заполнена только первая метрика, две другие в макете — «00». */
     metrics: [
       { value: 60, suffix: "%", caption: "меньше объем\nручной работы" },
