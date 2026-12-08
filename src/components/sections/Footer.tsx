@@ -73,7 +73,7 @@ const NAV_GROUPS: NavGroup[] = [
       */
       { label: "Документация", href: "/docs/", blank: true },
       { label: "Безопасность", href: "/trust-and-safety" },
-      { label: "Помощь и\u00A0поддержка", href: "/support" },
+      { label: "Поддержка", href: "/support" },
     ],
   },
   {

@@ -31,6 +31,7 @@ export type HowItWorksCard = {
   description: string;
   image: {
     src: string;
+    alt?: string;
     /** intrinsic size of the exported crop (== desktop size, bottom/right anchored) */
     width: number;
     height: number;
@@ -81,6 +82,21 @@ export const HOW_IT_WORKS_CARDS: HowItWorksCard[] = [
     },
     fillClassName: "md:bg-[#f3fafe]",
     contentClassName: "md:max-w-[418px]",
+  },
+  {
+    id: "subagents",
+    titleLines: ["Быстрее выполняют", "сложные задачи"],
+    description:
+      "Например, при сравнении поставщиков субагенты одновременно изучают все предложения, а мастер-агент сводит цены, сроки и условия поставки в одну таблицу.",
+    image: {
+      src: "/img/agents/subagents.svg",
+      alt: "Окно чата GigaCowork с тремя субагентами, которые сравнивают предложения поставщиков",
+      width: 660,
+      height: 440,
+      className: "w-[400px] min-[360px]:w-[450px] sm:w-[500px] lg:w-[560px] xl:w-[650px]",
+    },
+    fillClassName: "md:bg-[#e8f5fd]",
+    contentClassName: "md:max-w-[463px]",
   },
   {
     id: "result",
@@ -182,7 +198,7 @@ export function HowAgentsWork() {
               */}
               <Image
                 src={card.image.src}
-                alt={`${card.titleLines[0]} ${card.titleLines[1]}`}
+                alt={card.image.alt ?? `${card.titleLines[0]} ${card.titleLines[1]}`}
                 width={card.image.width}
                 height={card.image.height}
                 sizes="(max-width: 767px) 491px, 630px"

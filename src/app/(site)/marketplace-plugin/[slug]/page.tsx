@@ -9,7 +9,7 @@ import CatalogFiles from "../CatalogFiles";
 import PluginDetailContent from "../PluginDetailContent";
 import CatalogTypeIcon from "../CatalogTypeIcon";
 import { catalogGitUrl } from "@/lib/catalog-source";
-import { absoluteUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import styles from "../outreach.module.css";
 
 export function generateStaticParams() {
@@ -22,18 +22,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const plugin = catalog.plugins[slug as keyof typeof catalog.plugins];
-  if (plugin) return {
+  if (plugin) return pageMetadata({
     title: `${plugin.name} — GigaCowork`,
     description: plugin.description,
-    alternates: { canonical: absoluteUrl(`/marketplace-plugin/${slug}/`) },
-  };
+    path: `/marketplace-plugin/${slug}/`,
+  });
   const scenario = findPublishedScenario(slug);
   if (!scenario) return {};
-  return {
+  return pageMetadata({
     title: `${scenario.item.scenario} — GigaCowork`,
     description: scenario.item.pain,
-    alternates: { canonical: absoluteUrl(`/marketplace-plugin/${slug}/`) },
-  };
+    path: `/marketplace-plugin/${slug}/`,
+  });
 }
 
 export default async function ScenarioPage({ params }: { params: Promise<{ slug: string }> }) {

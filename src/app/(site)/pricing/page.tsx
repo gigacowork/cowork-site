@@ -49,7 +49,7 @@ export const metadata: Metadata = seoMetadata(PAGE_SEO.pricing);
 */
 const CARDS_GRADIENT =
   "bg-[linear-gradient(68.5deg,#b3f4e4_0%,#ffffff00_100%),linear-gradient(212.5deg,#d4e2ff_0%,#b3ebf6_100%)]";
-/** Карточка поставки (4087:48886) — общая для всех трёх. */
+/** Карточка поставки (4087:48886) — общая для всех вариантов. */
 const CARD_GRADIENT = "bg-[linear-gradient(242.3deg,#edf6ff_0%,#d4eeef_100%)]";
 /*
   Заливки шапок колонок (4110:23589 / 23593 / 23597). Углы пересчитаны из
@@ -86,10 +86,7 @@ type Supply = {
    * с другой пропорцией (у «ПАК» снизу шире прозрачная рамка) рисунок не
    * сплющивается.
    *
-   * Верхний край у всех трёх один и тот же — так в макете: рамки стоят на
-   * 140 / −68 от угла карточки, и отличаются только шириной. Раньше `top`
-   * подбирался каждой карточке свой, чтобы совпали нижние края рисунков; из-за
-   * этого кадры уезжали вверх и заходили на hero, а верхние края расходились.
+   * Иллюстрации выровнены по верхнему краю. Их ширина зависит от пропорций файла.
    */
   illustration: {
     src: string;
@@ -97,6 +94,7 @@ type Supply = {
     height: number;
     box: number;
     top: number;
+    mobileClassName?: string;
   };
   benefits: SupplyBenefit[];
 };
@@ -186,6 +184,38 @@ const SUPPLIES: Supply[] = [
       {
         title: "Помощь с внедрением и обучением",
         text: "100 часов консалтинга по настройке процессов и корпоративное обучение.",
+      },
+    ],
+  },
+  {
+    id: "license",
+    title: "Лицензия",
+    lead: (
+      <>
+        <p>ПО GigaCowork для&nbsp;развёртывания в&nbsp;контуре вашей компании.</p>
+        <p>Поставка без оборудования.</p>
+      </>
+    ),
+    tags: [
+      { label: "4 или 8 GPU", icon: "/img/icons/cpu.svg" },
+      { label: "Серверы клиента", icon: "/img/icons/network.svg" },
+    ],
+    illustration: {
+      src: "/img/careers/product.webp",
+      width: 964,
+      height: 600,
+      box: 310,
+      top: -68,
+      mobileClassName: "h-auto w-[46%] max-w-[200px] lg:max-w-none",
+    },
+    benefits: [
+      {
+        title: "GigaAgentic или собственная модель",
+        text: "Выберите поставку с национальной моделью GigaAgentic или без модели, чтобы подключить собственные open-source-модели.",
+      },
+      {
+        title: "Срочная или бессрочная лицензия",
+        text: "Срочная лицензия действует 12 месяцев. Для бессрочной лицензии предусмотрена техническая поддержка со второго года.",
       },
     ],
   },
@@ -507,13 +537,11 @@ export default function PricingPage() {
       >
         {/*
           Строки сетки: шапка, теги, остальное. Карточка растягивается на все
-          три через `grid-rows-subgrid`, поэтому шапка у всех трёх карточек
-          одной высоты и теги встают на один уровень, даже если подзаголовок
-          у «Облака» короче на две строки. Отбивки между строками заданы
-          отступами внутри карточки, а не зазором сетки: по макету они разные,
-          24 и 32.
+          три через `grid-rows-subgrid`, поэтому в каждой паре карточек теги
+          стоят на одном уровне. Между парами оставляем место для иллюстраций
+          второго ряда, которые выступают над верхним краем карточек.
         */}
-        <div className="container-page grid gap-16 lg:grid-cols-3 lg:grid-rows-[auto_auto_1fr] lg:gap-x-24 lg:gap-y-0">
+        <div className="container-page grid gap-16 lg:grid-cols-2 lg:gap-x-24 lg:gap-y-0 lg:[&>article:nth-child(n+3)]:mt-96">
           {SUPPLIES.map((supply) => (
             <article
               key={supply.id}
@@ -528,16 +556,12 @@ export default function PricingPage() {
                 длинный, и он сжимался в узкую колонку с дырой под кадром.
               */}
               {/*
-                48 между названием и лидом — из макета (Header 4071:15190:
-                заголовок 0…30, лид с 78). Отбивка большая не для красоты: лид
-                начинается ровно там, где кончается кадр поставки, и без неё
-                первые строки «Гибрида» и «ПАК» уходили под рисунок.
+                Отступ после названия выводит лид ниже иллюстрации на десктопе.
               */}
-              <div className="lg:flex lg:flex-col lg:gap-48">
+              <div className="lg:flex lg:flex-col lg:gap-64">
                 {/*
                   Кадр поставки. От lg он выходит из потока и висит над верхним
-                  краем карточки — так в макете (4071:15194 — absolute,
-                  140/-68), и `top` берётся из данных. Ниже lg тот же вынос
+                  краем карточки, и `top` берётся из данных. Ниже lg тот же вынос
                   вверх клал кадр на предыдущую карточку, поэтому там он
                   обтекаемый и сидит в правом верхнем углу своей карточки.
                 */}
@@ -553,7 +577,7 @@ export default function PricingPage() {
                       "--ill-box": `${supply.illustration.box}px`,
                     } as CSSProperties
                   }
-                  className="pointer-events-none float-right -mr-8 ml-12 h-[150px] w-auto object-contain lg:absolute lg:top-[var(--ill-top)] lg:left-[140px] lg:float-none lg:mr-0 lg:ml-0 lg:h-auto lg:w-[var(--ill-box)]"
+                  className={`pointer-events-none float-right -mr-8 ml-12 object-contain lg:absolute lg:top-[var(--ill-top)] lg:right-16 lg:float-none lg:mr-0 lg:ml-0 lg:h-auto lg:w-[var(--ill-box)] ${supply.illustration.mobileClassName ?? "h-[150px] w-auto"}`}
                 />
                 <h2 className="text-h3 font-medium text-text-primary">
                   {supply.title}

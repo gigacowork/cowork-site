@@ -27,7 +27,7 @@
   top: 0;
   width: 100%;
   height: 640px;
-  background-image: url("/cowork-site/agents-new-year/figma/desktop/imgHeroGiftBoxPhoto1.webp");
+  background-image: url("/agents-new-year/figma/desktop/imgHeroGiftBoxPhoto1.webp");
   background-size: 119.71% auto;
   background-position: left 0 top -22px;
   background-repeat: no-repeat;
@@ -121,10 +121,12 @@
   scroll-margin-top: 40px;
   padding: 56px 40px 24px;
 }
+.agentSection + .agentSection { padding-top: 80px; }
 .intro { display: flex; gap: 64px; align-items: flex-start; }
 .agentSection:nth-child(even) .intro { flex-direction: row-reverse; }
-.agentImage { display: block; flex: 0 0 496px; width: 496px; height: 496px; border-radius: 32px; overflow: hidden; }
-.agentImage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.agentImage { display: block; flex: 0 0 496px; width: 496px; height: 452px; border-radius: 32px; overflow: hidden; }
+.agentSection:nth-child(odd) .agentImage { margin-left: 20px; }
+.agentImage img { display: block; width: 100%; height: 496px; object-fit: contain; }
 .agentSection:nth-child(even) .agentImage img { transform: scaleX(-1); }
 .agentContent { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .kicker {
@@ -142,21 +144,19 @@
 .kicker img { display: block; width: 16px; height: 16px; }
 .agentContent h2 { margin: 0; font-size: 44px; font-weight: 500; line-height: 50px; letter-spacing: -.44px; }
 .summary { margin: 0; color: var(--secondary); font-size: 24px; line-height: 32px; }
-.io { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; border-top: 1px solid var(--track); border-bottom: 1px solid var(--track); padding: 20px 0; }
-.io div { min-width: 0; }
-.io span { display: block; margin-bottom: 6px; color: var(--secondary); font-size: 13px; font-weight: 500; }
-.io p { margin: 0; font-size: 16px; line-height: 23px; }
 .profile {
   display: flex;
   align-items: center;
   gap: 16px;
   width: 100%;
+  min-height: 120px;
   border: 1px solid var(--track);
   border-radius: 24px;
-  padding: 16px 20px;
+  padding: 24px 28px;
   background: #fff;
 }
-.profileHead { display: flex; align-items: center; gap: 16px; min-width: 0; margin-right: auto; }
+.profileHead { display: flex; align-items: center; flex: 1 1 auto; gap: 16px; min-width: 0; }
+.profileHead div { min-width: 0; }
 .fileIcon {
   display: flex;
   align-items: center;
@@ -170,10 +170,10 @@
   font-size: 13px;
   font-weight: 500;
 }
-.profileHead strong, .profileHead span:not(.fileIcon) { display: block; white-space: nowrap; }
+.profileHead strong, .profileHead span:not(.fileIcon) { display: block; }
 .profileHead strong { font-size: 16px; font-weight: 500; }
 .profileHead div span { color: var(--secondary); font-size: 14px; }
-.profileDesktopActions, .skillActions { display: flex; align-items: center; gap: 16px; }
+.profileDesktopActions, .skillActions { display: flex; align-items: center; flex: none; gap: 16px; }
 .copyButton {
   display: inline-flex;
   align-items: center;
@@ -189,19 +189,20 @@
   white-space: nowrap;
 }
 .profileDesktopActions a, .skillActions a { color: var(--secondary); font-size: 15px; text-decoration: underline; white-space: nowrap; }
-.shareButton, .mobileSkillCopy { display: none; }
-.skills { margin-top: 36px; }
+.shareButton, .mobileActions { display: none; }
+.skills { margin-top: 24px; }
 .skills h3 { margin: 0 0 20px; font-size: 28px; font-weight: 500; line-height: 34px; }
 .skillGrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.twoSkillGrid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 .skillCard {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-height: 231px;
+  min-height: 255px;
   border: 1px solid var(--track);
   border-radius: 24px;
-  padding: 24px;
+  padding: 30px;
   background: #fff;
 }
 .skillMeta { display: flex; justify-content: space-between; align-items: flex-start; color: var(--secondary); font-size: 13px; font-weight: 500; }
@@ -218,7 +219,9 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url("/cowork-site/agents-new-year/figma/desktop/imgMagGlow1.svg") center/cover no-repeat;
+  background: url("/agents-new-year/figma/desktop/imgMagGlow1.svg") center/cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent);
 }
 .finalCard {
   display: flex;
@@ -237,7 +240,7 @@
 .finalCard h2 { margin: 0; font-size: 48px; font-weight: 500; line-height: 54px; letter-spacing: -.48px; }
 .finalCard p { margin: 0; color: var(--secondary); font-size: 19px; line-height: 28px; }
 .finalActions { gap: 16px; }
-.backToTop { color: var(--secondary); font-size: 15px; text-decoration: underline !important; }
+.backToTop { display: block; width: max-content; margin: 32px auto 0; color: var(--secondary); font-size: 15px; text-decoration: underline !important; }
 .footer {
   display: flex;
   align-items: center;
@@ -262,7 +265,9 @@
   .desktopNav .navChips::-webkit-scrollbar { display: none; }
   .hero h1 { max-width: 55%; font-size: 48px; line-height: 53px; }
   .desktopHeroText { width: 50%; }
-  .agentImage { flex-basis: 42vw; width: 42vw; height: 42vw; }
+  .agentImage { flex-basis: 42vw; width: 42vw; height: 38.5vw; }
+  .agentSection:nth-child(odd) .agentImage { margin-left: 12px; }
+  .agentImage img { height: 42vw; }
   .intro { gap: 36px; }
   .agentContent h2 { font-size: 36px; line-height: 42px; }
   .summary { font-size: 20px; line-height: 28px; }
@@ -306,7 +311,7 @@
     width: 1035px;
     height: 518px;
     transform: rotate(6.18deg);
-    background: url("/cowork-site/agents-new-year/figma/mobile/imgHeroGiftBoxPhoto1.webp") center / cover no-repeat;
+    background: url("/agents-new-year/figma/mobile/imgHeroGiftBoxPhoto1.webp") center / cover no-repeat;
     pointer-events: none;
   }
   .hero::after {
@@ -354,54 +359,58 @@
   .mobileFloatingNav .navChips { justify-content: center; }
   .mobileFloatingNav .navChip { background: rgba(255,255,255,.72); }
   .agentSection { scroll-margin-top: 144px; padding: 48px 20px 8px; }
+  .agentSection + .agentSection { padding-top: 60px; }
   .agentSection:first-child { padding-top: 18px; }
   .intro { display: flex; flex-direction: column; gap: 18px; }
   .agentSection:nth-child(even) .intro { flex-direction: column; }
   .agentImage { flex: none; width: 100%; height: auto; aspect-ratio: 1; border-radius: 24px; }
+  .agentSection:nth-child(odd) .agentImage { margin-left: 0; }
   .agentImage img { width: 100%; height: 100%; }
   .agentContent { display: contents; }
   .kicker { gap: 6px; padding: 6px 12px 6px 10px; font-size: 12px; line-height: 14px; }
   .kicker img { width: 14px; height: 14px; }
   .agentContent h2 { font-size: 28px; line-height: 32px; letter-spacing: 0; }
   .summary { font-size: 19px; line-height: 26px; }
-  .io { display: flex; flex-direction: column; gap: 14px; padding: 16px 0; }
-  .io span { margin-bottom: 4px; font-size: 12px; }
-  .io p { font-size: 15px; line-height: 22px; }
-  .profile { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; }
+  .profile { flex-direction: column; align-items: stretch; gap: 18px; min-height: 0; padding: 22px; }
   .profileHead { gap: 12px; }
   .fileIcon { width: 40px; height: 40px; font-size: 12px; }
   .profileHead strong { font-size: 15px; }
   .profileHead div span { font-size: 13px; }
   .profileDesktopActions { display: none; }
+  .mobileActions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px; width: 100%; }
+  .mobileActions .copyButton { width: 100%; min-width: 0; min-height: 48px; padding: 8px; font-size: 13px; line-height: 16px; white-space: normal; }
   .shareButton {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     width: 100%;
+    min-width: 0;
     min-height: 48px;
     border: 0;
     border-radius: 999px;
-    padding: 13px 16px;
+    padding: 8px 6px;
     background: var(--teal);
     color: #fff;
-    font: 500 15px/20px "SB Sans Text", sans-serif;
+    font: 500 13px/16px "SB Sans Text", sans-serif;
     cursor: pointer;
   }
-  .shareButton img { width: 18px; height: 18px; }
+  .shareButton img { flex: none; width: 18px; height: 18px; }
   .skills { margin-top: 18px; }
   .skills h3 { margin-bottom: 18px; font-size: 22px; line-height: 27px; }
   .skillGrid { display: flex; flex-direction: column; gap: 12px; }
-  .skillCard { gap: 8px; min-height: 0; padding: 18px; }
+  .skillCard { gap: 12px; min-height: 0; padding: 22px; }
   .skillMeta { font-size: 12px; }
   .mdBadge { display: none; }
   .skillCard h4 { font-size: 18px; line-height: 24px; }
   .skillCard p { font-size: 14px; line-height: 20px; }
   .skillActions { display: none; }
-  .mobileSkillCopy { display: block; position: absolute; inset: 0; }
-  .mobileSkillCopy .copyButton { width: 100%; height: 100%; opacity: 0; }
   .final { padding: 64px 16px 56px; }
-  .final::before { background-image: url("/cowork-site/agents-new-year/figma/mobile/imgMagGlow1.svg"); }
+  .final::before {
+    background-image: url("/agents-new-year/figma/mobile/imgMagGlow1.svg");
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+  }
   .finalCard { gap: 20px; border-radius: 28px; padding: 36px 20px 32px; }
   .finalCard h2 { font-size: 28px; line-height: 32px; letter-spacing: 0; }
   .finalCard p { font-size: 15px; line-height: 22px; }
@@ -418,3 +427,4 @@
   .hero h1 { font-size: 27px; line-height: 31px; }
   .hero::before { left: -430px; }
 }
+

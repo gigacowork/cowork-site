@@ -76,12 +76,13 @@ export type UseCaseSection =
 
 /**
  * Порядок из большинства макетов: метрики, «Применение», «Решения»,
- * «Как это работает», «Преимущества».
+ * «Опыт клиентов», «Как это работает», «Преимущества».
  */
 export const DEFAULT_ORDER: UseCaseSection[] = [
   "metrics",
   "scenarios",
   "steps",
+  "cases",
   "process",
   "benefits",
 ];
@@ -244,6 +245,7 @@ export const USE_CASES: UseCase[] = [
     slug: "ceo",
     navLabel: "Управленческие решения",
     cardId: "leader",
+    caseSlugs: ["terminal-ilinka-operations", "elsi-project-management", "element-development-analytics"],
     /*
       Тексты — из файла «Управление.docx» (редакция от 21.08.2026), перенесены
       дословно. Отступления помечены ниже по месту.
@@ -379,10 +381,11 @@ export const USE_CASES: UseCase[] = [
     slug: "finance",
     navLabel: "Финансы",
     /* В макете (2484:31045) «Применение» идёт перед метриками. */
-    order: ["scenarios", "metrics", "steps", "process", "benefits"],
+    order: ["scenarios", "metrics", "steps", "cases", "process", "benefits"],
     /* В мобильном макете метрики стоят над «Применением», в десктопном — под. */
-    orderMobile: ["metrics", "scenarios", "steps", "process", "benefits"],
+    orderMobile: ["metrics", "scenarios", "steps", "cases", "process", "benefits"],
     cardId: "finance",
+    caseSlugs: ["ocean-financial-deal", "plato-development", "vmeste-development"],
     /* Тексты дословно из макета Finance / Desktop (2484:31045) и блока
        «Применение» (2787:16125). */
     title: "ИИ-агенты\nдля\u00A0отдела финансов",
@@ -487,6 +490,7 @@ export const USE_CASES: UseCase[] = [
     ctaBackground: "slab",
     navLabel: "Продажи",
     cardId: "commercial",
+    caseSlugs: ["element-development-analytics", "aleka-group", "telefonika-sales-analytics"],
     /* Тексты — из макета Sales / Desktop (2943:36651), дословно. */
     title: "ИИ-агенты\nдля\u00A0отдела продаж",
     intro: [
@@ -726,6 +730,7 @@ export const USE_CASES: UseCase[] = [
     slug: "legal-team",
     navLabel: "Юристы",
     cardId: "legal",
+    caseSlugs: ["loglab-logistics-documents", "national-legal-college"],
     /* Тексты — из макета Lawyers / Desktop (2745:15355), дословно. */
     title: "ИИ-агенты\nдля\u00A0юристов",
     intro: [
@@ -853,6 +858,7 @@ export const USE_CASES: UseCase[] = [
     ctaBackground: "slab",
     navLabel: "HR и\u00A0кадры",
     cardId: "hr",
+    caseSlugs: ["phosagro", "permegi-marketplaces"],
     title: "ИИ-агенты для HR",
     intro: [
       "Автоматизируйте найм и\u00A0HR-коммуникации с\u00A0помощью ИИ.",
@@ -965,6 +971,7 @@ export const USE_CASES: UseCase[] = [
     ctaBackground: "slab",
     navLabel: "Бухгалтерия",
     cardId: "accounting",
+    caseSlugs: ["plato-development", "apri"],
     /* Тексты — из макета Accounting / Desktop (2672:11839), дословно. */
     title: "ИИ-агенты\nдля\u00A0бухгалтерии",
     intro: [

@@ -36,4 +36,5 @@ export const UPDATED_CASE_LOGOS = {
   razum: logo("razum.svg", 1025, 221),
   smit: logo("smit.svg", 586, 126),
   uralmetkhim: logo("uralmetkhim.svg", 333, 305, 60),
+  uvelka: logo("uvelka.svg", 934, 127),
 };

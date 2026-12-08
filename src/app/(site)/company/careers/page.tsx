@@ -156,7 +156,7 @@ export default function CareersPage() {
           className="inline-flex items-center gap-8 rounded-full px-24 py-12 text-body-m transition-colors hover:bg-action-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           Все&nbsp;кейсы
-          <Icon src="/img/icons/arrow-up-right.svg" className="size-[10px]" />
+          <Icon src="/img/icons/arrow-next.svg" className="size-[16px]" />
         </Link>
       </section>
 

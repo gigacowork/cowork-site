@@ -4,12 +4,15 @@ import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({
-  title: "ИТ-аккредитация — GigaCowork",
-  description:
-    "Сведения об ООО «Салют для Бизнеса»: организация, программное обеспечение, ориентировочная стоимость и разработка.",
-  path: "/it_accreditation/",
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "ИТ-аккредитация — GigaCowork",
+    description:
+      "Сведения об ООО «Салют для Бизнеса»: организация, программное обеспечение, ориентировочная стоимость и разработка.",
+    path: "/it_accreditation/",
+  }),
+  robots: { index: false, follow: true },
+};
 
 const SECTIONS = [
   { id: "org", label: "Организация" },

@@ -1,71 +1,60 @@
 export type Agent = {
-  id: string; short: string; name: string; summary: string; input: string; result: string;
-  icon: string; image: string;
-  skills: { name: string; description: string; file: string }[];
+  id: string; short: string; name: string; summary: string;
+  icon: string; image: string; profile?: string;
+  skills: { name: string; description: string; file: string; bundle?: string }[];
 };
 
 export const agents: Agent[] = [
   {
-    id: "finance", short: "Финансы", name: "Финансовый директор", icon: "Finance", image: "FinanceDirectorDarkChocolate",
-    summary: "Проанализирует P&L и юнит-экономику, оценит маржинальность, ликвидность и долговую нагрузку",
-    input: "P&L, баланс, ОДДС или таблица с финансовыми показателями",
-    result: "Оценка состояния, ключевые отклонения и первоочередные действия",
+    id: "finance", short: "Финансы", name: "Финансовый директор", icon: "Finance", image: "FinanceDirectorDarkChocolate", profile: "finance.md",
+    summary: "Проанализирует P&L, посчитает юнит-экономику, оценит маржинальность, рентабельность, ликвидность и долговую нагрузку",
     skills: [
-      { name: "Финансовая диагностика", description: "Проверить P&L, маржу, ликвидность и долговую нагрузку.", file: "financial-diagnostics" },
-      { name: "План-фактный анализ", description: "Найти отклонения от бюджета и их причины.", file: "plan-variance-analysis" },
+      { name: "Анализ P&L", description: "Разбор отчёта о прибылях и убытках: маржинальность, EBITDA, тренды по периодам, аномалии и рекомендации.", file: "finance-pnl.md" },
+      { name: "Расчёт юнит-экономики", description: "Расчёт CAC, LTV, LTV/CAC, payback period и маржинальности единицы.", file: "finance-unit-economics.md" },
+      { name: "Анализ финансового состояния", description: "Коэффициенты ликвидности, долговая нагрузка и комплексная оценка.", file: "finance-health.md" },
     ],
   },
   {
-    id: "hr", short: "HR", name: "HR-директор", icon: "Hr", image: "HrDirectorMilkChocolate",
-    summary: "Оценит резюме кандидатов и эффективность HR-процессов",
-    input: "Резюме, профиль вакансии и критерии отбора",
-    result: "Короткий список кандидатов с аргументами и вопросами для интервью",
+    id: "hr", short: "HR", name: "HR-директор", icon: "Hr", image: "HrDirectorMilkChocolate", profile: "hr.md",
+    summary: "Оценит резюме кандидатов и проанализирует эффективность HR-процессов компании",
     skills: [
-      { name: "Анализ резюме", description: "Сравнить кандидатов с требованиями и подготовить вопросы.", file: "resume-screening" },
-      { name: "Описание вакансии", description: "Собрать ясное и полное описание новой роли.", file: "job-description" },
+      { name: "Оценка резюме", description: "Соответствие кандидата позиции, сильные стороны и рекомендации.", file: "hr-resume-review.md" },
+      { name: "Анализ HR-процессов", description: "Анализ метрик рекрутинга, адаптации и удержания.", file: "hr-process-analysis.md" },
     ],
   },
   {
-    id: "marketing", short: "Маркетинг", name: "Директор по маркетингу", icon: "Marketing", image: "MarketingDirectorDarkChocolate",
-    summary: "Проведет конкурентный анализ и составит маркетинговый бюджет",
-    input: "Ссылки на конкурентов, показатели каналов и бюджет",
-    result: "Карта конкурентов, выводы по каналам и план действий",
+    id: "marketing", short: "Маркетинг", name: "Маркетинговый директор", icon: "Marketing", image: "MarketingDirectorDarkChocolate", profile: "marketing.md",
+    summary: "Проведёт конкурентный анализ рынка и составит маркетинговый бюджет на год",
     skills: [
-      { name: "Анализ конкурентов", description: "Сравнить предложения и найти точки отличия.", file: "competitor-analysis" },
-      { name: "Аналитика каналов", description: "Понять, какие каналы дают результат.", file: "channel-analytics" },
-      { name: "Распределение бюджета", description: "Разложить маркетинговый бюджет по каналам.", file: "traffic-planning" },
+      { name: "Конкурентный анализ", description: "Профили конкурентов, сравнительная таблица, SWOT и приоритетные действия.", file: "marketing-competitive-analysis.md" },
+      { name: "Маркетинговый бюджет на год", description: "Бюджет по каналам и кварталам, KPI, резерв и три сценария.", file: "marketing-annual-budget.md" },
     ],
   },
   {
-    id: "sales", short: "Продажи", name: "Коммерческий директор", icon: "Sales", image: "CommercialDirectorMilkChocolate",
-    summary: "Проанализирует воронку продаж, подготовит коммерческие предложения и отчет по сделкам",
-    input: "Выгрузка CRM, этапы сделок и план продаж",
-    result: "Слабые места воронки, прогноз и действия для команды",
+    id: "sales", short: "Продажи", name: "Коммерческий директор", icon: "Sales", image: "CommercialDirectorMilkChocolate", profile: "sales.md",
+    summary: "Проанализирует воронку продаж, подготовит коммерческие предложения и соберёт отчёт по сделкам",
     skills: [
-      { name: "Анализ воронки", description: "Найти этапы, на которых теряются сделки.", file: "funnel-analysis" },
-      { name: "Прогноз продаж", description: "Оценить будущую выручку по текущим сделкам.", file: "sales-forecasting" },
-      { name: "Отчет по продажам", description: "Собрать наглядную сводку для руководителя.", file: "interactive-sales-report" },
+      { name: "Анализ воронки продаж", description: "Конверсии между этапами, узкое место, пробелы и аномалии.", file: "sales-funnel-analysis.md" },
+      { name: "Подготовка коммерческих предложений", description: "Структура КП, параметры клиента и продукта, цены, условия и срок действия.", file: "sales-commercial-proposal.md" },
+      { name: "Отчёт по сделкам", description: "Классификация сделок, сумма пайплайна и краткий вывод.", file: "sales-deals-report.md" },
     ],
   },
   {
-    id: "legal", short: "Юрист", name: "Главный юрист", icon: "Legal", image: "GeneralCounselDarkChocolate",
-    summary: "Сравнит версии договоров и документов, оценит NDA",
-    input: "Две версии договора или текст NDA",
-    result: "Список изменений и рисков с привязкой к пунктам",
+    id: "legal", short: "Юрист", name: "Главный юрист", icon: "Legal", image: "GeneralCounselDarkChocolate", profile: "legal.md",
+    summary: "Сверит версии договоров и проведёт экспресс-оценку NDA",
     skills: [
-      { name: "Сравнение версий договора", description: "Увидеть смысловые изменения между редакциями.", file: "contract-version-diff" },
-      { name: "Экспресс-оценка NDA", description: "Быстро отметить типичные риски соглашения.", file: "nda-express-review" },
+      { name: "Сверка версий договоров", description: "Редакционные и существенные изменения двух версий, юридические риски и карточка анализа.", file: "legal-contract-version-diff.md" },
+      { name: "Экспресс-оценка NDA", description: "Быстрая сортировка NDA по уровню риска и конкретные правки.", file: "legal-nda-express-review.md" },
     ],
   },
   {
-    id: "procurement", short: "Закупки", name: "Руководитель отдела закупок", icon: "Procurement", image: "HeadOfProcurementMilkChocolate",
-    summary: "Найдет поставщиков, проверит комплектность ТКП и подготовит пояснительную записку",
-    input: "Техническое задание, предложения и критерии закупки",
-    result: "Сравнение вариантов, пробелы в ТКП и обоснование",
+    id: "procurement", short: "Закупки", name: "Руководитель отдела закупок", icon: "Procurement", image: "HeadOfProcurementMilkChocolate", profile: "procurement.md",
+    summary: "Найдёт поставщиков, проверит комплектность ТКП и подготовит пояснительную записку",
     skills: [
-      { name: "Поиск поставщиков", description: "Составить список потенциальных партнеров.", file: "supplier-search" },
-      { name: "Проверка ТКП", description: "Найти недостающие сведения в предложениях.", file: "tkp-completeness-check" },
-      { name: "Пояснительная записка", description: "Подготовить аргументы для выбора поставщика.", file: "explanatory-note" },
+      { name: "Поиск поставщиков", description: "Поиск и формирование списка поставщиков оборудования для закупочной процедуры.", file: "procurement-supplier-search/SKILL.md", bundle: "procurement-supplier-search.zip" },
+      { name: "Отправка приглашений", description: "Подготовка приглашений поставщикам из подтверждённого списка.", file: "procurement-supplier-invitations/SKILL.md", bundle: "procurement-supplier-invitations.zip" },
+      { name: "Проверка комплектности ТКП", description: "Проверка обязательных атрибутов предложений и подготовка дозапросов.", file: "procurement-tkp-completeness-check/SKILL.md", bundle: "procurement-tkp-completeness-check.zip" },
+      { name: "Формирование пояснительной записки", description: "Проект записки по итогам анализа предложений для выбора поставщика.", file: "procurement-explanatory-note/SKILL.md", bundle: "procurement-explanatory-note.zip" },
     ],
   },
 ];

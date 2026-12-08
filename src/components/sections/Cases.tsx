@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/Icon";
 import { CaseCardLogo, cardLogoHeight } from "@/components/cases/CaseCardLogo";
 import { CaseMetricValue } from "@/components/cases/CaseMetricValue";
 import { HOME_CASES, type CaseStudy, type CaseTag } from "@/content/cases";
-import { keepCaseTextTogether } from "@/lib/typography";
+import { keepCaseTextTogether, keepRussianShortWords } from "@/lib/typography";
 
 /**
  * Cases — «Опыт клиентов»
@@ -105,7 +105,7 @@ function CaseCard({
           на чипы.
         */}
         <p className="mt-16 w-full shrink-0 text-body-l text-text-primary md:mt-[30px] md:min-h-[102px] md:text-body-m">
-          {keepCaseTextTogether(study.description)}
+          {keepRussianShortWords(study.cardDescription ?? study.description)}
         </p>
 
         {/*
@@ -158,20 +158,18 @@ export function Cases({ studies = HOME_CASES }: { studies?: readonly CaseStudy[]
           ссылка «Все кейсы» вынута из потока и прижата к правому краю: останься
           она обычной колонкой ряда, её ширина сместила бы заголовок влево от
           настоящего центра. Ниже md порядок обычный — заголовок, под ним ссылка.
-          Сейчас ссылка скрыта (см. ниже), но обвязка оставлена под возврат.
         */}
         <div className="flex w-full flex-col items-start md:relative">
           <h2 className="text-h3 font-medium text-text-primary md:w-full md:text-center md:text-h2">
             Опыт клиентов
           </h2>
-          {/* Ссылка на раздел кейсов (иконка — Icon / arrow up-right 418:4735, 9×9). */}
           <div className="flex pt-8 md:absolute md:top-0 md:right-0 md:pt-0">
             <Link
               href="/special-project/"
               className="flex items-center justify-center gap-8 rounded-full py-12 text-body-m text-text-primary transition-colors hover:bg-neutral-100 md:px-24"
             >
               <span className="whitespace-nowrap">Все кейсы</span>
-              <Icon src="/img/icons/arrow-up-right.svg" className="size-[9px] text-icon-primary" />
+              <Icon src="/img/icons/arrow-next.svg" className="size-[16px] text-icon-primary" />
             </Link>
           </div>
         </div>

@@ -102,6 +102,7 @@ const CASE_LOGOS: ClientLogo[] = [
   updatedCaseLogo("PERMEGI", UPDATED_CASE_LOGOS.permegi),
   updatedCaseLogo("versta.io", UPDATED_CASE_LOGOS.versta),
   updatedCaseLogo("FishStat", UPDATED_CASE_LOGOS.fishstat),
+  updatedCaseLogo("Увелка", UPDATED_CASE_LOGOS.uvelka),
 ];
 
 const LOGOS = [...FEATURED_LOGOS, ...CASE_LOGOS];

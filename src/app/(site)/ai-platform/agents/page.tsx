@@ -37,12 +37,6 @@ export const metadata: Metadata = seoMetadata(PAGE_SEO.agents);
 
 /* ──────────────────────────── градиенты из макета ──────────────────────── */
 
-/** Слоты Image Slot в стопке «Как это работает» (2276:15336). */
-const SLOT_GRADIENTS = [
-  "bg-[linear-gradient(211.03deg,#d4e2ff_10.994%,#b3ebf6_79.923%,#b3f6e1_101.64%)]",
-  "bg-[linear-gradient(48.74deg,#c5f8e5_0.952%,#caf5ff_50.802%,#cfedff_101.64%)]",
-] as const;
-
 /** Крупные карточки «Агенты умеют» (3696:44518). */
 const FEATURE_GRADIENT =
   "bg-[linear-gradient(39.67deg,#c5f8e5_0.952%,#dcf9ff_50.802%,#e4f5ff_101.64%)]";
@@ -71,12 +65,11 @@ const MOCK_CELL_SHADOW = "shadow-[0_3px_10px_0_#173d6314]";
 
 /* ──────────────────────────────── данные ───────────────────────────────── */
 
-type Scenario = Omit<StickyScenario, "gradient">;
-
-const SCENARIOS: Scenario[] = [
+const SCENARIOS: StickyScenario[] = [
   {
     title: <>Простое создание агентов</>,
     image: "/img/agents/scenario-create.webp",
+    gradient: "bg-[linear-gradient(211.03deg,#d4e2ff_10.994%,#b3ebf6_79.923%,#b3f6e1_101.64%)]",
     body: (
       <>
         {/*
@@ -98,12 +91,31 @@ const SCENARIOS: Scenario[] = [
   {
     title: <>Широкие возможности применения</>,
     image: "/img/agents/scenario-usage.webp",
+    gradient: "bg-[linear-gradient(48.74deg,#c5f8e5_0.952%,#caf5ff_50.802%,#cfedff_101.64%)]",
     body: (
       <p>
         Агенты самостоятельно взаимодействуют с&nbsp;офисными системами
         и&nbsp;сервисами, автоматически выполняя задачи и&nbsp;избавляя
         сотрудников от&nbsp;работы в&nbsp;десятках разных приложений.
       </p>
+    ),
+  },
+  {
+    title: <>Параллельная работа субагентов</>,
+    image: "/img/agents/scenario-subagents.webp",
+    gradient: "bg-[linear-gradient(48.74deg,#c5f8e5_0.952%,#caf5ff_50.802%,#d4e2ff_100%)]",
+    body: (
+      <>
+        <p>
+          Агент делит сложную задачу на&nbsp;независимые части
+          и&nbsp;запускает субагентов параллельно.
+        </p>
+        <p>
+          Например, каждый субагент изучает предложение своего поставщика,
+          а&nbsp;мастер-агент сводит цены, сроки и&nbsp;условия поставки
+          в&nbsp;одну таблицу.
+        </p>
+      </>
     ),
   },
 ];
@@ -161,11 +173,13 @@ const BENEFITS: { title: ReactNode; text: ReactNode }[] = [
     ),
   },
   {
-    title: <>Работать параллельно</>,
+    title: <>Быстрее разбирать сложные запросы</>,
     text: (
       <>
-        Выполнять задачи параллельно с&nbsp;пользователем и&nbsp;другими
-        агентами&nbsp;– спокойно переключайтесь на&nbsp;другие дела.
+        Когда запрос можно разделить на&nbsp;независимые части, мастер-агент
+        запускает субагентов параллельно и&nbsp;собирает их&nbsp;выводы в&nbsp;один
+        ответ. Субагентов можно попросить подключить прямо в&nbsp;чате. Там&nbsp;же
+        видно, какие подзадачи ещё выполняются, а&nbsp;какие уже готовы.
       </>
     ),
   },
@@ -456,12 +470,7 @@ export default function AgentsPage() {
       <section className="w-full bg-bg-page py-120">
         <div className="container-page flex flex-col gap-48 md:gap-80">
           <Kicker>Как это работает</Kicker>
-          <StickyScenarios
-            items={SCENARIOS.map((scenario, i) => ({
-              ...scenario,
-              gradient: SLOT_GRADIENTS[i],
-            }))}
-          />
+          <StickyScenarios items={SCENARIOS} />
         </div>
       </section>
 

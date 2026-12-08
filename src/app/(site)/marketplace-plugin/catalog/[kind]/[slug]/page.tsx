@@ -7,7 +7,7 @@ import FinalCta from "@/components/sections/FinalCta";
 import Kicker from "@/components/ui/Kicker";
 import catalog from "@/content/cowork-hub-catalog.json";
 import { asset } from "@/lib/asset";
-import { absoluteUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import CatalogFiles from "../../../CatalogFiles";
 import CatalogTypeIcon from "../../../CatalogTypeIcon";
 import SourceTextBlock from "../../../SourceTextBlock";
@@ -32,11 +32,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const entity = findEntity(await params);
   if (!entity) return {};
   const { kind, slug } = await params;
-  return {
+  return pageMetadata({
     title: `${entity.entity.name} — GigaCowork`,
     description: entity.entity.description,
-    alternates: { canonical: absoluteUrl(`/marketplace-plugin/catalog/${kind}/${slug}/`) },
-  };
+    path: `/marketplace-plugin/catalog/${kind}/${slug}/`,
+  });
 }
 
 export default async function CatalogEntityPage({ params }: { params: Promise<Params> }) {

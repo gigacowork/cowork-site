@@ -2,6 +2,7 @@ import { ADDITIONAL_CASES } from "./additional-cases";
 import { UPDATED_CASE_LOGOS } from "./case-logos";
 import { SEAFOOD_CASES } from "./seafood-cases";
 import { SOURCE_CASE_STORIES } from "./source-case-stories";
+import { UVELKA_CASE } from "./uvelka-case";
 
 /**
  * Справочник кейсов — один источник для трёх мест:
@@ -822,6 +823,7 @@ export const CASES: CaseStudy[] = [
   },
   ...ADDITIONAL_CASES,
   ...SEAFOOD_CASES,
+  UVELKA_CASE,
   {
     /*
       Frank Auto: 22.09.2026 снят с главной (его место занял Directum) и

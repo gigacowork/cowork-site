@@ -92,7 +92,9 @@ function CompanyCard({ study }: { study: CaseStudy }) {
         {!study.logo || study.story?.sourceCategory ? (
           <p className="text-h3 font-medium text-text-primary">{keepLegalFormWithName(company.name)}</p>
         ) : null}
-        <p className="text-body-m text-text-secondary">{keepCaseTextTogether(company.description)}</p>
+        {company.description ? (
+          <p className="text-body-m text-text-secondary">{keepCaseTextTogether(company.description)}</p>
+        ) : null}
       </div>
 
       {company.automation ? (
