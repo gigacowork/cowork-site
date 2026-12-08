@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { asset } from "@/lib/asset";
 import { absoluteUrl } from "@/lib/site";
 import { agents } from "./agents";
 import CopyButton from "./CopyButton";
@@ -7,8 +8,8 @@ import RoleNavigation from "./RoleNavigation";
 import ShareProfileButton from "./ShareProfileButton";
 import styles from "./page.module.css";
 
-const asset = "/agents-new-year/figma";
-const game = "/game_agents/index.html";
+const figmaAsset = asset("/agents-new-year/figma");
+const game = asset("/game_agents/index.html");
 
 export const metadata: Metadata = {
   title: "Шоколадные агенты — GigaCowork",
@@ -17,19 +18,19 @@ export const metadata: Metadata = {
 };
 
 function AgentSection({ agent, index }: { agent: (typeof agents)[number]; index: number }) {
-  const profileFile = agent.profile ? `/agents-new-year/profiles/${agent.profile}` : null;
+  const profileFile = agent.profile ? asset(`/agents-new-year/profiles/${agent.profile}`) : null;
   return (
     <section id={agent.id} className={styles.agentSection} aria-labelledby={`${agent.id}-title`}>
       <div className={styles.intro}>
         <picture className={styles.agentImage}>
-          <source media="(max-width: 767px)" srcSet={`${asset}/mobile/imgChocolateAgents${agent.image}.webp`} />
-          <img src={`${asset}/desktop/imgChocolateAgents${agent.image}.webp`} width="496" height="496" alt={`Шоколадный агент «${agent.name}»`} loading={index === 0 ? "eager" : "lazy"} />
+          <source media="(max-width: 767px)" srcSet={`${figmaAsset}/mobile/imgChocolateAgents${agent.image}.webp`} />
+          <img src={`${figmaAsset}/desktop/imgChocolateAgents${agent.image}.webp`} width="496" height="496" alt={`Шоколадный агент «${agent.name}»`} loading={index === 0 ? "eager" : "lazy"} />
         </picture>
         <div className={styles.agentContent}>
           <span className={styles.kicker}>
             <picture>
-              <source media="(max-width: 767px)" srcSet={`${asset}/mobile/imgIcon${agent.icon}1.svg`} />
-              <img src={`${asset}/desktop/imgIcon${agent.icon}1.svg`} width="16" height="16" alt="" />
+              <source media="(max-width: 767px)" srcSet={`${figmaAsset}/mobile/imgIcon${agent.icon}1.svg`} />
+              <img src={`${figmaAsset}/desktop/imgIcon${agent.icon}1.svg`} width="16" height="16" alt="" />
             </picture>
             {agent.short}
           </span>
@@ -57,8 +58,8 @@ function AgentSection({ agent, index }: { agent: (typeof agents)[number]; index:
         <h3>Навыки агента</h3>
         <div className={`${styles.skillGrid} ${agent.skills.length === 2 ? styles.twoSkillGrid : ""}`}>
           {agent.skills.map((skill, skillIndex) => {
-            const file = `/agents-new-year/skills/${skill.file}`;
-            const downloadFile = skill.bundle ? `/agents-new-year/skills/${skill.bundle}` : file;
+            const file = asset(`/agents-new-year/skills/${skill.file}`);
+            const downloadFile = skill.bundle ? asset(`/agents-new-year/skills/${skill.bundle}`) : file;
             return (
               <article className={styles.skillCard} key={skill.file}>
                 <div className={styles.skillMeta}>
@@ -90,7 +91,7 @@ export default function NewYearAgentsPage() {
       <div className={styles.heroBackdrop} aria-hidden="true" />
       <header className={styles.header}>
         <Link href="/" aria-label="GigaCowork — на главную">
-          <picture><source media="(max-width: 767px)" srcSet={`${asset}/mobile/imgLogo.svg`} /><img src={`${asset}/desktop/imgLogo.svg`} width="130" height="28" alt="GigaCowork" /></picture>
+          <picture><source media="(max-width: 767px)" srcSet={`${figmaAsset}/mobile/imgLogo.svg`} /><img src={`${figmaAsset}/desktop/imgLogo.svg`} width="130" height="28" alt="GigaCowork" /></picture>
         </Link>
       </header>
       <RoleNavigation />
@@ -122,7 +123,7 @@ export default function NewYearAgentsPage() {
       </main>
       <footer className={styles.footer}>
         <Link href="/" aria-label="GigaCowork — на главную">
-          <picture><source media="(max-width: 767px)" srcSet={`${asset}/mobile/imgLogoGigaCowork.svg`} /><img src={`${asset}/desktop/imgLogoGigaCowork.svg`} width="112" height="24" alt="GigaCowork" /></picture>
+          <picture><source media="(max-width: 767px)" srcSet={`${figmaAsset}/mobile/imgLogoGigaCowork.svg`} /><img src={`${figmaAsset}/desktop/imgLogoGigaCowork.svg`} width="112" height="24" alt="GigaCowork" /></picture>
         </Link>
         <div className={styles.footerText}><a href="https://cowork.ru">cowork.ru</a><span>Новый год 2027</span></div>
       </footer>

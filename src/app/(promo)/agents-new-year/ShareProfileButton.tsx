@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { asset } from "@/lib/asset";
 import styles from "./page.module.css";
 
 export default function ShareProfileButton({ file, name, kind = "Профиль агента" }: { file: string; name: string; kind?: string }) {
@@ -27,7 +28,7 @@ export default function ShareProfileButton({ file, name, kind = "Профиль 
 
   return (
     <button type="button" className={styles.shareButton} onClick={share}>
-      <img src="/agents-new-year/figma/mobile/imgIconShare.svg" width="18" height="18" alt="" />
+      <img src={asset("/agents-new-year/figma/mobile/imgIconShare.svg")} width="18" height="18" alt="" />
       {copied ? "Ссылка скопирована" : "Отправить себе"}
     </button>
   );
