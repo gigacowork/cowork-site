@@ -9,7 +9,7 @@ import ShareProfileButton from "./ShareProfileButton";
 import styles from "./page.module.css";
 
 const figmaAsset = asset("/agents-new-year/figma");
-const game = asset("/game_agents/index.html");
+const game = asset("/game-agents/");
 
 export const metadata: Metadata = {
   title: "Шоколадные агенты — GigaCowork",
