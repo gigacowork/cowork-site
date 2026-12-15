@@ -1,5 +1,6 @@
 import { ADDITIONAL_CASES } from "./additional-cases";
 import { UPDATED_CASE_LOGOS } from "./case-logos";
+import { ELSUP_CASE } from "./elsup-case";
 import { SEAFOOD_CASES } from "./seafood-cases";
 import { SOURCE_CASE_STORIES } from "./source-case-stories";
 import { UVELKA_CASE } from "./uvelka-case";
@@ -95,6 +96,8 @@ export type CaseLogo = {
   width: number;
   height: number;
   className: string;
+  /** У файла уже есть монохромная палитра с несколькими оттенками. */
+  preserveColors?: boolean;
   maxHeight?: number;
   cardHeight?: number;
   mobileCardHeight?: number;
@@ -824,6 +827,7 @@ export const CASES: CaseStudy[] = [
   ...ADDITIONAL_CASES,
   ...SEAFOOD_CASES,
   UVELKA_CASE,
+  ELSUP_CASE,
   {
     /*
       Frank Auto: 22.09.2026 снят с главной (его место занял Directum) и

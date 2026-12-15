@@ -92,6 +92,7 @@ const CATEGORIES: Category[] = [
       { label: "Exchange", slug: "exchange" },
       { label: "Mail Почта", slug: "mail-pochta" },
       { label: "Яндекс Почта", slug: "yandex-mail" },
+      { label: "Почта (IMAP/SMTP)", slug: "imap" },
     ],
   },
   {
@@ -136,6 +137,7 @@ const CATEGORIES: Category[] = [
       { label: "МойСклад", slug: "moysklad" },
       { label: "Мое Дело", slug: "moe-delo" },
       { label: "InSales", slug: "insales" },
+      { label: "Контур.Эльба", slug: "elba" },
     ],
   },
   {

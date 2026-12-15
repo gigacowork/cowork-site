@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Button from "@/components/ui/Button";
@@ -48,6 +49,22 @@ function BlockView({ block }: { block: Block }) {
         <p className="text-body-m text-text-secondary md:text-body-l">
           {block.text}
         </p>
+      );
+
+    case "image":
+      return (
+        <figure className="flex flex-col gap-12">
+          <Image
+            src={block.src}
+            width={block.width}
+            height={block.height}
+            alt={block.alt}
+            className="h-auto w-full rounded-[16px] border border-border-subtle"
+          />
+          <figcaption className="text-caption text-text-secondary">
+            {block.caption}
+          </figcaption>
+        </figure>
       );
 
     case "subhead":

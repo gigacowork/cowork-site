@@ -71,7 +71,7 @@ export function LogoSlot({ study }: { study: CaseStudy }) {
             alt={study.logoWordmark ? "" : study.company}
             width={study.logo.width}
             height={study.logo.height}
-            className={`${study.logo.className} company-logo-image max-h-[32px] w-auto object-contain object-left`}
+            className={`${study.logo.className} ${study.logo.preserveColors ? "" : "company-logo-image"} max-h-[32px] w-auto object-contain object-left`}
             style={{ maxHeight: study.logo.maxHeight }}
           />
           {study.logoWordmark ? <span className="company-logo-text ml-2 text-[18px] font-semibold tracking-[0.06em]">{study.logoWordmark}</span> : null}

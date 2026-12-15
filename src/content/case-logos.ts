@@ -25,6 +25,7 @@ export const UPDATED_CASE_LOGOS = {
   trendGroup: logo("trend-group.svg", 1343, 1105, 60),
   evolenta: logo("evolenta.svg", 1780, 576, 40),
   elsi: logo("elsi.svg", 856, 1276, 60),
+  elsup: { ...logo("elsup.svg", 945, 348, 42), preserveColors: true },
   ametist: logo("ametist.svg", 243, 59),
   permegi: logo("permegi.svg", 360, 87, 34),
   versta: logo("versta.svg", 480, 85),

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import Button from "@/components/ui/Button";
 import { LegalLink } from "@/components/ui/LegalLink";
 import { LEGAL_PDF } from "@/lib/legal";
@@ -224,7 +224,7 @@ type LeadFormProps = {
   /** Только внешний вид формы, без отправки и экрана подтверждения. */
   previewOnly?: boolean;
   /** Текст под заголовком экрана «Заявка отправлена». */
-  successText?: string;
+  successText?: ReactNode;
   /**
    * Показывать галочку над заголовком «Заявка отправлена». По умолчанию нет —
    * экраны светлых страниц заявки остаются такими, какими были.

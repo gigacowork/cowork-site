@@ -17,6 +17,7 @@ type ClientLogo = {
   width: number;
   height: number;
   sizeClassName: string;
+  preserveColors?: boolean;
 };
 
 /** Исходный ряд из макета остаётся первым. */
@@ -74,6 +75,7 @@ function updatedCaseLogo(name: string, logo: CaseLogo): ClientLogo {
     width: Math.round(logo.width * scale),
     height: Math.round(logo.height * scale),
     sizeClassName: "h-auto max-w-full object-contain",
+    preserveColors: logo.preserveColors,
   };
 }
 
@@ -103,6 +105,7 @@ const CASE_LOGOS: ClientLogo[] = [
   updatedCaseLogo("versta.io", UPDATED_CASE_LOGOS.versta),
   updatedCaseLogo("FishStat", UPDATED_CASE_LOGOS.fishstat),
   updatedCaseLogo("Увелка", UPDATED_CASE_LOGOS.uvelka),
+  updatedCaseLogo("ЭЛСАП", UPDATED_CASE_LOGOS.elsup),
 ];
 
 const LOGOS = [...FEATURED_LOGOS, ...CASE_LOGOS];
@@ -113,8 +116,8 @@ const logoRows = (logos: ClientLogo[]) =>
 
 /**
  * Логотипы партнёров (страница «Партнёрам»). Макет — All Partners / Logo
- * All Partners / Logo (5679:29884): 16 логотипов в порядке макета. Размеры
- * заданы по каждому слоту; новые SVG взяты из векторных слоёв этого узла.
+ * All Partners / Logo (5679:29884): сначала логотипы из макета, затем добавленные партнёры.
+ * Размеры заданы по каждому слоту.
  */
 export const PARTNER_LOGOS: ClientLogo[] = [
   {
@@ -229,6 +232,13 @@ export const PARTNER_LOGOS: ClientLogo[] = [
     height: 13,
     sizeClassName: "h-[13px] w-auto",
   },
+  {
+    name: "SMART technologies",
+    src: "/img/partners/logos/smart-technologies.svg",
+    width: 96,
+    height: 32,
+    sizeClassName: "h-[32px] w-auto",
+  },
 ];
 
 function LogoItem({
@@ -257,7 +267,7 @@ function LogoItem({
         width={logo.width}
         height={logo.height}
         loading={marquee ? "eager" : undefined}
-        className={marquee ? "clients-logo-image company-logo-image" : logo.sizeClassName}
+        className={marquee ? `clients-logo-image${logo.preserveColors ? "" : " company-logo-image"}` : logo.sizeClassName}
         style={marqueeSize}
       />
     </li>

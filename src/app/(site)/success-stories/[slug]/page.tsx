@@ -102,7 +102,7 @@ function CompanyCard({ study }: { study: CaseStudy }) {
           <p className="text-h4 font-medium text-text-primary">
             Область автоматизации
           </p>
-          <p className="text-body-l text-text-secondary">{keepCaseTextTogether(company.automation)}</p>
+          <p className="whitespace-pre-line text-body-l text-text-secondary">{keepCaseTextTogether(company.automation)}</p>
         </div>
       ) : null}
 

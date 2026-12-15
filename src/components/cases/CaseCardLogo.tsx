@@ -18,6 +18,7 @@ export function CaseCardLogo({
   className?: string;
 }) {
   const height = cardLogoHeight(logo, defaultHeight);
+  const filterClass = logo.preserveColors ? "" : "company-logo-image";
 
   return (
     <Image
@@ -25,7 +26,7 @@ export function CaseCardLogo({
       alt={alt}
       width={logo.width}
       height={logo.height}
-      className={`${className} company-logo-image h-[var(--case-logo-mobile-height)] w-auto object-contain object-left md:h-[var(--case-logo-height)]`}
+      className={`${className} ${filterClass} h-[var(--case-logo-mobile-height)] w-auto object-contain object-left md:h-[var(--case-logo-height)]`}
       style={{
         "--case-logo-height": `${height}px`,
         "--case-logo-mobile-height": `${logo.mobileCardHeight ?? height}px`,
