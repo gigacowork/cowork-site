@@ -203,8 +203,8 @@ const SUPPLIES: Supply[] = [
       </>
     ),
     tags: [
-      { label: "4 или 8 GPU", icon: "/img/pricing/tags/gpu.svg" },
       { label: "Серверы клиента", icon: "/img/pricing/tags/servers.svg" },
+      { label: "Лицензирование под 4 или 8 GPU", icon: "/img/pricing/tags/gpu.svg" },
     ],
     illustration: {
       src: "/img/pricing/license.webp",
@@ -628,7 +628,7 @@ export default function PricingPage() {
       {/* ── Comparison (3956:35218 / 4158:77703) ── */}
       <section
         id="compare"
-        className="w-full scroll-mt-[100px] bg-bg-page py-64 md:py-80"
+        className={`${styles.comparison} w-full scroll-mt-[100px] bg-bg-page py-64 md:py-80`}
       >
         <div className="container-page flex flex-col gap-32">
           <div className="flex max-w-[760px] flex-col gap-16">
