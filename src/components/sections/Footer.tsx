@@ -162,7 +162,7 @@ export function Footer() {
         {/* Footer / Top Row — 720:2031 (desktop) / 741:2741 (mobile) */}
         <div className="flex flex-col gap-64 md:flex-row md:gap-64 min-[1440px]:gap-[160px]">
           {/* Footer / Brand Column — 720:2032 */}
-          <div className="flex flex-col gap-40 md:w-[240px] md:shrink-0">
+          <div className="flex flex-col gap-40 md:w-[240px] md:shrink-0 xl:max-[1340px]:w-[180px]">
             <Link href="/" aria-label="GigaCowork" className="block w-[161px]">
               <Image
                 src="/img/footer/logo-gigacowork.svg"

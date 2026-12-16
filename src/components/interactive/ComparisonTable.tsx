@@ -10,8 +10,8 @@ import { asset } from "@/lib/asset";
  * мобильный 4174:3008 + 4174:3015).
  *
  * Один компонент на обе раскладки, потому что данные одни и те же:
- *   • от lg — таблица из четырёх колонок (характеристика + три поставки);
- *   • ниже lg — переключатель «Облако / Гибрид / ПАК» и те же строки в две
+ *   • от lg — характеристика и четыре варианта поставки;
+ *   • ниже lg — переключатель поставок и те же строки в две
  *     колонки, где вторая показывает значение выбранной поставки.
  * Держать это двумя компонентами значило бы дублировать разбивку по группам
  * и следить, чтобы строки не разъехались.
@@ -20,10 +20,12 @@ import { asset } from "@/lib/asset";
  * приходят пропсами и остаются обычными строками — сериализуются без потерь.
  */
 
+type SupplyValues<T> = [cloud: T, hybrid: T, license: T, pak: T];
+
 export type ComparisonRow = {
   label: string;
   /** Значения по колонкам в том же порядке, что и `SUPPLIES`. */
-  values: [string, string, string];
+  values: SupplyValues<string>;
 };
 
 export type ComparisonGroup = {
@@ -41,6 +43,11 @@ export type ComparisonColumn = {
   gradient: string;
 };
 
+export type ComparisonColumns = SupplyValues<ComparisonColumn>;
+
+const GRID = "grid grid-cols-5 gap-12 xl:gap-16";
+const CELL = "flex min-h-[64px] items-center px-12 py-12 text-body-m xl:px-16";
+
 /**
  * Разделитель строк (#e6e9ed). Обводки по периметру таблицы нет: в макете она
  * есть, но на светлом фоне страницы читалась как лишняя серая рамка вокруг
@@ -52,7 +59,7 @@ const BORDER = "border-border-subtle";
 function Group({ group }: { group: ComparisonGroup }) {
   return (
     <div>
-      <div className="flex items-center gap-8 bg-[#f2fafa] px-24 py-12">
+      <div className="flex items-center gap-8 bg-[#f2fafa] px-12 py-12 xl:px-16">
         <Icon
           src={group.icon}
           className="size-[24px] shrink-0 text-icon-primary"
@@ -64,20 +71,20 @@ function Group({ group }: { group: ComparisonGroup }) {
       {group.rows.map((row) => (
         <div
           key={row.label}
-          className={`grid grid-cols-4 gap-24 border-t ${BORDER}`}
+          className={`${GRID} border-t ${BORDER}`}
         >
           {/*
             Высота строки 64 из макета — минимум, а не жёсткий размер:
             значения в две строки («Шифрование, контроль доступа»)
             разъезжают ячейку до 80, как и в макете.
           */}
-          <div className="flex min-h-[64px] items-center px-24 py-12 text-body-m text-text-secondary">
+          <div className={`${CELL} text-text-secondary`}>
             {row.label}
           </div>
           {row.values.map((value, i) => (
             <div
               key={i}
-              className="flex min-h-[64px] items-center px-24 py-12 text-body-m text-text-primary"
+              className={`${CELL} text-text-primary`}
             >
               {value}
             </div>
@@ -92,7 +99,7 @@ export function ComparisonTable({
   columns,
   groups,
 }: {
-  columns: [ComparisonColumn, ComparisonColumn, ComparisonColumn];
+  columns: ComparisonColumns;
   groups: ComparisonGroup[];
 }) {
   const [tab, setTab] = useState(0);
@@ -167,7 +174,7 @@ export function ComparisonTable({
 
   return (
     <>
-      {/* ── Десктоп: четыре колонки (4110:23585) ── */}
+      {/* ── Десктоп (4110:23585) ── */}
       {/*
         `overflow-x-clip`, а не `overflow-hidden`: любой `overflow: hidden`
         у родителя делает его областью прокрутки и отключает `sticky`
@@ -185,22 +192,18 @@ export function ComparisonTable({
         */}
         <div>
           {/*
-            Шапка: ячейка «Характеристика» + три поставки. Колонки разделены
-            зазором 24 — в макете это auto-layout с gap, и на цветных ячейках
-            зазоры читаются как белые промежутки между «вкладками».
-
             Шапка прилипает под шапкой сайта (`--header-h`): таблица длинная,
             и без этого к середине непонятно, какой колонке принадлежит
             значение.
 
             Сплошной белой заливки у шапки нет: она читалась полосой,
-            заливая зазоры 24 между колонками. Вместо неё — матовое стекло,
+            заливая зазоры между колонками. Вместо неё — матовое стекло,
             как у шапки сайта: полупрозрачный белый с размытием. Строки
             под шапкой не читаются, но зазоры не выглядят глухими.
           */}
           {/* Маячок без высоты: разметку не сдвигает. */}
           <div ref={sentinelRef} aria-hidden className="h-0" />
-          <div className="sticky top-[var(--header-h)] z-10 grid grid-cols-4 gap-24">
+          <div className={`sticky top-[var(--header-h)] z-10 ${GRID}`}>
             {/*
               Подложка отдельным слоем, а не фоном сетки: так её можно
               плавно вводить по прозрачности и показывать только в прилипшем
@@ -215,30 +218,29 @@ export function ComparisonTable({
               }`}
             />
             <div
-              className={`flex min-h-[112px] items-center rounded-t-24 bg-neutral-50 p-24 transition-[border-radius] duration-200 ${
+              className={`flex min-h-[112px] items-center rounded-t-24 bg-neutral-50 px-12 transition-[border-radius] duration-200 xl:px-16 ${
                 stuck ? "rounded-b-24" : ""
               }`}
             >
-              <span className="text-h4 font-medium text-text-primary">
+              <span className="text-body-l font-medium text-text-primary xl:text-h4">
                 Характеристика
               </span>
             </div>
             {columns.map((column) => (
               <div
                 key={column.title}
-                className={`relative flex min-h-[112px] items-center gap-16 overflow-hidden rounded-t-24 p-24 transition-[border-radius] duration-200 ${column.gradient} ${
+                className={`flex min-h-[112px] items-center justify-between rounded-t-24 pl-12 transition-[border-radius] duration-200 xl:pl-16 ${column.gradient} ${
                   stuck ? "rounded-b-24" : ""
                 }`}
               >
-                <span className="text-h4 font-medium whitespace-nowrap text-text-primary">
+                <span className="text-body-l font-medium whitespace-nowrap text-text-primary xl:text-h4">
                   {column.title}
                 </span>
-                {/* Кадр поставки прижат к правому краю ячейки и обрезается ею. */}
                 <img
                   src={asset(column.image)}
                   alt=""
                   aria-hidden
-                  className="pointer-events-none absolute top-1/2 right-0 h-[134px] -translate-y-1/2 object-contain"
+                  className="pointer-events-none h-[112px] min-w-0 w-[58%] object-contain"
                 />
               </div>
             ))}
@@ -268,7 +270,7 @@ export function ComparisonTable({
               role="tab"
               aria-selected={i === tab}
               onClick={() => setTab(i)}
-              className={`flex-1 rounded-full px-12 py-8 text-body-m transition-colors ${
+              className={`flex-auto cursor-pointer rounded-full px-4 py-8 text-body-m transition-colors sm:flex-1 sm:px-12 ${
                 i === tab
                   ? "bg-bg-page text-text-primary shadow-[0_2px_4px_#60738f29]"
                   : "text-text-secondary"

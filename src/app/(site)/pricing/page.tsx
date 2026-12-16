@@ -5,12 +5,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import ComparisonTable, {
-  type ComparisonColumn,
+  type ComparisonColumns,
   type ComparisonGroup,
 } from "@/components/interactive/ComparisonTable";
 import FaqAccordion, {
   type FaqItem,
 } from "@/components/interactive/FaqAccordion";
+import HorizontalScrollCards from "@/components/interactive/HorizontalScrollCards";
+import { CarouselNavigation } from "@/components/ui/CarouselControl";
 import Button from "@/components/ui/Button";
 import { CTA_FALLBACK, CtaBackground } from "@/components/ui/CtaBackground";
 import { HeroImage } from "@/components/ui/HeroImage";
@@ -20,6 +22,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PAGE_SEO } from "@/content/seo";
 import { seoMetadata } from "@/lib/site";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import styles from "./supplies.module.css";
 
 /**
  * «Поставки» — /pricing
@@ -60,6 +63,7 @@ const CARD_GRADIENT = "bg-[linear-gradient(242.3deg,#edf6ff_0%,#d4eeef_100%)]";
 const COLUMN_GRADIENTS = [
   "bg-[linear-gradient(197.2deg,#edf6ff_0%,#d4eeef_100%)]",
   "bg-[linear-gradient(33.6deg,#c5f8e5_0%,#dcf9ff_50.45%,#e4f5ff_100%)]",
+  "bg-[linear-gradient(210deg,#e0e8ff_0%,#c5efff_65%,#d5f7f4_100%)]",
   "bg-[linear-gradient(199.4deg,#d4e2ff_0%,#b3ebf6_73.84%,#b3f6e1_97.12%)]",
 ] as const;
 
@@ -94,7 +98,6 @@ type Supply = {
     height: number;
     box: number;
     top: number;
-    mobileClassName?: string;
   };
   benefits: SupplyBenefit[];
 };
@@ -192,30 +195,36 @@ const SUPPLIES: Supply[] = [
     title: "Лицензия",
     lead: (
       <>
-        <p>ПО GigaCowork для&nbsp;развёртывания в&nbsp;контуре вашей компании.</p>
-        <p>Поставка без оборудования.</p>
+        <p>Решение работает на&nbsp;ваших серверах.</p>
+        <p>
+          Для компаний с&nbsp;жесткими требованиями <br className="hidden md:inline" />
+          к&nbsp;размещению данных.
+        </p>
       </>
     ),
     tags: [
-      { label: "4 или 8 GPU", icon: "/img/icons/cpu.svg" },
-      { label: "Серверы клиента", icon: "/img/icons/network.svg" },
+      { label: "4 или 8 GPU", icon: "/img/pricing/tags/gpu.svg" },
+      { label: "Серверы клиента", icon: "/img/pricing/tags/servers.svg" },
     ],
     illustration: {
-      src: "/img/careers/product.webp",
-      width: 964,
-      height: 600,
-      box: 310,
-      top: -68,
-      mobileClassName: "h-auto w-[46%] max-w-[200px] lg:max-w-none",
+      src: "/img/pricing/license.webp",
+      width: 480,
+      height: 480,
+      box: 240,
+      top: -84,
     },
     benefits: [
       {
         title: "GigaAgentic или собственная модель",
-        text: "Выберите поставку с национальной моделью GigaAgentic или без модели, чтобы подключить собственные open-source-модели.",
+        text: "Выберите поставку с национальной моделью GigaAgentic или без модели, чтобы подключить собственную.",
       },
       {
-        title: "Срочная или бессрочная лицензия",
-        text: "Срочная лицензия действует 12 месяцев. Для бессрочной лицензии предусмотрена техническая поддержка со второго года.",
+        title: "Срочная лицензия",
+        text: "Действует 12 месяцев. В течение этого срока компания использует платформу на своих серверах.",
+      },
+      {
+        title: "Бессрочная лицензия",
+        text: "Позволяет использовать платформу на своих серверах без ограничения срока. Со второго года предусмотрена техническая поддержка.",
       },
     ],
   },
@@ -270,7 +279,7 @@ const SUPPLIES: Supply[] = [
 ];
 
 /** Шапки колонок таблицы (4110:23586). */
-const COLUMNS: [ComparisonColumn, ComparisonColumn, ComparisonColumn] = [
+const COLUMNS: ComparisonColumns = [
   {
     title: "Облако",
     image: "/img/pricing/cloud.webp",
@@ -282,9 +291,14 @@ const COLUMNS: [ComparisonColumn, ComparisonColumn, ComparisonColumn] = [
     gradient: COLUMN_GRADIENTS[1],
   },
   {
+    title: "Лицензия",
+    image: "/img/pricing/license.webp",
+    gradient: COLUMN_GRADIENTS[2],
+  },
+  {
     title: "ПАК",
     image: "/img/pricing/pak.webp",
-    gradient: COLUMN_GRADIENTS[2],
+    gradient: COLUMN_GRADIENTS[3],
   },
 ];
 
@@ -296,19 +310,19 @@ const COMPARISON: ComparisonGroup[] = [
     rows: [
       {
         label: "Размещение данных",
-        values: ["Облако (ЦОД РФ)", "На ваших серверах", "Ваш контур"],
+        values: ["Облако (ЦОД РФ)", "На ваших серверах", "Ваш контур", "Ваш контур"],
       },
       {
         label: "Размещение модели",
-        values: ["Облако", "Облако", "Ваш контур"],
+        values: ["Облако", "Облако", "Ваш контур", "Ваш контур"],
       },
       {
         label: "Доступ к интернету",
-        values: ["Требуется", "Требуется", "Не требуется"],
+        values: ["Требуется", "Требуется", "Не требуется", "Не требуется"],
       },
       {
         label: "Собственные серверы",
-        values: ["—", "Требуются", "Поставляется ПАК"],
+        values: ["—", "Требуются", "Требуются", "Поставляется ПАК"],
       },
     ],
   },
@@ -322,21 +336,23 @@ const COMPARISON: ComparisonGroup[] = [
           "Шифрование, контроль доступа",
           "Данные в вашем контуре",
           "Полная изоляция сети",
+          "Полная изоляция сети",
         ],
       },
       {
         label: "Шифрование канала",
-        values: ["TLS", "TLS", "Внутренний контур"],
+        values: ["TLS", "TLS", "Внутренний контур", "Внутренний контур"],
       },
       {
         label: "Данные для обучения",
-        values: ["Не используются", "Не используются", "Не используются"],
+        values: ["Не используются", "Не используются", "Не используются", "Не используются"],
       },
       {
         label: "Управление логами",
         values: [
           "Администратор клиента",
           "Администратор клиента",
+          "Полный контроль",
           "Полный контроль",
         ],
       },
@@ -346,11 +362,11 @@ const COMPARISON: ComparisonGroup[] = [
     title: "Масштаб и тарификация",
     icon: "/img/icons/table.svg",
     rows: [
-      { label: "Пользователи", values: ["До 400", "До 2 500", "Безлимит"] },
-      { label: "Токены", values: ["Безлимит", "Безлимит", "Безлимит"] },
+      { label: "Пользователи", values: ["До 400", "До 2 500", "До 2 500", "Безлимит"] },
+      { label: "Токены", values: ["Безлимит", "Безлимит", "Безлимит", "Безлимит"] },
       {
         label: "Тарификация",
-        values: ["По пользователям", "По пользователям", "Единовременно"],
+        values: ["По пользователям", "По пользователям", "По GPU", "Единовременно"],
       },
     ],
   },
@@ -358,19 +374,11 @@ const COMPARISON: ComparisonGroup[] = [
     title: "Внедрение",
     icon: "/img/icons/cpu.svg",
     rows: [
-      { label: "Скорость старта", values: ["Быстро", "Среднее", "Дольше"] },
-      { label: "Консультации", values: ["—", "100 часов", "До 200 часов"] },
-      {
-        label: "Поддержка",
-        values: [
-          "Чат, телефон, email",
-          "Чат, телефон, email",
-          "Техподдержка 12 месяцев",
-        ],
-      },
+      { label: "Скорость старта", values: ["Быстро", "Среднее", "Среднее", "Дольше"] },
+      { label: "Консультации", values: ["—", "100 часов", "—", "До 200 часов"] },
       {
         label: "Лицензии на ПО",
-        values: ["Подписка", "Подписка", "Бессрочные"],
+        values: ["Подписка", "Подписка", "Срочная и Бессрочная", "Бессрочная"],
       },
     ],
   },
@@ -385,7 +393,7 @@ const COMPARISON: ComparisonGroup[] = [
  */
 const FAQ: FaqItem[] = [
   {
-    question: "Чем отличаются Облако, Гибрид и ПАК?",
+    question: "Чем отличаются Облако, Гибрид, Лицензия и ПАК?",
     answer: (
       <>
         <p>
@@ -397,8 +405,13 @@ const FAQ: FaqItem[] = [
           интегрируется в&nbsp;контур компании, модель&nbsp;– в&nbsp;облаке.
         </p>
         <p>
-          <b className="font-medium text-text-primary">ПАК.</b> Решение работает
-          на&nbsp;серверах внутри контура компании.
+          <b className="font-medium text-text-primary">Лицензия.</b> Данные
+          и&nbsp;модель находятся на&nbsp;серверах вашей компании. Оборудование
+          в&nbsp;поставку не&nbsp;входит.
+        </p>
+        <p>
+          <b className="font-medium text-text-primary">ПАК.</b> Вы получаете
+          платформу вместе с&nbsp;сервером для&nbsp;работы в&nbsp;контуре компании.
         </p>
       </>
     ),
@@ -415,9 +428,9 @@ const FAQ: FaqItem[] = [
     question: "Как тарифицируются токены?",
     answer: (
       <p>
-        Токены не&nbsp;тарифицируются отдельно. Во&nbsp;всех поставках
-        безлимитное количество токенов&nbsp;– тарификация по&nbsp;пользователям.
-        Для&nbsp;поставки ПАК доступно неограниченное количество пользователей.
+        Во&nbsp;всех вариантах поставки количество токенов не&nbsp;ограничено.
+        В&nbsp;Облаке и&nbsp;Гибриде стоимость зависит от&nbsp;числа пользователей,
+        в&nbsp;Лицензии&nbsp;— от&nbsp;количества GPU. За&nbsp;ПАК платят один раз.
       </p>
     ),
   },
@@ -525,104 +538,71 @@ export default function PricingPage() {
       </section>
 
       {/* ── Cards (4042:45964 / 4158:77683) ── */}
-      {/*
-        `overflow-x-clip`, а не `overflow-hidden`: кадры поставок выступают
-        и вправо, и вверх. Вправо на узком экране они вылезали за край окна и
-        страница начинала прокручиваться горизонтально; вверх — так задумано,
-        и это должно остаться видимым. `clip` по одной оси как раз оставляет
-        вторую нетронутой, `hidden` обрезал бы обе.
-      */}
-      <section
-        className={`w-full overflow-x-clip py-64 md:py-120 ${CARDS_GRADIENT}`}
-      >
-        {/*
-          Строки сетки: шапка, теги, остальное. Карточка растягивается на все
-          три через `grid-rows-subgrid`, поэтому в каждой паре карточек теги
-          стоят на одном уровне. Между парами оставляем место для иллюстраций
-          второго ряда, которые выступают над верхним краем карточек.
-        */}
-        <div className="container-page grid gap-16 lg:grid-cols-2 lg:gap-x-24 lg:gap-y-0 lg:[&>article:nth-child(n+3)]:mt-96">
-          {SUPPLIES.map((supply) => (
-            <article
-              key={supply.id}
-              id={supply.id}
-              className={`relative flex scroll-mt-[120px] flex-col gap-32 rounded-24 border border-bg-page p-24 md:p-40 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-0 ${CARD_GRADIENT}`}
-            >
-              {/*
-                Шапка карточки. Ниже lg это обычный блок, а не колонка флексов:
-                кадр обтекается текстом (`float`), поэтому заголовок и первые
-                строки идут слева от него, а дальше текст занимает всю ширину.
-                Отступом справа так не сделать — у «Гибрида» и «ПАК» лид
-                длинный, и он сжимался в узкую колонку с дырой под кадром.
-              */}
-              {/*
-                Отступ после названия выводит лид ниже иллюстрации на десктопе.
-              */}
-              <div className="lg:flex lg:flex-col lg:gap-64">
-                {/*
-                  Кадр поставки. От lg он выходит из потока и висит над верхним
-                  краем карточки, и `top` берётся из данных. Ниже lg тот же вынос
-                  вверх клал кадр на предыдущую карточку, поэтому там он
-                  обтекаемый и сидит в правом верхнем углу своей карточки.
-                */}
-                <Image
-                  src={supply.illustration.src}
-                  alt=""
-                  width={supply.illustration.width}
-                  height={supply.illustration.height}
-                  aria-hidden
-                  style={
-                    {
-                      "--ill-top": `${supply.illustration.top}px`,
-                      "--ill-box": `${supply.illustration.box}px`,
-                    } as CSSProperties
-                  }
-                  className={`pointer-events-none float-right -mr-8 ml-12 object-contain lg:absolute lg:top-[var(--ill-top)] lg:right-16 lg:float-none lg:mr-0 lg:ml-0 lg:h-auto lg:w-[var(--ill-box)] ${supply.illustration.mobileClassName ?? "h-[150px] w-auto"}`}
-                />
-                <h2 className="text-h3 font-medium text-text-primary">
-                  {supply.title}
-                </h2>
-                {/*
-                  Не флекс, а обычный поток: флекс-контейнер float не обтекает —
-                  его целиком отодвигает в сторону, и лид ужимался в узкую
-                  колонку по всей высоте. В потоке у абзацев укорачиваются
-                  только строки рядом с кадром, ниже они идут во всю ширину.
-                */}
-                <div className="mt-8 space-y-12 text-body-m text-text-secondary lg:mt-0">
-                  {supply.lead}
+      <section aria-label="Варианты поставок" className={CARDS_GRADIENT}>
+        <HorizontalScrollCards>
+          {/* На телефоне карточки идут колонкой. На десктопе общие строки
+              выравнивают заголовки, теги и списки в горизонтальной ленте. */}
+          <div
+            data-cards-track
+            className={`container-page no-scrollbar grid grid-cols-1 gap-y-32 overflow-visible pt-80 pb-64 md:snap-x md:snap-mandatory md:auto-cols-[528px] md:grid-flow-col md:grid-cols-none md:grid-rows-[auto_auto_auto] md:gap-x-24 md:gap-y-0 md:overflow-x-auto ${styles.track}`}
+          >
+            {SUPPLIES.map((supply) => (
+              <article
+                key={supply.id}
+                id={supply.id}
+                className={`relative grid scroll-mt-[120px] grid-rows-[auto_auto_1fr] rounded-24 border border-bg-page p-24 md:row-span-3 md:snap-start md:grid-rows-subgrid md:px-32 ${CARD_GRADIENT}`}
+              >
+                <div className="flex flex-col gap-40 md:gap-[var(--title-gap)]">
+                  <Image
+                    src={supply.illustration.src}
+                    alt=""
+                    width={supply.illustration.width}
+                    height={supply.illustration.height}
+                    aria-hidden
+                    style={
+                      {
+                        "--ill-top": `${supply.illustration.top}px`,
+                        "--ill-box": `${supply.illustration.box}px`,
+                      } as CSSProperties
+                    }
+                    className="pointer-events-none absolute right-8 top-[calc(var(--ill-top)*var(--scale))] h-auto w-[calc(var(--ill-box)*var(--scale))] max-w-[43%] select-none md:right-16 md:max-w-none"
+                  />
+                  <h2 className="text-h3 font-medium text-text-primary">
+                    {supply.title}
+                  </h2>
+                  <div className="space-y-8 text-body-m text-text-secondary">
+                    {supply.lead}
+                  </div>
                 </div>
-              </div>
 
-              {/* Tag (1383:8542) — кружок-бейдж с подписью на белой подложке */}
-              <ul className="mt-24 flex flex-col gap-12">
-                {supply.tags.map((tag) => (
-                  <li
-                    key={tag.label}
-                    className="flex items-center gap-8 rounded-full bg-bg-tag py-8 pr-16 pl-8"
-                  >
-                    <Image
-                      src={tag.icon}
-                      alt=""
-                      width={24}
-                      height={24}
-                      className="size-[24px] shrink-0"
-                    />
-                    <span className="text-caption text-text-primary">
-                      {tag.label}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                {/* Tag (1383:8542) — кружок-бейдж с подписью на белой подложке */}
+                <ul className="mt-16 flex flex-col gap-8">
+                  {supply.tags.map((tag) => (
+                    <li
+                      key={tag.label}
+                      className="flex items-center gap-8 rounded-full bg-bg-tag py-[var(--tag-padding,8px)] pr-16 pl-8"
+                    >
+                      <Image
+                        src={tag.icon}
+                        alt=""
+                        width={24}
+                        height={24}
+                        className="size-[24px] shrink-0"
+                      />
+                      <span className="text-caption text-text-primary">
+                        {tag.label}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="mt-32 flex flex-col gap-32">
-                {/* Benefit list (4071:15197) — точка 8 в боксе 24 + описание */}
-                <ul className="flex flex-col gap-16">
+                <ul className="mt-24 flex flex-col gap-12">
                   {supply.benefits.map((benefit) => (
-                    <li key={benefit.title} className="flex flex-col gap-8">
+                    <li key={benefit.title} className="flex flex-col gap-4">
                       <div className="flex items-start gap-8">
                         <span
                           aria-hidden
-                          className="flex size-[24px] shrink-0 items-center justify-center"
+                          className="flex h-[18px] w-[24px] shrink-0 items-center justify-center"
                         >
                           <span className="size-[8px] rounded-full bg-icon-primary" />
                         </span>
@@ -636,18 +616,13 @@ export default function PricingPage() {
                     </li>
                   ))}
                 </ul>
-
-                {/*
-                  Ссылки «Подробнее» под карточками поставок больше нет: она
-                  вела на форму заявки, а в макете под списком преимуществ
-                  ничего не стоит (проверено 28.09.2026 по замечаниям с
-                  тестового стенда). Раньше она была прижата к низу карточки
-                  (4071:15207 — y=878 при 940).
-                */}
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+          <div className="hidden justify-center pb-16 md:flex">
+            <CarouselNavigation />
+          </div>
+        </HorizontalScrollCards>
       </section>
 
       {/* ── Comparison (3956:35218 / 4158:77703) ── */}
