@@ -119,18 +119,6 @@ const CATEGORIES: Category[] = [
     ],
   },
   {
-    title: <>Карты и&nbsp;геосервисы</>,
-    products: [{ label: "2ГИС", slug: "2gis" }],
-  },
-  {
-    title: <>CRM-системы</>,
-    products: [
-      { label: "amoCRM", slug: "amocrm" },
-      { label: "Битрикс24", slug: "bitrix24" },
-      { label: "YClients", slug: "yclients" },
-    ],
-  },
-  {
     title: <>ERP и&nbsp;учетные системы</>,
     products: [
       { label: "1С", slug: "1c" },
@@ -141,17 +129,70 @@ const CATEGORIES: Category[] = [
     ],
   },
   {
-    title: (
-      <>
-        Управление задачами <br className="hidden lg:inline" />и проектами
-      </>
-    ),
+    title: <>Управление проектами</>,
     products: [
       { label: "Asana", slug: "asana" },
       { label: "Jira", slug: "jira" },
       { label: "Яндекс Трекер", slug: "yandex-tracker" },
       { label: "Кайтен", slug: "kaiten" },
       { label: "Miro", slug: "miro" },
+    ],
+  },
+  {
+    title: <>Маркетинг и&nbsp;аналитика</>,
+    products: [
+      { label: "MPSTATS", slug: "mpstats" },
+      { label: "Mindbox", slug: "mindbox" },
+      { label: "Unisender", slug: "unisender" },
+      { label: "Roistat", slug: "roistat" },
+      { label: "Яндекс Директ", slug: "yandex-direct" },
+      { label: "Яндекс Метрика", slug: "yandex-metrika" },
+    ],
+  },
+  {
+    title: <>CRM-системы</>,
+    products: [
+      { label: "amoCRM", slug: "amocrm" },
+      { label: "Битрикс24", slug: "bitrix24" },
+      { label: "YClients", slug: "yclients" },
+    ],
+  },
+  {
+    title: <>Обучение и&nbsp;рекрутинг</>,
+    products: [
+      { label: "HeadHunter", slug: "headhunter" },
+      { label: "Huntflow", slug: "huntflow" },
+      { label: "Цифровой СберУниверситет", slug: "sberuniversity" },
+    ],
+  },
+  {
+    title: <>Базы знаний и&nbsp;поиск</>,
+    products: [
+      { label: "Confluence", slug: "confluence" },
+      { label: "Яндекс Wiki", slug: "yandex-wiki" },
+      { label: "Веб-поиск", slug: "web-search" },
+    ],
+  },
+  {
+    title: <>Маркетплейсы</>,
+    products: [
+      { label: "Ozon для продавцов", slug: "ozon-sellers" },
+      { label: "Яндекс Маркет для продавцов", slug: "yandex-market" },
+    ],
+  },
+  {
+    title: <>Закупки и&nbsp;контрагенты</>,
+    products: [
+      { label: "Маркер", slug: "marker" },
+      { label: "СПАРК", slug: "spark" },
+      { label: "SmartX", slug: "smartx" },
+    ],
+  },
+  {
+    title: <>Финансы и&nbsp;право</>,
+    products: [
+      { label: "Cbonds", slug: "cbonds" },
+      { label: "Гарант", slug: "garant" },
     ],
   },
   {
@@ -162,31 +203,19 @@ const CATEGORIES: Category[] = [
     ],
   },
   {
-    title: <>Обучение и&nbsp;рекрутинг</>,
-    products: [
-      { label: "HeadHunter", slug: "headhunter" },
-      { label: "Huntflow", slug: "huntflow" },
-    ],
-  },
-  {
-    title: <>Маркетинг и&nbsp;аналитика</>,
-    products: [
-      { label: "MPSTATS", slug: "mpstats" },
-      { label: "Mindbox", slug: "mindbox" },
-      { label: "Unisender", slug: "unisender" },
-    ],
-  },
-  {
-    title: <>Базы знаний</>,
-    products: [
-      { label: "Confluence", slug: "confluence" },
-      { label: "Яндекс Wiki", slug: "yandex-wiki" },
-    ],
-  },
-  {
     title: <>Вебинары и&nbsp;мероприятия</>,
     products: [
       { label: "Яндекс Телемост", slug: "yandex-telemost" },
+    ],
+  },
+  {
+    title: <>Карты и&nbsp;геосервисы</>,
+    products: [{ label: "2ГИС", slug: "2gis" }],
+  },
+  {
+    title: <>Администрирование</>,
+    products: [
+      { label: "Яндекс Администрирование", slug: "yandex-admin" },
     ],
   },
   {
@@ -441,7 +470,7 @@ export default function ConnectorsPage() {
           <div className="flex flex-col gap-12 md:gap-16">
             <Kicker>Интеграции</Kicker>
             <h2 className="text-h3 font-medium text-text-primary md:text-h2">
-              35+ готовых интеграций <br className="hidden md:inline" />
+              50&nbsp;+ готовых интеграций <br className="hidden md:inline" />
               уже на&nbsp;платформе
             </h2>
             <p className="text-body-l text-text-primary">
@@ -455,7 +484,7 @@ export default function ConnectorsPage() {
                 key={i}
                 className={`flex flex-col gap-24 rounded-24 p-32 drop-shadow-[0_12px_24px_#60738f33] ${
                   category.wide
-                    ? `lg:col-span-2 ${OWN_CARD_GRADIENT}`
+                    ? `md:col-span-2 ${OWN_CARD_GRADIENT}`
                     : "bg-bg-page"
                 }`}
               >
@@ -484,7 +513,7 @@ export default function ConnectorsPage() {
                             className="size-[32px] shrink-0 rounded-8 bg-neutral-100"
                           />
                         )}
-                        <span className="text-body-l text-text-primary">
+                        <span className="min-w-0 text-body-l text-text-primary [overflow-wrap:anywhere]">
                           {product.label}
                         </span>
                       </li>

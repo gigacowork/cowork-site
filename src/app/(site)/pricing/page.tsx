@@ -637,7 +637,7 @@ export default function PricingPage() {
               Сравните варианты поставки
             </h2>
             <p className="text-body-l text-text-secondary">
-              Выберите модель размещения GigaCowork под&nbsp;требования вашей
+              Выберите способ размещения GigaCowork под&nbsp;требования вашей
               инфраструктуры, безопасности и&nbsp;масштаба.
             </p>
           </div>

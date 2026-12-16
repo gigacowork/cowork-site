@@ -113,7 +113,7 @@ export function Composer() {
     <div className={styles.composerFooter}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={asset("/img/kommersant-promo/logo-figma.svg")} width={125} height={27} alt="GigaCowork" />
-      <span>+ 40 интеграций <Svg name="chevrons-down-up" /></span>
+      <span>50&nbsp;+ интеграций <Svg name="chevrons-down-up" /></span>
     </div>
   </div>;
 }

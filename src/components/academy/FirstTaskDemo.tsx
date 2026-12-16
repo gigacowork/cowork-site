@@ -249,7 +249,7 @@ export default function FirstTaskDemo({ compact = false, showSteps = false, stab
                   </div>
                 </div>
               </div>
-              <div className={styles.connectorsRow}><span className={styles.connectorAvatars}><i>24</i><i>J</i><i>1C</i></span><span>+ 40 интеграций⌄</span></div>
+              <div className={styles.connectorsRow}><span className={styles.connectorAvatars}><i>24</i><i>J</i><i>1C</i></span><span>50&nbsp;+ интеграций⌄</span></div>
             </div>
             {scene === 1 && upload.menuOpen && (
               // eslint-disable-next-line @next/next/no-img-element
