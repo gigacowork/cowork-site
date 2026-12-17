@@ -143,7 +143,6 @@ const CATEGORIES: Category[] = [
     products: [
       { label: "MPSTATS", slug: "mpstats" },
       { label: "Mindbox", slug: "mindbox" },
-      { label: "Unisender", slug: "unisender" },
       { label: "Roistat", slug: "roistat" },
       { label: "Яндекс Директ", slug: "yandex-direct" },
       { label: "Яндекс Метрика", slug: "yandex-metrika" },
