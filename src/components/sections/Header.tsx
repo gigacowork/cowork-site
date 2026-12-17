@@ -204,6 +204,7 @@ export function Header() {
   const showHomePromo =
     promoVisible &&
     (trimSlash(pathname) === "/" ||
+      trimSlash(pathname) === "/test" ||
       pathname === "/ai-for-smb" ||
       pathname.startsWith("/ai-for-smb/") ||
       trimSlash(pathname) === "/ai-academy/course-smb");
