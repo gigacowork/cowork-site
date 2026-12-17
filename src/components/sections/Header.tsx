@@ -201,10 +201,11 @@ export function Header() {
   const [openMobile, setOpenMobile] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const testHome = trimSlash(pathname) === "/test";
   const showHomePromo =
     promoVisible &&
     (trimSlash(pathname) === "/" ||
-      trimSlash(pathname) === "/test" ||
+      testHome ||
       pathname === "/ai-for-smb" ||
       pathname.startsWith("/ai-for-smb/") ||
       trimSlash(pathname) === "/ai-academy/course-smb");
@@ -297,8 +298,8 @@ export function Header() {
         узких экранах контейнер шире окна — там `max` оставляет те же 10. По
         вертикали — 8 от краёв шапки.
 
-        На телефоне плашка отступает от краёв окна на 8px, чтобы скругление
-        было видно и кнопки оставались внутри неё.
+        На телефоне плашка отступает от краёв окна на 8px. В тестовой версии
+        отступ от окна 4px, а между плашкой и содержимым — 16px.
 
         Подложка ограничена высотой строки навигации: раскрывающаяся панель
         не должна растягивать таблетку. При открытии мобильного/планшетного
@@ -311,7 +312,7 @@ export function Header() {
           menuOpen
             ? "inset-x-0 top-[var(--home-promo-h,0px)] h-[var(--header-h)] bg-bg-page"
             : PILL_NAV
-              ? "inset-x-[8px] top-[calc(var(--home-promo-h,0px)+8px)] h-[calc(var(--header-h)-16px)] rounded-[98px] bg-[rgba(255,255,255,0.78)] backdrop-blur-[11px] md:inset-x-[max(10px,calc((100%_-_1280px)/2_+_10px))]"
+              ? `${testHome ? "inset-x-[4px]" : "inset-x-[8px]"} top-[calc(var(--home-promo-h,0px)+8px)] h-[calc(var(--header-h)-16px)] rounded-[98px] bg-[rgba(255,255,255,0.78)] backdrop-blur-[11px] md:inset-x-[max(10px,calc((100%_-_1280px)/2_+_10px))]`
               : "inset-x-0 top-[var(--home-promo-h,0px)] h-[var(--header-h)] bg-bg-page/85 backdrop-blur-[6px]"
         } ${surface ? "opacity-100" : "opacity-0"}`}
       />
@@ -322,7 +323,7 @@ export function Header() {
         действий, и без фиксированной высоты полоса схлопывалась бы под
         крестик, а логотип прыгал вверх.
       */}
-      <div className="container-page flex min-h-[var(--header-h)] items-center justify-between py-16">
+      <div className={`container-page flex min-h-[var(--header-h)] items-center justify-between py-16 ${testHome ? "max-md:px-[20px]!" : ""}`}>
         {/* Logo — desktop 155×33, mobile 117×25 */}
         {/*
           На главной клик по логотипу никуда не ведёт — маршрут тот же, и Next

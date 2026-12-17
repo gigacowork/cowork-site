@@ -47,8 +47,11 @@
 .file { padding: 13px 16px; border: 1px solid var(--line); border-radius: 14px; justify-content: space-between; font-size: 15px; }
 .file small { display: block; margin-top: 4px; color: #646970; font-size: 12px; }
 .actions { justify-content: space-between; font-size: 13px; color: #59606a; flex-wrap: wrap; }
-.actions a { color: #3458c7; }
-.actions :is(a,button):hover { text-decoration: underline; }
+.actions button:hover { text-decoration: underline; }
+.tryButton { background: #000; color: #fff; }
+@media (hover: hover) {
+  .tryButton:hover { background: var(--color-action-primary-hover); }
+}
 .details { gap: 14px; }
 .details section, .details details { padding: 16px; border-radius: 16px; border: 1px solid var(--line); }
 .details h3, .details summary { font-size: 15px; font-weight: 500; }

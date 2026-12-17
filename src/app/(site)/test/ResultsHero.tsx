@@ -93,10 +93,11 @@ function TypedPrompt({ text, animate }: { text: string; animate: boolean }) {
 
 export default function ResultsHero() {
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [visible, setVisible] = useState(true);
   const [opened, setOpened] = useState(false);
   const [animate, setAnimate] = useState(false);
+  const playing = animate && !keyboardFocus && visible && !opened;
   const hero = useRef<HTMLElement>(null);
   const result = useRef<HTMLDialogElement>(null);
   const touch = useRef<{x:number; y:number} | null>(null);
@@ -110,7 +111,6 @@ export default function ResultsHero() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const setup = () => {
       setAnimate(!reduced.matches);
-      setPlaying(!reduced.matches);
     };
     const reset = () => {
       result.current?.close();
@@ -137,10 +137,10 @@ export default function ResultsHero() {
   }, []);
 
   useEffect(() => {
-    if (!playing || !visible || opened) return;
+    if (!playing) return;
     const timer = setTimeout(() => move(1), interval);
     return () => clearTimeout(timer);
-  }, [playing, visible, opened, index]);
+  }, [playing, index]);
 
   useEffect(() => {
     const kind = new URLSearchParams(location.search).get("scenario");
@@ -173,9 +173,14 @@ export default function ResultsHero() {
       <HeroImage desktop="/img/pic_home.webp" mobile="/img/pic_home_mob-no-arc.webp"
         className={`${styles.backdrop} absolute inset-0 -z-10 size-full object-cover object-top opacity-50`} />
       <h1 id="hero-title">Делегируйте работу ИИ-агентам</h1>
-      <p className={styles.subtitle}>Повышайте продуктивность сотрудников и ускоряйте процессы компании без изменения ИТ-систем</p>
+      <p className={styles.subtitle}>Повышайте продуктивность сотрудников <span>и ускоряйте процессы компании без изменения ИТ-систем</span></p>
       <div className={styles.carousel} role="region" aria-label="Примеры работы ИИ-агентов"
+        onFocus={e => setKeyboardFocus(e.target.matches(":focus-visible"))}
+        onBlur={e => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setKeyboardFocus(false);
+        }}
         onKeyDown={e => {
+          setKeyboardFocus(true);
           if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
             e.preventDefault();
             move(e.key === "ArrowLeft" ? -1 : 1);
@@ -210,7 +215,7 @@ export default function ResultsHero() {
           })}
         </div>
         <div className={styles.chat} aria-live={playing ? "off" : "polite"}>
-          <TypedPrompt key={index} text={prompt} animate={animate && playing} />
+          <TypedPrompt key={index} text={prompt} animate={animate} />
           <div className={styles.tools}>
             <span><Icon src={icon} className="size-[1.3em]" />{title}</span>
             <button type="button" onClick={show} aria-haspopup="dialog">
@@ -220,9 +225,6 @@ export default function ResultsHero() {
         </div>
         <div className={styles.controls}>
           <button aria-label="Предыдущий сценарий" onClick={() => move(-1)}><Icon src="/img/icons/pagination-arrow-left.svg" className="size-[20px]" /></button>
-          <button aria-label={playing ? "Приостановить карусель" : "Запустить карусель"} onClick={() => setPlaying(v => !v)}>
-            {playing ? <i /> : <Icon src="/img/icons/play.svg" className="size-[15px]" />}
-          </button>
           <button aria-label="Следующий сценарий" onClick={() => move(1)}><Icon src="/img/icons/pagination-arrow-right.svg" className="size-[20px]" /></button>
         </div>
       </div>

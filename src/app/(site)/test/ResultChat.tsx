@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "@/components/ui/Image";
+import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import { homeScenarios } from "@/components/interactive/scenario-demo/home-scenarios";
 import { resultFile, results, type ResultKind } from "./results";
@@ -87,7 +88,7 @@ export default function ResultChat({ slides, index, select, close }: Props) {
           </a>
           <div className={styles.actions}>
             <button onClick={close}>К другим примерам</button>
-            <Link href="/lead/">Попробовать платформу</Link>
+            <Button href="/lead" size="lg" className={styles.tryButton}>Попробовать</Button>
           </div>
         </div>
         <aside className={styles.details}>

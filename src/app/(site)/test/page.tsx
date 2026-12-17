@@ -29,7 +29,7 @@ export default function TestHome() {
     <>
       <SpecialProjectCapsule />
       <ResultsHero />
-      <Clients paddingClassName="pt-32 pb-48 md:pt-40 md:pb-64" />
+      <Clients paddingClassName="pt-[66px] pb-48 md:pt-[95px] md:pb-64" />
       <StackingCards><HowAgentsWork /></StackingCards>
       <CountUp><Metrics /></CountUp>
       <TokenIllustrations><UnlimitedTokens /></TokenIllustrations>
