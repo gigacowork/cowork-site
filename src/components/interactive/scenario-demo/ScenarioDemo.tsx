@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useState, type ReactNode, type RefObject } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { asset } from "@/lib/asset";
 import { CustomerRequestResult, customerRequestPhase } from "./CustomerRequestResult";
@@ -101,19 +101,46 @@ export function Choices({ remaining, onChoose, hintRef, initial = false, contain
     </button>)}
   </div>;
 }
-export function Composer() {
-  return <div className={styles.composer}>
+type ComposerProps = {
+  preview?: { prompt: ReactNode; showResult: () => void };
+};
+
+export function Composer({ preview }: ComposerProps) {
+  // The carousel uses the compact ChatInput from Figma 2513:13995.
+  const icon = (name: string, size = 20) => (
+    preview && name !== "square-slash"
+      ? <Svg name={`/img/test-chat/composer/${name}.svg`} size={name === "chevrons-down-up" ? 20 : 16} />
+      : <Svg name={name} size={preview ? 16 : size} />
+  );
+
+  return <div className={preview ? `${styles.composer} ${styles.preview}` : styles.composer}>
     <div className={styles.input}>
-      <textarea disabled rows={2} placeholder="Чем я могу помочь?" aria-label="Сообщение чату — выберите подсказку выше" />
-      <div className={styles.tools} aria-hidden="true">
-        <span><Svg name="plus" /><Svg name="square-slash" /><span className={styles.agent}><Svg name="dog" size={14} /> Агент <Svg name="chevron-down" size={12} /></span></span>
-        <span><Svg name="microphone" /><span className={styles.send}><Svg name="arrow-up" size={24} /></span></span>
+      {preview ? preview.prompt : <textarea disabled rows={2} placeholder="Чем я могу помочь?" aria-label="Сообщение чату — выберите подсказку выше" />}
+      <div className={styles.tools}>
+        <span aria-hidden="true">
+          {icon("plus")}{icon("square-slash")}
+          <span className={styles.agent}>{icon("dog", 14)} Агент {icon("chevron-down", 12)}</span>
+        </span>
+        <span>
+          {icon("microphone")}
+          {preview ? (
+            <button type="button" className={styles.send} onClick={preview.showResult}
+              aria-haspopup="dialog" aria-label="Показать результат" title="Показать результат">
+              {icon("arrow-up")}
+            </button>
+          ) : <span className={styles.send}>{icon("arrow-up", 24)}</span>}
+        </span>
       </div>
     </div>
     <div className={styles.composerFooter}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset("/img/kommersant-promo/logo-figma.svg")} width={125} height={27} alt="GigaCowork" />
-      <span>50&nbsp;+ интеграций <Svg name="chevrons-down-up" /></span>
+      {!preview && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={asset("/img/kommersant-promo/logo-figma.svg")} width={125} height={27} alt="GigaCowork" />
+      )}
+      <span>
+        {preview && <Icon src="/img/test-chat/blocks.svg" className="size-[16px]" />}
+        50&nbsp;+ интеграций {icon("chevrons-down-up")}
+      </span>
     </div>
   </div>;
 }

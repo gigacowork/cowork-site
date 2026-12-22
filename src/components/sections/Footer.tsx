@@ -131,7 +131,7 @@ const CONTACTS = [
 
 const TELEGRAM_LINKS = [
   {
-    label: "Канал про ИИ",
+    label: "Генеративный эффект",
     href: "https://t.me/GenAIeffect",
     image: "/img/footer/telegram-channel.svg",
   },
@@ -162,7 +162,7 @@ export function Footer() {
         {/* Footer / Top Row — 720:2031 (desktop) / 741:2741 (mobile) */}
         <div className="flex flex-col gap-64 md:flex-row md:gap-64 min-[1440px]:gap-[160px]">
           {/* Footer / Brand Column — 720:2032 */}
-          <div className="flex flex-col gap-40 md:w-[240px] md:shrink-0 xl:max-[1340px]:w-[180px]">
+          <div className="flex flex-col gap-40 md:w-[240px] md:shrink-0 xl:max-[1400px]:w-[180px]">
             <Link href="/" aria-label="GigaCowork" className="block w-[161px]">
               <Image
                 src="/img/footer/logo-gigacowork.svg"
@@ -261,8 +261,7 @@ export function Footer() {
           </p>
 
           {/*
-            Ссылка на ИТ-аккредитацию и документы. Страница открывается
-            внутри сайта, PDF — в новой вкладке.
+            Страница ИТ-аккредитации открывается внутри сайта, PDF — в новой вкладке.
           */}
           <ul className="flex flex-col gap-12 md:flex-row md:flex-wrap md:justify-end md:gap-x-32 md:gap-y-12">
             <li>

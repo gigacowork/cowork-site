@@ -7,6 +7,7 @@ const GRADIENT = "md:bg-[image:linear-gradient(68.54deg,#C5F8E5_0.95%,#DCF9FF_50
 export const SEAFOOD_CASES: CaseStudy[] = [
   {
     slug: "ocean-financial-deal",
+    seoTitle: "Океан — финансовое обоснование покупки актива с помощью ИИ",
     company: "Океан",
     metric: "1 день",
     metricCaption: "на подготовку обоснования сделки вместо двух недель",
@@ -50,6 +51,7 @@ export const SEAFOOD_CASES: CaseStudy[] = [
   },
   {
     slug: "fishstat-price-forecast",
+    seoTitle: "FishStat — как ИИ прогнозирует оптовые цены на рыбу",
     company: "FishStat",
     metric: "97%",
     metricCaption: "точность прогноза цены на рыбу на горизонте двух месяцев",

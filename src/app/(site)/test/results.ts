@@ -1,9 +1,18 @@
-import { asset } from "@/lib/asset";
+import { homeScenarios } from "@/components/interactive/scenario-demo/home-scenarios";
 import type { Kind } from "@/components/interactive/scenario-demo/ScenarioDemo";
 
 export type ResultKind = Exclude<Kind, "news">;
 
-type Result = {
+export function resultInputs(kind: ResultKind) {
+  const { files, connection } = homeScenarios.find(item => item.kind === kind)!;
+  const sources = kind === "report"
+    ? [{ name: "1С", logo: "1c.webp" }]
+    : connection?.sources;
+  return { files, sources };
+}
+
+export type Result = {
+  recurring?: boolean;
   answer: string;
   columns: string[];
   rows: string[][];
@@ -32,7 +41,7 @@ export const results: Record<ResultKind, Result> = {
     filename: "Сравнение поставщиков.csv",
   },
   report: {
-    answer: "В сентябре расходы превысили план на 216 000 ₽, или на 7,2%.",
+    answer: "За прошлый месяц расходы превысили план на 216 000 ₽, или на 7,2%.",
     columns: ["Расходы", "План", "Факт"],
     rows: [
       ["Логистика", "600 000 ₽", "708 000 ₽"],
@@ -40,10 +49,10 @@ export const results: Record<ResultKind, Result> = {
       ["Всего", "3 000 000 ₽", "3 216 000 ₽"],
     ],
     highlight: 2,
-    note: "Половина перерасхода пришлась на логистику. Из-за дополнительных поставок она обошлась на 108 000 ₽ дороже, чем планировали. Данные о сделках из amoCRM и разбивка расходов из 1С — в отчёте.",
-    steps: ["Собрать сделки из amoCRM", "Загрузить расходы из 1С", "Сопоставить расходы с планом", "Подготовить отчёт в Excel"],
+    note: "Половина перерасхода пришлась на логистику. Из-за дополнительных поставок она обошлась на 108 000 ₽ дороже, чем планировали.",
+    steps: ["Загрузить план и фактические расходы из 1С", "Сравнить расходы по статьям", "Рассчитать отклонение от плана", "Подготовить отчёт в Excel"],
     skills: ["Анализ данных", "Работа с Excel"],
-    filename: "Отчёт за сентябрь.xlsx",
+    filename: "Отчёт за прошлый месяц.xlsx",
   },
   "candidate-selection": {
     answer: "Предлагаю пригласить кандидата А. Только в его резюме указаны все три навыка из профиля вакансии.",
@@ -60,18 +69,21 @@ export const results: Record<ResultKind, Result> = {
     filename: "Сравнение резюме.csv",
   },
   "customer-request": {
-    answer: "Создал в amoCRM сделку для кафе «Корица и мёд». Подготовил ответ Анне Лапиной. Письмо ждёт вашего подтверждения.",
-    columns: ["Параметр заказа", "Данные из письма"],
+    recurring: true,
+    answer: "В 10:00 проверил почту. За последние 15 минут пришёл один новый заказ от кофейни «Кофе на Парковой». Проверил, что в amoCRM такой сделки ещё нет, и создал её на 16 300 ₽. Рассчитал стоимость по прайсу типографии.",
+    columns: ["Заказ", "Расчёт", "Сумма"],
     rows: [
-      ["Продукция", "Карточки для меню, А6"],
-      ["Тираж", "300 шт."],
-      ["Печать", "С двух сторон"],
-      ["Получение", "Самовывоз до 20 ноября"],
+      ["Круглые наклейки, 50 мм", "1 000 × 11 ₽", "11 000 ₽"],
+      ["Двусторонние карточки А6", "200 × 22 ₽", "4 400 ₽"],
+      ["Доставка по городу", "1 рейс", "900 ₽"],
+      ["Итого", "", "16 300 ₽"],
+      ["Аванс", "50%", "8 150 ₽"],
     ],
-    note: "Анна, добрый день! Подскажите, пожалуйста, какую бумагу вы предпочитаете для карточек меню и нужна ли цветная печать с обеих сторон? После этого рассчитаем стоимость заказа.",
-    steps: ["Найти письмо Анны", "Проверить заявку в amoCRM", "Создать сделку", "Подготовить черновик ответа"],
-    skills: ["Разбор заявки", "Деловая переписка"],
-    filename: "Ответ Анне Лапиной.txt",
+    highlight: 3,
+    note: "Анна, добрый день! Печать 1 000 круглых наклеек диаметром 50 мм и 200 двусторонних карточек А6 с доставкой по городу обойдётся в 16 300 ₽. Аванс — 8 150 ₽. Изготовим заказ за четыре рабочих дня после получения аванса и утверждения макетов. Пришлите, пожалуйста, макеты и адрес доставки.",
+    steps: ["Проверить новые письма", "Сверить заказ с открытыми сделками", "Рассчитать стоимость по прайсу", "Создать сделку в amoCRM", "Подготовить ответ Анне"],
+    skills: ["Разбор заказов", "Расчёт по прайсу", "Деловая переписка"],
+    filename: "Ответ кофейне «Кофе на Парковой».txt",
   },
   contract: {
     answer: "Нашёл два спорных условия. В договоре нет точного срока оплаты, а поставщик может сам изменить цену.",
@@ -86,13 +98,3 @@ export const results: Record<ResultKind, Result> = {
     filename: "Замечания к договору.csv",
   },
 };
-
-export function resultFile(kind: ResultKind) {
-  if (kind === "report") return asset("/data/kommersant-report-amocrm-1c.xlsx");
-  const { columns, rows, note } = results[kind];
-  if (kind === "customer-request") return "data:text/plain;charset=utf-8," + encodeURIComponent(note);
-  const csv = [columns, ...rows].map(row =>
-    row.map(value => '"' + value.replaceAll('"', '""') + '"').join(";")
-  ).join("\r\n");
-  return "data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + csv);
-}

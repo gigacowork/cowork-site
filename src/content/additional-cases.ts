@@ -12,6 +12,7 @@ const [, trendGroupMetric] = SOURCE_CASE_STORIES["trend-group-documents"].metric
 const additionalCasesDraft: CaseStudy[] = [
   {
     slug: "aleka-group",
+    seoTitle: "ALEKA GROUP — подбор квартир с ИИ во время звонка",
     company: "ALEKA GROUP",
     metric: "≈3 мин",
     metricCaption: "от разговора до персонального предложения",
@@ -50,6 +51,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "alliance-estimates",
+    seoTitle: "Альянс — ИИ-агент для расчёта и проверки строительных смет",
     company: "Альянс",
     metric: ">75%",
     metricCaption: "меньше времени на смету и предложение",
@@ -84,6 +86,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "national-legal-college",
+    seoTitle: "Национальная юридическая коллегия — контроль задач с ИИ",
     company: "Национальная юридическая коллегия",
     metric: "100%",
     metricCaption: "открытых задач с контролем результата",
@@ -123,6 +126,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "nvm-apartments",
+    seoTitle: "ГК НВМ — коммерческое предложение на квартиру за шесть минут",
     company: "ГК НВМ",
     metric: "6 мин",
     metricCaption: "на подготовку предложения покупателю",
@@ -160,6 +164,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "plato-development",
+    seoTitle: "ПЛАТО Девелопмент — анализ финансовых моделей и договоров с ИИ",
     company: "ПЛАТО Девелопмент",
     metric: "до 70%",
     metricCaption: "быстрее подготовка документов и аналитики",
@@ -198,6 +203,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "evolenta-content",
+    seoTitle: "Эволента — как три ИИ-агента готовят новости для семи каналов",
     company: "Эволента",
     metric: "1 ч",
     metricCaption: "на подготовку новости вместо пяти часов",
@@ -236,6 +242,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "elsi-project-management",
+    seoTitle: "ГК ЭЛСИ — протоколы встреч и отчётность по проекту с ИИ",
     company: "ГК ЭЛСИ",
     metric: ">170 ч",
     metricCaption: "высвобождено за три месяца работы",
@@ -276,6 +283,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "permegi-marketplaces",
+    seoTitle: "PERMEGI — контроль цен и остатков на Wildberries и Ozon с ИИ",
     company: "PERMEGI",
     metric: "до 30%",
     metricCaption: "меньше ручных операций на маркетплейсах",
@@ -316,6 +324,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "universal-tenders",
+    seoTitle: "ТК «Универсал» — как TenderOps анализирует тендеры с ИИ",
     company: "ТК «Универсал»",
     metric: universalMetric.sourceValue,
     metricCaption: universalMetric.label,
@@ -356,6 +365,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "razum-procurement",
+    seoTitle: "РАЗУМ — сравнение коммерческих предложений подрядчиков с ИИ",
     company: "РАЗУМ",
     metric: razumMetric.sourceValue,
     metricCaption: razumMetric.label,
@@ -393,6 +403,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "pobeda-marketing-sales",
+    seoTitle: "ГК «ПОБЕДА» — ИИ для маркетинга и продаж у девелопера",
     company: "ГК «ПОБЕДА»",
     metric: "2 ч",
     metricCaption: "на отчёт вместо двух рабочих дней",
@@ -426,6 +437,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "terminal-ilinka-operations",
+    seoTitle: "Терминал Ильинка — цифровой двойник нефтетерминала и 9 ИИ-агентов",
     company: "Терминал Ильинка",
     metric: "85%",
     metricCaption: "рутинных операций берут на себя агенты",
@@ -464,6 +476,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "aks-catering",
+    seoTitle: "Арктик Катеринг Сервис — ИИ для питания в вахтовых посёлках",
     company: "Арктик Катеринг Сервис",
     metric: "4 агента",
     metricCaption: "помогают организовать питание на вахте",
@@ -501,6 +514,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "smit-retail-operations",
+    seoTitle: "ГК СМИТ — как работают 34 ИИ-агента в торговле стройматериалами",
     company: "ГК СМИТ",
     metric: "≈136 ч",
     metricCaption: "сэкономлено за первый месяц",
@@ -537,6 +551,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "vmeste-development",
+    seoTitle: "ГК «Вместе» — автоматизация финансовой отчётности в строительстве",
     company: "ГК «Вместе»",
     metric: "×10",
     metricCaption: "быстрее отчёты, документы и сверки",
@@ -576,6 +591,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "trend-group-documents",
+    seoTitle: "Тренд Групп — ИИ для договоров и внутренних запросов в пяти отделах",
     company: "Тренд Групп",
     metric: trendGroupMetric.sourceValue,
     metricCaption: trendGroupMetric.label,
@@ -612,6 +628,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "loglab-logistics-documents",
+    seoTitle: "ЛогЛаб — ИИ для обработки документов в международной логистике",
     company: "ЛогЛаб",
     metric: "140 ч/мес",
     metricCaption: "экономия рабочего времени команды",
@@ -649,6 +666,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "telefonika-sales-analytics",
+    seoTitle: "Телефоника — анализ продаж магазинов по выгрузке из 1С с ИИ",
     company: "Телефоника",
     metric: "×3",
     metricCaption: "быстрее подготовка аналитического отчёта",
@@ -686,6 +704,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "asp-logistics-orders",
+    seoTitle: "АСП — перенос заказов на перевозку из Битрикс24 в 1С с ИИ",
     company: "АСП Логистический Оператор",
     metric: "75%",
     metricCaption: "меньше времени на типовой заказ",
@@ -723,6 +742,7 @@ const additionalCasesDraft: CaseStudy[] = [
   },
   {
     slug: "element-development-analytics",
+    seoTitle: "Element — прогноз продаж площадей в девелопменте с помощью ИИ",
     company: "Element",
     metric: "97%",
     metricCaption: "точность прогноза реализации площадей",

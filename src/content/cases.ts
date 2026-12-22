@@ -153,6 +153,8 @@ export type CaseStory = {
 export type CaseStudy = {
   /** Есть — собирается детальная страница и карточка ведёт на неё. */
   slug?: string;
+  /** Заголовок вкладки и поисковой выдачи. По умолчанию берётся H1. */
+  seoTitle?: string;
   company: string;
   metric: string;
   metricCaption: string;
@@ -656,6 +658,7 @@ const AMETIST_STORY: CaseStory = {
 export const CASES: CaseStudy[] = [
   {
     slug: "phosagro",
+    seoTitle: "ФосАгро — сравнение резюме и оценка кандидатов с ИИ",
     company: "ФосАгро",
     metric: ">93%",
     metricCaption: "выше скорость поиска кандидата на 1 заявку",
@@ -683,6 +686,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     slug: "apri",
+    seoTitle: "АПРИ — проверка актов КС-2 с ИИ в корпоративном чате",
     company: "АПРИ",
     metric: "91%",
     metricCaption: "актов попадают на проверку в день получения",
@@ -707,6 +711,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     slug: "uralmetkhim",
+    seoTitle: "Уралметхим — распознавание сканов из почты с помощью ИИ",
     company: "Уралметхим",
     metric: "<5 мин",
     metricCaption: "обработка письма со сканом",
@@ -735,6 +740,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     slug: "ametist-radio-scripts",
+    seoTitle: "Аметист — ИИ-сценарист для еженедельной радиопрограммы",
     company: "Аметист",
     metric: "90%",
     metricCaption: "соответствия авторскому замыслу по оценке автора",
@@ -759,6 +765,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     slug: "directum",
+    seoTitle: "Directum RX Intelligence — работа с документами через GigaChat API",
     company: "Directum",
     metric: "80%",
     metricCaption: "компаний-клиентов рассматривали только отечественное решение",
@@ -783,6 +790,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     slug: "bi-group",
+    seoTitle: "BI Group — ИИ-помощник для записи покупателей на встречу",
     company: "BI Group",
     metric: "90%",
     metricCaption: "консультаций автоматизировано с помощью ИИ-помощника",
@@ -807,6 +815,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     slug: "versta-io",
+    seoTitle: "versta.io — контроль качества диалогов с помощью Fedot AI",
     company: "versta.io",
     metric: "100%",
     metricCaption: "обращений анализируется без участия человека",

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import MediaFeed, { type Article } from "@/components/interactive/MediaFeed";
+import MediaFeed from "@/components/interactive/MediaFeed";
+import type { Article } from "@/components/ui/MediaCard";
 import SubscribeForm from "@/components/interactive/SubscribeForm";
 import { HeroImage } from "@/components/ui/HeroImage";
 import { Kicker } from "@/components/ui/Kicker";
@@ -9,7 +10,7 @@ import { pageMetadata } from "@/lib/site";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { BLOG_ARTICLES } from "@/content/blog-articles";
 import { NEWS_ARTICLES, newsDateLabel } from "@/content/news-articles";
-import { PRESS_MENTIONS } from "@/content/press-mentions";
+import { PRESS_ARTICLES } from "@/content/press-articles";
 import { MediaText } from "@/components/ui/MediaText";
 
 /**
@@ -41,52 +42,8 @@ export const metadata: Metadata = pageMetadata({
 
 /* ──────────────────────────────── данные ───────────────────────────────── */
 
-// Размеры учитывают пропорции и плотность каждого логотипа.
-const PRESS_LOGOS: Record<string, Article["sourceLogo"]> = {
-  "РБК": { src: "/img/media/logos/rbc.svg", width: 90, height: 24 },
-  "Ведомости": { src: "/img/media/logos/vedomosti.svg", width: 121, height: 23 },
-  "Коммерсантъ": { src: "/img/media/logos/kommersant.svg", width: 143, height: 20 },
-  "Российская газета": { src: "/img/media/logos/rg.svg", width: 80, height: 24 },
-  "Комсомольская правда": { src: "/img/media/logos/kp.svg", width: 119, height: 22 },
-  CNews: { src: "/img/media/logos/cnews.svg", width: 133, height: 26 },
-  "ICT Online": { src: "/img/media/logos/ict-online.svg", width: 153, height: 26 },
-};
-
 /** Материалы ленты; сетка «две обычные + одна широкая» задаётся в MediaFeed. */
 const ARTICLES: Article[] = ([
-  {
-    tag: "СМИ о нас",
-    date: "18 октября 2026",
-    publishedAt: "2026-10-18",
-    title: "Бойтесь открытых ИИ, дары приносящих",
-    text: "Открытые ИИ-сервисы могут раскрыть коммерческую тайну: из запросов сотрудников складывается подробная картина бизнеса.",
-    source: "Ведомости",
-    sourceLogo: PRESS_LOGOS["Ведомости"],
-    href: "https://www.vedomosti.ru/opinion/columns/2026/10/19/1238004-boites-otkritih-ii",
-    external: true,
-  },
-  {
-    tag: "СМИ о нас",
-    date: "02 сентября 2026",
-    publishedAt: "2026-09-02",
-    title: "Что умеет российская платформа ИИ‑агентов GigaCowork",
-    text: "В мае 2026 года «Сбер» представил GigaCowork — платформу для создания и управления ИИ‑агентами в компаниях.",
-    source: "РБК",
-    sourceLogo: PRESS_LOGOS["РБК"],
-    href: "https://trends.rbc.ru/trends/industry/cmrm/6a959944d2218d13ecc35dae",
-    external: true,
-  },
-  {
-    tag: "СМИ о нас",
-    date: "01 сентября 2026",
-    publishedAt: "2026-09-01",
-    title: "Агенты нашли работу",
-    text: "Российский ИИ-рынок за 2025 год вырос на 29,7%, до 316,1 млрд руб., а за два года его объем удвоился.",
-    source: "Коммерсант",
-    sourceLogo: PRESS_LOGOS["Коммерсантъ"],
-    href: "https://www.kommersant.ru/doc/8922932",
-    external: true,
-  },
   ...NEWS_ARTICLES.map((article): Article => ({
     tag: "Новости",
     date: newsDateLabel(article.date),
@@ -95,17 +52,7 @@ const ARTICLES: Article[] = ([
     text: article.blocks.find((block) => block.kind === "paragraph")?.text ?? "",
     href: `/media/news/${article.slug}/`,
   })),
-  ...PRESS_MENTIONS.map(({ date, source, title, href }): Article => ({
-    tag: "СМИ о нас",
-    date: newsDateLabel(date),
-    publishedAt: date,
-    title,
-    text: "",
-    source,
-    sourceLogo: PRESS_LOGOS[source],
-    href,
-    external: true,
-  })),
+  ...PRESS_ARTICLES,
   ...BLOG_ARTICLES.map((article): Article => ({
     tag: "Блог",
     date: article.date ?? "",

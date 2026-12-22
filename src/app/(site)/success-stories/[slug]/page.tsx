@@ -52,8 +52,10 @@ export async function generateMetadata({
   const study = findCase(slug);
   if (!study) return {};
 
+  const storyTitle = keepCaseTextTogether(study.story.title);
   return pageMetadata({
-    title: keepCaseTextTogether(study.story.title),
+    title: study.seoTitle ?? storyTitle,
+    ogTitle: storyTitle,
     description: study.story.lead,
     path: `/success-stories/${slug}/`,
   });

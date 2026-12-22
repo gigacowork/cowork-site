@@ -2,10 +2,60 @@ type PressMention = {
   source: string;
   date: string;
   title: string;
+  text?: string;
   href: string;
 };
 
 export const PRESS_MENTIONS: PressMention[] = [
+  {
+    source: "ТАСС",
+    date: "2026-12-21",
+    title: "В Астраханской области создали цифровой двойник нефтетерминала",
+    href: "https://tass.ru/obschestvo/28427139",
+  },
+  {
+    source: "РБК",
+    date: "2026-12-21",
+    title: "Какой ИИ-инструмент выбрать и что ему поручить",
+    href: "https://trends.rbc.ru/trends/industry/cmrm/6b251be764009f3fe3056359",
+  },
+  {
+    source: "РИА Новости",
+    date: "2026-12-18",
+    title: "ИИ-агенты помогают рыбной отрасли прогнозировать цены на продукцию",
+    href: "https://ria.ru/20261218/tseny-2138273183.html",
+  },
+  {
+    source: "РБК",
+    date: "2026-12-18",
+    title: "Чем ИИ-агенты отличаются от чат-ботов и зачем они нужны бизнесу",
+    href: "https://www.rbc.ru/industries/news/6b1954e850c6e0d747a63188",
+  },
+  {
+    source: "Коммерсантъ",
+    date: "2026-12-14",
+    title: "«Сбер» интегрировал сервис для сделок между ИИ-агентами в корпоративную платформу",
+    href: "https://www.kommersant.ru/doc/9183937?ysclid=mxyeumlt2701610558",
+  },
+  {
+    source: "TAdviser",
+    date: "2026-12-11",
+    title: "34 ИИ-агента для торговли: как ГК «СМИТ» сэкономила 136 часов работы сотрудников с помощью платформы GigaCowork",
+    href: "https://www.tadviser.ru/index.php/Статья:34_ИИ-агента_для_торговли:_как_ГК_СМИТ_сэкономила_136_часов_работы_сотрудников_с_помощью_платформы_GigaCowork",
+  },
+  {
+    source: "RB.RU",
+    date: "2026-12-11",
+    title: "Цифровые помощники в реальном бизнесе: опыт красноярских юристов",
+    href: "https://rb.ru/reviews/vnedrenie-ii-agentov-biznes/",
+  },
+  {
+    source: "Эксперт",
+    date: "2026-12-08",
+    title: "Агент «СМИТ»",
+    text: "Как ИИ изменил работу торговой компании из Бурятии",
+    href: "https://expert.ru/tekhnologii/agent-smit/?erid=F7NfYUJCUneVfSVZTUW9",
+  },
   {
     source: "РБК",
     date: "2026-11-30",

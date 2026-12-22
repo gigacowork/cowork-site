@@ -2,78 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 import { HeroImage } from "@/components/ui/HeroImage";
-import Icon from "@/components/ui/Icon";
-import Image from "@/components/ui/Image";
+import { CarouselControl } from "@/components/ui/CarouselControl";
+import ResultPreview from "./ResultPreview";
 import { HERO_RESET_EVENT } from "@/lib/hero-reset";
+import { Composer } from "@/components/interactive/scenario-demo/ScenarioDemo";
 import ResultChat from "./ResultChat";
 import type { ResultKind } from "./results";
 import styles from "./ResultsHero.module.css";
 
-const slides = ([
-  ["offers", "Сравни предложения двух поставщиков с учётом доставки и гарантии", "Сравнение КП", "files-compare"],
-  ["report", "Собери отчёт из amoCRM и 1С. На сколько расходы выше плана?", "Отчёт за сентябрь", "file-chart"],
-  ["candidate-selection", "Сравни три резюме и подскажи, кого пригласить на интервью", "Подбор аналитика", "users-round"],
-  ["customer-request", "Создай сделку по письму Анны и уточни у неё детали заказа", "Заявка клиента", "accounting-mail"],
-  ["contract", "Проверь договор поставки и выдели спорные условия", "Проверка договора", "file-check"],
-] satisfies [ResultKind, string, string, string][]).map(([kind, prompt, title, icon]) => ({
-  kind,
-  prompt, title,
-  icon: `/img/${["files-compare", "file-chart", "file-check"].includes(icon) ? "kommersant-promo-v2" : "icons"}/${icon}.svg`,
-}));
+const slides = [
+  { kind: "offers", title: "Сравнить поставщиков", prompt: "Сравни предложения поставщиков с учётом доставки и гарантии" },
+  { kind: "report", title: "Собрать отчёт о расходах", prompt: "Собери отчёт за прошлый месяц по данным 1С" },
+  { kind: "candidate-selection", title: "Подобрать кандидатов", prompt: "Проведи анализ кандидатов на должность аналитика" },
+  { kind: "customer-request", title: "Обработать заказы из почты", prompt: "Регулярно проверяй заказы в почте, обновляй CRM и готовь ответы по прайсу" },
+  { kind: "contract", title: "Проверить договор", prompt: "Проверь договор поставки и выдели спорные условия" },
+] satisfies { kind: ResultKind; title: string; prompt: string }[];
 
 const cycle = (n: number) => ((n % slides.length) + slides.length) % slides.length;
 const interval = 6200;
-
-function Output({ kind }: { kind: string }) {
-  switch (kind) {
-    case "offers": return <>
-      <b>75 000 ₽</b><p>экономия с поставщиком Б</p>
-      <div className={styles.prices}>
-        <span>А <em>1 225 000 ₽</em></span>
-        <span>Б <em>1 150 000 ₽</em></span>
-      </div>
-      <div className={styles.note}>Доставка включена<br />Гарантия 24 месяца</div>
-      <footer><Icon src="/img/icons/check.svg" className="size-[1.3em]" /> Выгоднее на 6,1%</footer>
-    </>;
-    case "report": return <>
-      <b>+7,2%</b><p>расходы сверх плана</p>
-      <div className={styles.chart}>
-        <div><span>3 млн</span></div><div><span>3,216 млн</span></div>
-      </div>
-      <div className={styles.legend}><span>План</span><span>Факт</span></div>
-      <footer>
-        <Image src="/img/connectors/logos/amocrm.webp" alt="" width={32} height={32} />
-        <Image src="/img/connectors/logos/1c.webp" alt="" width={32} height={32} />
-        amoCRM и 1С
-      </footer>
-    </>;
-    case "contract": return <>
-      <b>2 риска</b><p>в договоре поставки</p>
-      <div className={styles.paper}>
-        <strong>3.1. Порядок оплаты</strong><div /><div />
-        <mark>Срок оплаты не указан</mark>
-        <strong>4.2. Стоимость</strong><div />
-        <mark>Цена может измениться</mark>
-      </div>
-      <footer>Договор поставки.pdf</footer>
-    </>;
-    case "candidate-selection": return <>
-      <b>1 из 3</b><p>владеет всеми навыками</p>
-      <div className={styles.people}>{["А", "Б", "В"].map((letter, i) =>
-        <div key={letter}><i>{letter}</i> Кандидат {letter}<strong>{3-i}/3</strong></div>)}</div>
-      <footer>SQL · Python · Power BI</footer>
-    </>;
-    case "customer-request": return <>
-      <b>300 шт.</b><p>карточки для меню</p>
-      <div className={styles.mail}>
-        <span><Image src="/img/connectors/logos/mail-pochta.webp" alt="" width={32} height={32} />Анна Лапина</span>
-        <strong>Кафе «Корица и мёд»</strong>
-        <p>Двусторонняя печать<br/>Формат А6 · Самовывоз</p>
-      </div>
-      <footer><Icon src="/img/icons/check.svg" className="size-[1.3em]"/> Сделка создана</footer>
-    </>;
-  }
-}
 
 function TypedPrompt({ text, animate }: { text: string; animate: boolean }) {
   const [length, setLength] = useState(0);
@@ -86,7 +32,8 @@ function TypedPrompt({ text, animate }: { text: string; animate: boolean }) {
     }, 29);
     return () => clearInterval(timer);
   }, [animate, text]);
-  return <p className={styles.prompt} aria-label={text}>
+  return <p className={styles.prompt}>
+    <span className="sr-only">{text}</span>
     <span aria-hidden>{animate ? text.slice(0, length) : text}{animate && length < text.length && <i />}</span>
   </p>;
 }
@@ -101,7 +48,7 @@ export default function ResultsHero() {
   const hero = useRef<HTMLElement>(null);
   const result = useRef<HTMLDialogElement>(null);
   const touch = useRef<{x:number; y:number} | null>(null);
-  const { prompt, title, icon } = slides[cycle(index)];
+  const { prompt } = slides[cycle(index)];
 
   function move(step: number) {
     setIndex(current => current + step);
@@ -207,25 +154,22 @@ export default function ResultsHero() {
                 aria-label={slide.title} aria-current={!offset ? "true" : undefined}
                 onClick={() => offset ? move(offset) : show()}>
                 <span className={styles.sheet}>
-                  <span className={styles.label}><Icon src={slide.icon} className="size-[1.4em]" />{slide.title}</span>
-                  <Output kind={slide.kind} />
+                  <span className={styles.label}>{slide.title}</span>
+                  <ResultPreview kind={slide.kind} />
                 </span>
               </button>
             );
           })}
         </div>
         <div className={styles.chat} aria-live={playing ? "off" : "polite"}>
-          <TypedPrompt key={index} text={prompt} animate={animate} />
-          <div className={styles.tools}>
-            <span><Icon src={icon} className="size-[1.3em]" />{title}</span>
-            <button type="button" onClick={show} aria-haspopup="dialog">
-              Показать результат <Icon src="/img/icons/arrow-next.svg" className="size-[17px]" />
-            </button>
-          </div>
+          <Composer preview={{
+            prompt: <TypedPrompt key={index} text={prompt} animate={animate} />,
+            showResult: show,
+          }} />
         </div>
         <div className={styles.controls}>
-          <button aria-label="Предыдущий сценарий" onClick={() => move(-1)}><Icon src="/img/icons/pagination-arrow-left.svg" className="size-[20px]" /></button>
-          <button aria-label="Следующий сценарий" onClick={() => move(1)}><Icon src="/img/icons/pagination-arrow-right.svg" className="size-[20px]" /></button>
+          <CarouselControl direction="previous" label="Предыдущий сценарий" onClick={() => move(-1)} />
+          <CarouselControl direction="next" label="Следующий сценарий" onClick={() => move(1)} />
         </div>
       </div>
       <dialog ref={result} className={styles.dialog} aria-labelledby="result-title"

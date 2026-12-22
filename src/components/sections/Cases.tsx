@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Icon } from "@/components/ui/Icon";
+import { SectionHeadingLink } from "@/components/ui/SectionHeadingLink";
 import { CaseCardLogo, cardLogoHeight } from "@/components/cases/CaseCardLogo";
 import { CaseMetricValue } from "@/components/cases/CaseMetricValue";
 import { HOME_CASES, type CaseStudy, type CaseTag } from "@/content/cases";
@@ -152,27 +153,7 @@ export function Cases({ studies = HOME_CASES }: { studies?: readonly CaseStudy[]
   return (
     <section id="cases" className="bg-bg-page py-64 md:py-80">
       <div className="container-page flex flex-col items-center gap-32 md:gap-48">
-        {/* Clients / Header Row — 1927:15615 / 1927:17418 */}
-        {/*
-          На десктопе заголовок стоит по центру всей ширины секции, поэтому
-          ссылка «Все кейсы» вынута из потока и прижата к правому краю: останься
-          она обычной колонкой ряда, её ширина сместила бы заголовок влево от
-          настоящего центра. Ниже md порядок обычный — заголовок, под ним ссылка.
-        */}
-        <div className="flex w-full flex-col items-start md:relative">
-          <h2 className="text-h3 font-medium text-text-primary md:w-full md:text-center md:text-h2">
-            Опыт клиентов
-          </h2>
-          <div className="flex pt-8 md:absolute md:top-0 md:right-0 md:pt-0">
-            <Link
-              href="/special-project/"
-              className="flex items-center justify-center gap-8 rounded-full py-12 text-body-m text-text-primary transition-colors hover:bg-neutral-100 md:px-24"
-            >
-              <span className="whitespace-nowrap">Все кейсы</span>
-              <Icon src="/img/icons/arrow-next.svg" className="size-[16px] text-icon-primary" />
-            </Link>
-          </div>
-        </div>
+        <SectionHeadingLink title="Опыт клиентов" href="/special-project/" label="Все кейсы" />
 
         {/*
           Clients / Case Study Row — 1927:15618 / 1927:17422.

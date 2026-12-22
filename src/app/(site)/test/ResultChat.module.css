@@ -1,32 +1,51 @@
 .app {
   --line: #e2e5ea;
   display: grid;
-  grid-template-columns: 46px clamp(204px, 15vw, 246px) 1fr;
+  grid-template:
+    "rail menu bar" auto
+    "rail menu body" minmax(0, 1fr) / 48px 256px minmax(0, 1fr);
   height: 100%;
   font-size: 14px;
   line-height: 1.4;
   text-align: left;
 }
 .rail, .menu, .details, .thread { display: flex; flex-direction: column; }
-.rail { background: #efefef; padding: 22px 0; align-items: center; gap: 6px; }
+.rail, .menu { border-right: 1px solid #e6e6e6; }
+.rail { grid-area: rail; background: #efefef; padding: 22px 0; align-items: center; gap: 4px; }
 .rail div { display: grid; place-items: center; width: 32px; height: 32px; }
-.rail div:nth-child(3) { background: #222; color: #fff; border-radius: 9px; }
-.rail div:nth-last-child(2) { margin-top: auto; }
-.menu { background: #fafafa; padding: 26px 14px; overflow: auto; font-size: 13px; gap: 3px; }
-.menu img { width: 113px; height: 24px; }
-.menu p, .menu a, .menu button { display: flex; align-items: center; gap: 9px; text-align: left; }
-.menu p { margin: 22px 0 6px; color: #565960; }
-.menu a, .menu button { padding: 7px 9px; border-radius: 7px; }
-.menu [aria-pressed="true"] { background: #e7e7e7; }
-.menu a:hover, .menu button:hover, .file:hover, .bar button:hover { background: #f1f2f4; }
-.workspace { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto 1fr; }
-.bar, .file, .actions, .details summary, .sources, .sources span { display: flex; align-items: center; gap: 10px; }
-.bar { padding: 14px 18px 12px 28px; }
-.bar h2 { flex: 1; font-weight: 500; font-size: 15px; }
+.rail div:nth-child(2) { background: #262727; color: #fff; border-radius: 8px; }
+.rail div:nth-child(4) { margin-top: 5px; box-shadow: 0 -1px #ccc; padding-top: 7px; height: 39px; }
+.rail div:last-child { margin-top: auto; }
+.menu { grid-area: menu; background: #fafafa; padding: 26px 8px 20px 16px; overflow: auto; overscroll-behavior: contain; }
+.menu img { width: 113px; height: 24px; margin-bottom: 12px; flex: none; }
+.menu :is(p, a, button, summary) {
+  display: flex; align-items: center; gap: 5px; text-align: left;
+  width: 100%; min-height: 33px; border-radius: 8px;
+}
+.menu :is(p, button, summary) { flex: none; }
+.menu > p, .menu > button { min-height: 40px; }
+.menu summary { cursor: pointer; list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu > details > summary { min-height: 48px; justify-content: space-between; padding-right: 11px; color: #737373; }
+.menu > details:not([open]) > summary span { transform: rotate(-90deg); }
+.menu small { display: block; color: #737373; padding-bottom: 8px; }
+.menu .space[aria-expanded="true"] { font-weight: 500; }
+.tools { border-left: 1px solid #e6e6e6; padding-left: 8px; margin-top: 4px; }
+.tools :is(button, a, summary) { padding: 5px 8px; }
+.tools summary, .tools > button:first-child { min-height: 32px; }
+.tools details:not([open]) summary, .tools [aria-current] { background: #e7e7e7; }
+.tools [aria-current] { font-size: 13px; padding-left: 28px; }
+.menu :is(a, button, summary):hover, .bar button:hover { background: #efefef; }
+.bar, .actions, .details summary, .sources, .sources span { display: flex; align-items: center; gap: 10px; }
+.bar { grid-area: bar; padding: 14px 18px 12px 28px; }
+.heading { flex: 1; }
+.toggle { display: none; }
+.bar h2 { font-weight: 500; font-size: 15px; }
 .bar h2 span { font-weight: 400; color: #646970; }
 .close { width: 34px; height: 34px; font-size: 23px; border-radius: 8px; line-height: 1; }
-.share, .file > span:last-child { font-size: 13px; padding: 6px 12px; border-radius: 7px; border: 1px solid #d9dce0; }
+.share { font-size: 13px; padding: 6px 12px; border-radius: 7px; border: 1px solid #d9dce0; }
 .body {
+  grid-area: body;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(262px, 22vw, 360px);
   align-items: start;
@@ -43,9 +62,8 @@
 .thread thead th { background: #eff4fa; font-weight: 600; }
 .thread tr[data-highlight="true"] { background: #e4f7f5; }
 .thread tr[data-highlight="true"] > * { font-weight: 600; }
-.thread :is([data-kind="offers"],[data-kind="report"]) :is(td, th:not(:first-child)) { text-align: right; }
-.file { padding: 13px 16px; border: 1px solid var(--line); border-radius: 14px; justify-content: space-between; font-size: 15px; }
-.file small { display: block; margin-top: 4px; color: #646970; font-size: 12px; }
+.thread :is([data-kind="offers"],[data-kind="report"],[data-kind="customer-request"]) :is(td, th:not(:first-child)) { text-align: right; }
+.thread [data-kind="customer-request"] td { white-space: nowrap; }
 .actions { justify-content: space-between; font-size: 13px; color: #59606a; flex-wrap: wrap; }
 .actions button:hover { text-decoration: underline; }
 .tryButton { background: #000; color: #fff; }
@@ -72,8 +90,13 @@
 .sources span { font-size: 13px; gap: 7px; }
 
 @media (max-width: 1150px) {
-  .app { grid-template-columns: 1fr; }
-  .menu, .rail { display: none; }
+  .app { grid-template: "bar" auto "body" minmax(0, 1fr) / minmax(0, 1fr); }
+  .menu, .rail, .bar h2 span { display: none; }
+  .toggle { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #565960; min-height: 28px; }
+  .toggle[aria-expanded="true"] span { transform: rotate(180deg); }
+  .app[data-menu-open="true"] .menu { display: flex; grid-area: body; padding: 16px 20px; border: 0; }
+  .app[data-menu-open="true"] .body { display: none; }
+  .menu .space, .tools :is(button, a, summary) { min-height: 42px; }
   .body { padding-left: 20px; }
 }
 @media (max-width: 850px) {
@@ -82,7 +105,6 @@
 }
 @media (max-width: 600px) {
   .bar { padding: 10px 8px 10px 16px; gap: 6px; border-bottom: 1px solid var(--line); }
-  .bar h2 span { display: none; }
   .bar .share { padding-inline: 7px; max-width: 110px; font-size: 12px; }
   .body { padding: 16px 14px calc(24px + env(safe-area-inset-bottom)); }
   .thread { gap: 15px; }
@@ -90,7 +112,6 @@
   .thread table { font-size: clamp(12px, 3.4vw, 14px); }
   .thread td, .thread th { padding: 8px 5px; overflow-wrap: anywhere; }
   .thread table[data-kind="contract"] { hyphens: auto; }
-  .file { padding: 12px; font-size: 14px; }
   .details { display: flex; align-items: stretch; }
   .actions { font-size: 12px; row-gap: 14px; }
 }

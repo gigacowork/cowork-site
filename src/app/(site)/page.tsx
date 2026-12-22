@@ -10,6 +10,7 @@ import Metrics from "@/components/sections/Metrics";
 import UnlimitedTokens from "@/components/sections/UnlimitedTokens";
 import PartOfTeam from "@/components/sections/PartOfTeam";
 import Cases from "@/components/sections/Cases";
+import Press from "@/components/sections/Press";
 import Infrastructure from "@/components/sections/Infrastructure";
 import FinalCta from "@/components/sections/FinalCta";
 
@@ -70,8 +71,9 @@ export default function Home() {
         <PartOfTeam />
       </RevealCards>
 
-      {/* 8 — Опыт клиентов */}
+      {/* 8 — Опыт клиентов и СМИ о нас */}
       <Cases />
+      <Press />
 
       {/* 9 — Безопасная российская ИИ-инфраструктура */}
       <Infrastructure />

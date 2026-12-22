@@ -1,18 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import SpecialProjectCapsule from "@/components/interactive/SpecialProjectCapsule";
-import StackingCards from "@/components/interactive/StackingCards";
-import CountUp from "@/components/interactive/CountUp";
-import RevealCards from "@/components/interactive/RevealCards";
-import TokenIllustrations from "@/components/interactive/TokenIllustrations";
-import Clients from "@/components/sections/Clients";
-import HowAgentsWork from "@/components/sections/HowAgentsWork";
-import Metrics from "@/components/sections/Metrics";
-import UnlimitedTokens from "@/components/sections/UnlimitedTokens";
-import PartOfTeam from "@/components/sections/PartOfTeam";
-import Cases from "@/components/sections/Cases";
-import Infrastructure from "@/components/sections/Infrastructure";
-import FinalCta from "@/components/sections/FinalCta";
+import TestHomeSections from "./TestHomeSections";
 import ResultsHero from "./ResultsHero";
 
 export const metadata: Metadata = {
@@ -29,14 +18,7 @@ export default function TestHome() {
     <>
       <SpecialProjectCapsule />
       <ResultsHero />
-      <Clients paddingClassName="pt-[66px] pb-48 md:pt-[95px] md:pb-64" />
-      <StackingCards><HowAgentsWork /></StackingCards>
-      <CountUp><Metrics /></CountUp>
-      <TokenIllustrations><UnlimitedTokens /></TokenIllustrations>
-      <RevealCards><PartOfTeam /></RevealCards>
-      <Cases />
-      <Infrastructure />
-      <FinalCta />
+      <TestHomeSections />
     </>
   );
 }

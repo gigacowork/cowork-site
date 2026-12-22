@@ -378,3 +378,55 @@
 @media (768px <= width < 825px) {
   .homeDemo { --home-controls-height: 194.390625px; }
 }
+
+/* Carousel only — ChatInput 2513:13995, 696 × 171. */
+.composer.preview {
+  margin: 0;
+  border: 0;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 1px #e6e6e6,
+    0 -10px 32px -6px rgb(40 59 90 / 16%),
+    0 18px 34px -8px rgb(40 59 90 / 24%),
+    var(--shadow-drop-lg);
+  letter-spacing: -.3px;
+}
+.preview .input {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 126px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px #e6e6e6;
+}
+.preview .tools, .preview .tools > span { gap: 8px; }
+.preview .tools > span:first-child { gap: 0; }
+.preview .tools > span > img { margin-inline: 8px; }
+.preview .agent {
+  margin-left: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f0f0f0;
+  color: rgb(0 0 0 / 90%);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  gap: 6px;
+}
+.preview .send {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgb(31 32 32 / 50%);
+  transition: background-color 180ms;
+}
+.preview .send:is(:hover, :focus-visible) { background: #1f2020; }
+.preview .composerFooter { justify-content: flex-end; padding: 12px 16px 13px; }
+.preview .composerFooter > span { gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; }
+@media (max-width: 767px) {
+  .preview .input { min-height: 120px; gap: 8px; }
+  .preview .composerFooter { padding-block: 8px 9px; }
+}

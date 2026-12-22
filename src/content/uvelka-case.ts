@@ -63,6 +63,7 @@ const story = {
 
 export const UVELKA_CASE: CaseStudy = {
   slug: "uvelka-recruiting",
+  seoTitle: "Увелка — автоматизация найма от отклика до оффера с GigaCowork",
   company: story.company.name,
   metric: story.metrics[0].sourceValue,
   metricCaption: story.metrics[0].label,

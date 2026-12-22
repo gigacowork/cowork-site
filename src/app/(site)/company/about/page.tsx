@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import ExpertCarousel from "@/components/interactive/ExpertCarousel";
 import Map2Gis from "@/components/interactive/Map2Gis";
@@ -320,7 +321,7 @@ export default function AboutCompanyPage() {
       </section>
 
       {/* ── GigaCowork (4229:25764 / 4280:28644) ── */}
-      <section className="w-full bg-bg-page py-64 md:py-120">
+      <section className="w-full bg-bg-page pt-64 pb-32 md:pt-120 md:pb-80">
         <div className="container-page">
           <RevealCards selector="article">
             {/*
@@ -425,6 +426,13 @@ export default function AboutCompanyPage() {
                   <p className="text-body-m text-text-secondary">{card.text}</p>
                 </article>
               ))}
+              <Link
+                href="/company/about/sout/"
+                className="text-link mx-24 inline-flex items-center justify-self-start gap-8 text-body-m md:mx-40 lg:col-start-2"
+              >
+                <span>Специальная оценка условий труда&nbsp;(СОУТ)</span>
+                <Icon src="/img/icons/arrow-next.svg" className="size-[20px]" />
+              </Link>
             </div>
           </RevealCards>
         </div>
