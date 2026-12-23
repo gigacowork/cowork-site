@@ -6,12 +6,12 @@ import Icon from "@/components/ui/Icon";
 import { resultInputs, results, type Result, type ResultKind } from "./results";
 import styles from "./ResultChat.module.css";
 
-const spaces: Record<ResultKind, { name: string; slug: string }> = {
-  offers: { name: "Закупки", slug: "procurement" },
-  report: { name: "Финансы", slug: "finance" },
-  "candidate-selection": { name: "Подбор персонала", slug: "hr-team" },
-  "customer-request": { name: "Продажи", slug: "salesforce" },
-  contract: { name: "Юридический отдел", slug: "legal-team" },
+const spaces: Record<ResultKind, string> = {
+  offers: "Закупки",
+  report: "Финансы",
+  "candidate-selection": "Подбор персонала",
+  "customer-request": "Продажи",
+  contract: "Юридический отдел",
 };
 
 function Glyph({ name }: { name: string }) {
@@ -47,7 +47,6 @@ export default function ResultChat({ slides, index, select, close }: Props) {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggle = useRef<HTMLButtonElement>(null);
-  const recent = useRef<HTMLDetailsElement>(null);
   const thread = useRef<HTMLDivElement>(null);
   const documents = useRef<HTMLElement>(null);
   const space = spaces[kind];
@@ -65,9 +64,6 @@ export default function ResultChat({ slides, index, select, close }: Props) {
     select(next);
     setMenuOpen(false);
     if (menuOpen) menuToggle.current?.focus();
-    const url = new URL(location.href);
-    url.searchParams.set("scenario", slides[next].kind);
-    history.replaceState(history.state, "", url);
   }
 
   return <article className={styles.app} data-menu-open={menuOpen}>
@@ -79,9 +75,9 @@ export default function ResultChat({ slides, index, select, close }: Props) {
       <div className={styles.heading}>
         <button ref={menuToggle} className={styles.toggle} aria-expanded={menuOpen}
           aria-controls="result-spaces" onClick={() => setMenuOpen(!menuOpen)}>
-          {space.name}<Glyph name="composer/chevron-down" />
+          {space}<Glyph name="composer/chevron-down" />
         </button>
-        <h2 id="result-title"><span>{space.name}　›　</span>{title}</h2>
+        <h2 id="result-title"><span>{space}　›　</span>{title}</h2>
       </div>
       <Share key={kind} />
       <button autoFocus onClick={close} aria-label="Закрыть результат" className={styles.close}>×</button>
@@ -89,17 +85,17 @@ export default function ResultChat({ slides, index, select, close }: Props) {
     <nav className={styles.menu} id="result-spaces" aria-label="Пространства">
       <Image src="/img/test-chat/logo.svg" alt="GigaCowork" width={113} height={24} />
       <p>Личное пространство</p>
-      <button onClick={() => { if (recent.current) recent.current.open = true; }}>Все пространства</button>
+      <Link href="/ai-platform/workspace/">Все пространства</Link>
       <details>
         <summary>Избранные<Glyph name="composer/chevron-down" /></summary>
         <small>Нет избранных пространств</small>
       </details>
-      <details ref={recent} open>
+      <details open>
         <summary>Недавние<Glyph name="composer/chevron-down" /></summary>
         {slides.map((slide, i) =>
           <div key={slide.kind}>
-            <button className={styles.space} aria-expanded={i === index} onClick={() => switchSpace(i)}>
-              {spaces[slide.kind].name}
+            <button type="button" className={styles.space} aria-expanded={i === index} onClick={() => switchSpace(i)}>
+              {spaces[slide.kind]}
             </button>
             {i === index && <div className={styles.tools}>
               <button onClick={close}><Glyph name="add-chat" />Новая задача</button>
@@ -108,7 +104,7 @@ export default function ResultChat({ slides, index, select, close }: Props) {
                 <button aria-current="page" onClick={() => showChat()}>{title}</button>
               </details>
               <Link href="/ai-platform/schedule/"><Glyph name="repeat" />Регулярные задачи</Link>
-              <Link href={`/use_cases/${space.slug}/`}><Glyph name="scenarios" />Сценарии</Link>
+              <button type="button" onClick={() => showChat()}><Glyph name="scenarios" />Сценарии</button>
               <button onClick={() => showChat(documents.current)}><Glyph name="document" />Документы</button>
               <Link href="/ai-platform/agents/"><Glyph name="agent" />Агенты</Link>
               <Link href="/ai-platform/skill/"><Glyph name="skills" />Навыки</Link>

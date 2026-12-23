@@ -168,6 +168,8 @@ const AGENT_BLOCKS = [
     title: "Быстрые команды",
     text: "Сохраните повторяющиеся действия один раз и\u00A0запускайте их одним нажатием",
     preview: "/img/platform/agent-tasks.webp",
+    // Экспорт 1336 × 960 включает внешнюю тень вокруг карточки 1176 × 800.
+    previewInsets: { top: 56, right: 80, bottom: 104, left: 80 },
   },
   {
     title: "Интеграции",

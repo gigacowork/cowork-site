@@ -23,7 +23,7 @@
   width: 100%; min-height: 33px; border-radius: 8px;
 }
 .menu :is(p, button, summary) { flex: none; }
-.menu > p, .menu > button { min-height: 40px; }
+.menu > p, .menu > a { min-height: 40px; flex: none; }
 .menu summary { cursor: pointer; list-style: none; }
 .menu summary::-webkit-details-marker { display: none; }
 .menu > details > summary { min-height: 48px; justify-content: space-between; padding-right: 11px; color: #737373; }

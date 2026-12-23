@@ -48,6 +48,7 @@ export type FeatureStackItem = {
    */
   bullets?: string[];
   preview: string;
+  previewInsets?: { top: number; right: number; bottom: number; left: number };
 };
 
 /**
@@ -80,6 +81,41 @@ const TAKEOVER = 0.45;
  */
 const SHADOW = "drop-shadow(0 12px 24px #60738f33)";
 
+/** Отсекаем поля экспорта до наложения общей тени стопки. */
+function FeaturePreview({ item, priority }: { item: FeatureStackItem; priority: boolean }) {
+  const { top, right, bottom, left } = item.previewInsets ?? { top: 0, right: 0, bottom: 0, left: 0 };
+  const frameWidth = 1176;
+  const frameHeight = 800;
+  const radius = 48;
+  const width = frameWidth + left + right;
+  const height = frameHeight + top + bottom;
+
+  return (
+    <div
+      data-preview
+      className="relative overflow-hidden drop-shadow-[0_12px_24px_#60738f33]"
+      style={{
+        aspectRatio: `${frameWidth} / ${frameHeight}`,
+        borderRadius: item.previewInsets ? `${100 * radius / frameWidth}% / ${100 * radius / frameHeight}%` : undefined,
+      }}
+    >
+      <Image
+        src={item.preview}
+        alt={`Интерфейс GigaCowork: ${item.title.toLowerCase()}`}
+        width={width}
+        height={height}
+        priority={priority}
+        className="absolute h-auto max-w-none"
+        style={{
+          width: `${100 * width / frameWidth}%`,
+          left: `${-100 * left / frameWidth}%`,
+          top: `${-100 * top / frameHeight}%`,
+        }}
+      />
+    </div>
+  );
+}
+
 export function FeatureStack({ items }: { items: FeatureStackItem[] }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -89,7 +125,7 @@ export function FeatureStack({ items }: { items: FeatureStackItem[] }) {
 
     const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-card]"));
     const texts = Array.from(root.querySelectorAll<HTMLElement>("[data-text]"));
-    const shots = cards.map((card) => card.querySelector("img"));
+    const shots = cards.map((card) => card.querySelector<HTMLElement>("[data-preview]"));
     if (cards.length < 2 || texts.length !== cards.length) return;
 
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -317,21 +353,6 @@ export function FeatureStack({ items }: { items: FeatureStackItem[] }) {
             </div>
           </div>
 
-          {/*
-            Card / Product Preview (2281:36520). В экспорте есть подложка и
-            скругление (углы вырезаны прозрачностью), а тени нет — она из
-            макета, Elevation/Drop/Lg (2888:17921).
-
-            Тень висит фильтром на самой картинке, а не box-shadow на обёртке:
-            фильтр повторяет вырезанный контур, поэтому скругление совпадает на
-            любой ширине. Обёртке пришлось бы задавать радиус числом, а он у
-            картинки меняется вместе с масштабом — 24px на 680 и вдвое меньше
-            на мобильной.
-
-            0 12px 24px — это тот же Elevation/Drop/Lg в записи для filter:
-            у drop-shadow нет spread, и радиус вдвое меньше, чем у box-shadow
-            (0 12px 48px −8px).
-          */}
           <div
             data-card
             style={
@@ -343,14 +364,7 @@ export function FeatureStack({ items }: { items: FeatureStackItem[] }) {
             }
             className="lg:sticky lg:top-[var(--top)] lg:col-start-2 lg:row-start-[var(--row)]"
           >
-            <Image
-              src={item.preview}
-              alt={`Интерфейс GigaCowork: ${item.title.toLowerCase()}`}
-              width={668}
-              height={480}
-              priority={i === 0}
-              className="h-auto w-full drop-shadow-[0_12px_24px_#60738f33]"
-            />
+            <FeaturePreview item={item} priority={i === 0} />
           </div>
         </Fragment>
       ))}
