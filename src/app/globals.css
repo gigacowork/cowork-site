@@ -945,10 +945,3 @@ input[type="checkbox"].checkbox-tick:checked {
     opacity: 0;
   }
 }
-
-/* On the Kommersant demo page, the mobile landscape header scrolls away with the page. */
-@media (max-width: 1024px) and (orientation: landscape) {
-  body:has([data-kommersant-promo]) > header {
-    position: absolute;
-  }
-}

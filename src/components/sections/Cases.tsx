@@ -153,7 +153,7 @@ export function Cases({ studies = HOME_CASES }: { studies?: readonly CaseStudy[]
   return (
     <section id="cases" className="bg-bg-page py-64 md:py-80">
       <div className="container-page flex flex-col items-center gap-32 md:gap-48">
-        <SectionHeadingLink title="Опыт клиентов" href="/special-project/" label="Все кейсы" />
+        <SectionHeadingLink title="Опыт клиентов" href="/success-stories/" label="Все кейсы" />
 
         {/*
           Clients / Case Study Row — 1927:15618 / 1927:17422.

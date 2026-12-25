@@ -99,11 +99,8 @@ export function HeroChat() {
 
     const entry: Exchange = {
       kind,
-      startedAt: Date.now(),
       phase: 0,
-      count: 0,
       complete: false,
-      articles: [],
     };
     setHistory((current) => opened ? [...current, entry] : [entry]);
     setOpened(true);
@@ -146,7 +143,7 @@ export function HeroChat() {
               <section key={exchange.kind} className={styles.exchange} aria-label={scenario.label}>
                 <Request scenario={scenario} />
                 <hr className={styles.divider} />
-                <Answer exchange={exchange} scenario={scenario} homepage />
+                <Answer exchange={exchange} scenario={scenario} />
               </section>
             );
           })}

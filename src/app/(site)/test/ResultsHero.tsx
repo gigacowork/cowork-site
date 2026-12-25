@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { HeroImage } from "@/components/ui/HeroImage";
-import { CarouselControl } from "@/components/ui/CarouselControl";
 import ResultPreview from "./ResultPreview";
 import { HERO_RESET_EVENT } from "@/lib/hero-reset";
 import { Composer } from "@/components/interactive/scenario-demo/ScenarioDemo";
@@ -166,10 +165,6 @@ export default function ResultsHero() {
             prompt: <TypedPrompt key={index} text={prompt} animate={animate} />,
             showResult: show,
           }} />
-        </div>
-        <div className={styles.controls}>
-          <CarouselControl direction="previous" label="Предыдущий сценарий" onClick={() => move(-1)} />
-          <CarouselControl direction="next" label="Следующий сценарий" onClick={() => move(1)} />
         </div>
       </div>
       <dialog ref={result} className={styles.dialog} aria-labelledby="result-title"

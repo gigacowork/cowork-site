@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useMemo, useState, type CSSProperties } from "react";
 
 import { CaseCardLogo } from "@/components/cases/CaseCardLogo";
-import { Kicker } from "@/components/ui/Kicker";
 import { asset } from "@/lib/asset";
 import { keepRussianShortWords } from "@/lib/typography";
 import type { CaseStudy } from "@/content/cases";
@@ -181,8 +180,9 @@ export function OfficeCases({ cases }: { cases: CaseStudy[] }) {
       <section id="special-project-office" className={styles.officeSection} aria-labelledby="about-project-title">
         <div className="container-page">
           <div id="about-project" className={styles.officeIntro}>
-            <Kicker className="self-start">О спецпроекте</Kicker>
-            <h2 id="about-project-title" className={styles.introTitle}>{keepRussianShortWords("Большие перемены начинаются с повседневных задач")}</h2>
+            <h2 id="about-project-title" className="max-w-[970px] text-h3 font-medium text-balance text-text-primary md:text-h2">
+              {keepRussianShortWords("Большие перемены начинаются с повседневных задач")}
+            </h2>
             <div className={styles.introCopy}>
               <p>{keepRussianShortWords("Документы, отчёты и согласования отнимают у специалистов время, которого не хватает на главное.")}</p>
               <p id="office-instruction">{keepRussianShortWords("Выберите отдел и посмотрите, как ИИ-агенты берут на себя рутинные задачи в разных отделах компаний")}</p>

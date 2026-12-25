@@ -59,7 +59,7 @@ export function SpecialProjectCapsule() {
       </p>
 
       <Button
-        href="/special-project/"
+        href="/success-stories/"
         variant="ghost"
         size="md"
         tabIndex={visible ? 0 : -1}

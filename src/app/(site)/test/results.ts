@@ -1,5 +1,14 @@
 import { homeScenarios } from "@/components/interactive/scenario-demo/home-scenarios";
 import type { Kind } from "@/components/interactive/scenario-demo/ScenarioDemo";
+import { keepCaseTextTogether, keepLegalFormWithName } from "@/lib/typography";
+
+export function formatResultText(text: string) {
+  return keepCaseTextTogether(keepLegalFormWithName(text))
+    .replace(/(^|\s)(я) /giu, "$1$2\u00a0")
+    .replace(/(\d) (?=\d{3}\b|₽|дней|дня|месяц|минут|мм|шт\.|станков)/gu, "$1\u00a0")
+    .replace(/(поставщика?|кандидата) (?=[АБВ](?!\p{L}))/giu, "$1\u00a0")
+    .replaceAll("Power BI", "Power\u00a0BI");
+}
 
 export type ResultKind = Exclude<Kind, "news">;
 
@@ -15,6 +24,7 @@ export type Result = {
   recurring?: boolean;
   answer: string;
   columns: string[];
+  compactLabels?: Record<string, string>;
   rows: string[][];
   highlight?: number;
   note: string;

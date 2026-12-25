@@ -27,16 +27,6 @@
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
-.introTitle {
-  max-width: 970px;
-  color: var(--color-text-primary);
-  font-size: var(--text-h1);
-  font-weight: var(--text-h1--font-weight);
-  line-height: var(--text-h1--line-height);
-  letter-spacing: var(--text-h1--letter-spacing);
-  text-wrap: balance;
-}
-
 .introCopy {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -685,12 +675,6 @@
 
   .officeIntro {
     gap: 18px;
-  }
-
-  .introTitle {
-    font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
-    letter-spacing: var(--text-h2--letter-spacing);
   }
 
   .introCopy {

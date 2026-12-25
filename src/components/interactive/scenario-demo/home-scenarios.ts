@@ -26,9 +26,7 @@ export const homeScenarios: Scenario[] = [
       ],
     },
   },
-  ...scenarios
-    .filter((scenario) => scenario.kind !== "news")
-    .map((scenario) => scenario.kind === "offers" ? { ...scenario, files: scenario.files.slice(0, 2) } : scenario),
+  ...scenarios,
   {
     kind: "candidate-selection",
     initialLabel: "Подбор кандидата",

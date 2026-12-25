@@ -31,6 +31,11 @@ const TUTORIALS: AcademyVideo[] = [
     description: "Как оценивать потребности, сравнивать предложения поставщиков и\u00A0вовремя планировать закупки",
     videoId: "6e3efbde-896c-4d05-b1b1-1a86ca604785",
   },
+  {
+    title: "Поиск новых клиентов",
+    description: "Как найти компании в\u00A02ГИС, собрать адреса в\u00A0Excel и\u00A0подготовить для каждой коммерческое предложение",
+    videoId: "3a9713a0-9921-412d-8d75-f1c3529245d1",
+  },
 ];
 
 const SCENARIO_GRADIENT =
@@ -70,7 +75,7 @@ function AcademyVideoCards({
 
   return (
     <>
-      <ul className={`grid lg:grid-cols-3 ${isTutorial ? "gap-16 lg:gap-24" : "gap-24"}`}>
+      <ul className={`grid ${isTutorial ? "gap-16 md:grid-cols-2 lg:gap-24" : "gap-24 lg:grid-cols-3"}`}>
         {videos.map((video) => (
           <li
             key={video.videoId}

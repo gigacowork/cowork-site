@@ -246,7 +246,7 @@ export default async function CaseStoryPage({
       <section className="relative isolate flex min-h-[539px] w-full flex-col justify-end overflow-hidden bg-bg-page pt-[120px] pb-80 md:min-h-[500px] md:pt-[160px] md:pb-[73px]">
         <Breadcrumbs
           items={[
-            { label: "Кейсы", href: "/special-project/" },
+            { label: "Кейсы", href: "/success-stories/" },
             { label: study.company },
           ]}
         />
@@ -294,7 +294,7 @@ export default async function CaseStoryPage({
 
             <div className="pt-8">
               <Button
-                href="/special-project/#special-project-cases"
+                href="/success-stories/#special-project-cases"
                 variant="secondary"
                 size="lg"
               >

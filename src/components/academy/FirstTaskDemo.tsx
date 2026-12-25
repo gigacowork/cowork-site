@@ -40,7 +40,7 @@ const demoFiles = [
 function Icon({ name, size = 16 }: { name: string; size?: number }) {
   // Иконки взяты из уже существующего интерфейсного макета GigaCowork.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={asset(`/img/kommersant-promo-v2/${name}.svg`)} width={size} height={size} alt="" />;
+  return <img src={asset(`/img/scenario-demo/${name}.svg`)} width={size} height={size} alt="" />;
 }
 
 export default function FirstTaskDemo({ compact = false, showSteps = false, stableHeight = false }: { compact?: boolean; showSteps?: boolean; stableHeight?: boolean }) {
@@ -220,7 +220,7 @@ export default function FirstTaskDemo({ compact = false, showSteps = false, stab
                         <div key={file.name} className={styles.fileCard} aria-busy={loading}>
                           <span className={styles.fileIcon}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={asset("/img/kommersant-promo-scenarios/file.svg")} width={20} height={20} alt="" />
+                            <img src={asset("/img/scenario-demo/file.svg")} width={20} height={20} alt="" />
                             {loading && <span className={styles.uploadSpinner} aria-hidden="true" />}
                           </span>
                           <span className={styles.fileText}><b>{file.name}</b><small>{loading ? "Загружаю…" : file.size}</small></span>

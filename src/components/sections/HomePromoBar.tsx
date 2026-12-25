@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/Button";
-import { AdAuditPixel } from "@/components/analytics/AdAuditPixel";
 import { AdDisclosure } from "@/components/sections/AdDisclosure";
 import { SMB_CTA_URL, SMB_RKO_URL } from "@/components/sections/SmbOfferCta";
 import { asset } from "@/lib/asset";
@@ -78,7 +77,6 @@ export function HomePromoBar({ onClose }: { onClose: () => void }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset("/img/cta/home-promo-close.svg")} alt="" />
       </button>
-      <AdAuditPixel id="15187247" />
     </aside>
   );
 }

@@ -152,7 +152,7 @@ export default function CareersPage() {
       <section aria-label="Клиенты GigaCowork" className="flex flex-col items-center pb-64">
         <ClientLogoMarquee singleRow />
         <Link
-          href="/special-project/"
+          href="/success-stories/"
           className="inline-flex items-center gap-8 rounded-full px-24 py-12 text-body-m transition-colors hover:bg-action-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           Все&nbsp;кейсы

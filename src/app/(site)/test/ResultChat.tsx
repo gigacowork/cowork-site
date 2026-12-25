@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "@/components/ui/Image";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
-import { resultInputs, results, type Result, type ResultKind } from "./results";
+import { formatResultText, resultInputs, results, type Result, type ResultKind } from "./results";
+import { MobileChat, MobileIcon } from "./MobileChat";
 import styles from "./ResultChat.module.css";
 
 const spaces: Record<ResultKind, string> = {
@@ -18,7 +19,23 @@ function Glyph({ name }: { name: string }) {
   return <Icon src={`/img/test-chat/${name}.svg`} className="size-[16px]" />;
 }
 
-function Share() {
+function DetailGroup({ title, mobile, children }: { title: ReactNode; mobile: boolean; children: ReactNode }) {
+  if (!mobile) return <section><h3>{title}</h3>{children}</section>;
+  return (
+    <details open>
+      <summary>{title}<Glyph name="collapse" /></summary>
+      {children}
+    </details>
+  );
+}
+
+function watchMobile(update: () => void) {
+  const query = window.matchMedia("(max-width: 850px)");
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
+}
+
+function Share({ mobile }: { mobile: boolean }) {
   const [state, setState] = useState("Поделиться");
   async function share() {
     const url = "https://cowork.ru/";
@@ -29,6 +46,9 @@ function Share() {
       window.prompt("Скопируйте ссылку на главную страницу GigaCowork", url);
     }
   }
+  if (mobile) return <button aria-label={state} onClick={share} onBlur={() => setState("Поделиться")} aria-live="polite">
+    <MobileIcon name={state === "Поделиться" ? "share" : "check"} />
+  </button>;
   return <button className={styles.share} onClick={share} onBlur={() => setState("Поделиться")} aria-live="polite">{state}</button>;
 }
 
@@ -42,20 +62,21 @@ type Props = {
 
 export default function ResultChat({ slides, index, select, close }: Props) {
   const { kind, title, prompt } = slides[index];
-  const { answer, columns, rows, highlight, note, filename, steps, skills, recurring } = slides[index].result ?? results[kind];
+  const result = slides[index].result ?? results[kind];
+  const { answer, columns, rows, highlight, note, filename, steps, skills, recurring } = result;
+  const mobile = useSyncExternalStore(watchMobile, () => window.matchMedia("(max-width: 850px)").matches, () => false);
   const { sources, files } = resultInputs(kind);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const thread = useRef<HTMLDivElement>(null);
-  const documents = useRef<HTMLElement>(null);
   const space = spaces[kind];
 
-  function showChat(target: HTMLElement | null = thread.current) {
+  function showChat() {
     setMenuOpen(false);
     requestAnimationFrame(() => {
       if (menuOpen) menuToggle.current?.focus();
-      target?.scrollIntoView({ block: "start" });
+      thread.current?.scrollIntoView({ block: "start" });
     });
   }
 
@@ -66,22 +87,7 @@ export default function ResultChat({ slides, index, select, close }: Props) {
     if (menuOpen) menuToggle.current?.focus();
   }
 
-  return <article className={styles.app} data-menu-open={menuOpen}>
-    <div className={styles.rail} aria-hidden="true">
-      {["panel", "home", "chart", "search", "bell"].map(name =>
-        <div key={name}><Glyph name={name} /></div>)}
-    </div>
-    <div className={styles.bar}>
-      <div className={styles.heading}>
-        <button ref={menuToggle} className={styles.toggle} aria-expanded={menuOpen}
-          aria-controls="result-spaces" onClick={() => setMenuOpen(!menuOpen)}>
-          {space}<Glyph name="composer/chevron-down" />
-        </button>
-        <h2 id="result-title"><span>{space}　›　</span>{title}</h2>
-      </div>
-      <Share key={kind} />
-      <button autoFocus onClick={close} aria-label="Закрыть результат" className={styles.close}>×</button>
-    </div>
+  const menu = (
     <nav className={styles.menu} id="result-spaces" aria-label="Пространства">
       <Image src="/img/test-chat/logo.svg" alt="GigaCowork" width={113} height={24} />
       <p>Личное пространство</p>
@@ -105,7 +111,7 @@ export default function ResultChat({ slides, index, select, close }: Props) {
               </details>
               <Link href="/ai-platform/schedule/"><Glyph name="repeat" />Регулярные задачи</Link>
               <button type="button" onClick={() => showChat()}><Glyph name="scenarios" />Сценарии</button>
-              <button onClick={() => showChat(documents.current)}><Glyph name="document" />Документы</button>
+              <Link href="/ai-platform/workspace/"><Glyph name="document" />Документы</Link>
               <Link href="/ai-platform/agents/"><Glyph name="agent" />Агенты</Link>
               <Link href="/ai-platform/skill/"><Glyph name="skills" />Навыки</Link>
               <Link href="/ai-platform/quick-commands/"><Glyph name="commands" />Команды</Link>
@@ -113,52 +119,108 @@ export default function ResultChat({ slides, index, select, close }: Props) {
           </div>)}
       </details>
     </nav>
+  );
+
+  const details = (
+    <aside className={styles.details}>
+      <details open>
+        <summary>Прогресс <span className={styles.percent}>100%</span><Glyph name="collapse" /></summary>
+        <ul>{steps.map(step => <li key={step}><i><Glyph name="check" /></i>{formatResultText(step)}</li>)}</ul>
+      </details>
+      <DetailGroup mobile={mobile} title="Навыки">
+        <div className={styles.skills}>{skills.map(skill => <span key={skill}>{formatResultText(skill)}</span>)}</div>
+      </DetailGroup>
+      <DetailGroup mobile={mobile} title="Документы">
+        <ul>
+          <li><Glyph name="file" />{formatResultText(filename)}</li>
+          {recurring && <li><Glyph name="document" />Прайс типографии.xlsx</li>}
+          {files.map(({ name }) => <li key={name}><Glyph name="document" />{formatResultText(name)}</li>)}
+        </ul>
+      </DetailGroup>
+      {sources && <DetailGroup mobile={mobile} title={<span className="flex items-center gap-1.5"><Glyph name="blocks" />Интеграции</span>}>
+        <div className={styles.sources}>{sources.map(({ name, logo }) =>
+          <span key={name}><Image src={`/img/connectors/logos/${logo}`} alt="" width={36} height={36} />{name}</span>)}</div>
+      </DetailGroup>}
+    </aside>
+  );
+
+  const table = (
+    <table aria-label={title} data-kind={kind}>
+      <thead><tr>{columns.map(label => {
+        const compact = result.compactLabels?.[label];
+        return <th scope="col" key={label} aria-label={compact ? label : undefined}>
+          {compact ? <>
+            <span className={styles.fullLabel}>{formatResultText(label)}</span>
+            <span className={styles.compactLabel}>{formatResultText(compact)}</span>
+          </> : formatResultText(label)}
+        </th>;
+      })}</tr></thead>
+      <tbody>{rows.map(([label, ...values], i) =>
+        <tr key={label} data-highlight={i === highlight}>
+          <th scope="row">{formatResultText(label)}</th>
+          {values.map((text, j) => <td key={j}>{formatResultText(text)}</td>)}
+        </tr>)}</tbody>
+    </table>
+  );
+
+  const cta = (
+    <section className={styles.cta}>
+      <h3>Готовы делегировать работу ИИ-агентам?</h3>
+      <Button href="/lead/" size="lg" className={styles.tryButton}>Попробовать</Button>
+    </section>
+  );
+
+  if (mobile) return (
+    <MobileChat
+      key={kind}
+      title={title}
+      prompt={prompt}
+      result={result}
+      menu={menu}
+      menuOpen={menuOpen}
+      toggleMenu={() => setMenuOpen(!menuOpen)}
+      share={<Share mobile />}
+      details={details}
+      table={table}
+      cta={cta}
+      slides={slides}
+      select={switchSpace}
+      close={close}
+    />
+  );
+
+  return <article className={styles.app} data-menu-open={menuOpen}>
+    <div className={styles.rail} aria-hidden="true">
+      {["panel", "home", "chart", "search", "bell"].map(name =>
+        <div key={name}><Glyph name={name} /></div>)}
+    </div>
+    <div className={styles.bar}>
+      <div className={styles.heading}>
+        <button ref={menuToggle} className={styles.toggle} aria-expanded={menuOpen}
+          aria-controls="result-spaces" onClick={() => setMenuOpen(!menuOpen)}>
+          {space}<Glyph name="composer/chevron-down" />
+        </button>
+        <h2 id="result-title"><span>{space}　›　</span>{title}</h2>
+      </div>
+      <Share key={kind} mobile={false} />
+      <button autoFocus onClick={close} aria-label="Закрыть результат" className={styles.close}>×</button>
+    </div>
+    {menu}
     <div className={styles.body} key={kind}>
       <div className={styles.thread} ref={thread}>
         <p className={styles.question}>
-          <span className="sr-only">Запрос. </span>{prompt}
+          <span className="sr-only">Запрос. </span>{formatResultText(prompt)}
         </p>
         <p className={styles.status}>
-          {recurring ? "Регулярная задача · Следующая проверка в 10:15" : "Выполнено"} · Демонстрационный пример
+          {recurring ? "Регулярная задача · Следующая проверка в\u00a010:15" : "Выполнено"} · Демонстрационный пример
         </p>
-        <p><span className="sr-only">Ответ агента. </span>{answer}</p>
-        <table aria-label={title} data-kind={kind}>
-          <thead><tr>{columns.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
-          <tbody>{rows.map(([label, ...values], i) =>
-            <tr key={label} data-highlight={i === highlight}>
-              <th scope="row">{label}</th>
-              {values.map((text, j) => <td key={j}>{text}</td>)}
-            </tr>)}</tbody>
-        </table>
-        <p>{recurring && <strong>Черновик письма · Ждёт подтверждения<br /></strong>}{note}</p>
-        <div className={styles.actions}>
-          <button onClick={close}>К другим примерам</button>
-          <Button href="/lead" size="lg" className={styles.tryButton}>Попробовать</Button>
-        </div>
+        <p><span className="sr-only">Ответ агента. </span>{formatResultText(answer)}</p>
+        {table}
+        <p>{recurring && <strong>Черновик письма · Ждёт подтверждения<br /></strong>}{formatResultText(note)}</p>
+        <button type="button" className={styles.back} onClick={close}>К другим примерам</button>
+        {cta}
       </div>
-      <aside className={styles.details}>
-        <details open>
-          <summary>Прогресс <span>100%</span><Glyph name="collapse" /></summary>
-          <ul>{steps.map(step => <li key={step}><i><Glyph name="check" /></i>{step}</li>)}</ul>
-        </details>
-        <section>
-          <h3>Навыки</h3>
-          <div className={styles.skills}>{skills.map(skill => <span key={skill}>{skill}</span>)}</div>
-        </section>
-        <section ref={documents}>
-          <h3>Документы</h3>
-          <ul>
-            <li><Glyph name="file" />{filename}</li>
-            {recurring && <li><Glyph name="document" />Прайс типографии.xlsx</li>}
-            {files.map(({ name }) => <li key={name}><Glyph name="document" />{name}</li>)}
-          </ul>
-        </section>
-        {sources && <section>
-          <h3 className="flex items-center gap-1.5"><Glyph name="blocks" />Интеграции</h3>
-          <div className={styles.sources}>{sources.map(({ name, logo }) =>
-            <span key={name}><Image src={`/img/connectors/logos/${logo}`} alt="" width={36} height={36} />{name}</span>)}</div>
-        </section>}
-      </aside>
+      {details}
     </div>
   </article>;
 }

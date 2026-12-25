@@ -1,6 +1,5 @@
 # Сборка статики Next.js и публикация на GitHub Pages.
-# Запускается на каждый push в main, вручную, каждые пять минут
-# для дайджеста и ежедневно для каталога расширений.
+# Запускается на каждый push в main, вручную и ежедневно для каталога расширений.
 #
 # Требует `output: "export"` в next.config.ts — публикуется папка out/,
 # которую создаёт только экспорт.
@@ -11,7 +10,6 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "2-59/5 * * * *"
     - cron: "4 4 * * *"
 
 permissions:
@@ -41,7 +39,6 @@ jobs:
         run: npm ci
 
       - name: Обновить каталог плагинов из GitVerse
-        if: github.event_name != 'schedule' || github.event.schedule == '4 4 * * *'
         timeout-minutes: 3
         continue-on-error: true
         run: npm run sync:catalog

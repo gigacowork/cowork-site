@@ -11,7 +11,7 @@
   isolation: isolate;
   overflow: clip;
   background: linear-gradient(#ebf7ff 0%, #fff 95%);
-  padding: var(--top) 0 16px;
+  padding: var(--top) 0 64px;
   color: var(--color-text-primary);
 }
 .backdrop {
@@ -237,16 +237,6 @@
   background: currentColor;
 }
 .hero button { cursor: pointer; }
-.controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  position: relative;
-  z-index: 5;
-  max-width: 1280px;
-  padding-inline: 40px;
-  margin: 16px auto 0;
-}
 .hero button:focus-visible { outline: 3px solid #536ee5; outline-offset: 3px; }
 .dialog {
   margin: auto; width: min(1640px, 96vw); height: min(820px, 92dvh);
@@ -266,7 +256,6 @@
 }
 @media (min-width: 768px) and (max-width: 1199px) {
   .hero h1 { font-size: 3.5vw; }
-  .controls { justify-content: center; }
 }
 @media (max-width: 767px) {
   .hero { --card-w: min(87vw, 420px); min-height: min(100svh, 900px); }
@@ -292,7 +281,8 @@
   .document > span { font-size: 3.55cqw; }
   .carousel { padding-top: calc(var(--card-w) * .67); }
   .prompt { font-size: clamp(17px, 4.65vw, 18px); line-height: 21px; padding-block: 0; }
-  .controls { justify-content: center; }
+}
+@media (max-width: 850px) {
   .dialog { width: 100vw; height: 100dvh; border-radius: 0; }
 }
 @media (max-width: 340px) {

@@ -1,29 +1,22 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import { asset } from "@/lib/asset";
-import { absoluteUrl } from "@/lib/site";
-import { SuccessStoriesRedirect } from "./SuccessStoriesRedirect";
+import { OfficeCases } from "@/components/interactive/OfficeCases";
+import { VISIBLE_CASES } from "@/content/cases";
+import { pageMetadata } from "@/lib/site";
+import { SpecialProjectHero } from "./SpecialProjectHero";
 
-export const metadata: Metadata = {
-  title: "Кейсы — спецпроект GigaCowork",
-  robots: { index: false, follow: true },
-  alternates: { canonical: absoluteUrl("/special-project/") },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Истории успеха наших клиентов — GigaCowork",
+  description:
+    "Как ИИ-агенты GigaCowork меняют российский бизнес: реальные кейсы и результаты компаний по всей стране.",
+  path: "/success-stories/",
+});
 
 export default function SuccessStoriesPage() {
   return (
-    <section className="container-page min-h-screen py-120">
-      <SuccessStoriesRedirect />
-      <noscript>
-        <meta httpEquiv="refresh" content={`0;url=${asset("/special-project/")}`} />
-      </noscript>
-      <p className="text-body-l text-text-primary">
-        Кейсы переехали в спецпроект.{" "}
-        <Link href="/special-project/" className="text-link">
-          Открыть спецпроект
-        </Link>
-      </p>
-    </section>
+    <>
+      <SpecialProjectHero />
+      <OfficeCases cases={VISIBLE_CASES} />
+    </>
   );
 }

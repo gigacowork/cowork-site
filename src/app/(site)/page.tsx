@@ -4,7 +4,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PAGE_SEO } from "@/content/seo";
 import { seoMetadata } from "@/lib/site";
 import { LegacyHomeFragmentRedirect } from "@/components/analytics/LegacyHomeFragmentRedirect";
-import NoHours from "@/components/sections/NoHours";
 import HowAgentsWork from "@/components/sections/HowAgentsWork";
 import Metrics from "@/components/sections/Metrics";
 import UnlimitedTokens from "@/components/sections/UnlimitedTokens";
@@ -14,13 +13,11 @@ import Press from "@/components/sections/Press";
 import Infrastructure from "@/components/sections/Infrastructure";
 import FinalCta from "@/components/sections/FinalCta";
 
-import HeroWithChat from "@/components/interactive/HeroWithChat";
-import HorizontalScrollCards from "@/components/interactive/HorizontalScrollCards";
+import ResultsHero from "./test/ResultsHero";
 import StackingCards from "@/components/interactive/StackingCards";
 import CountUp from "@/components/interactive/CountUp";
 import RevealCards from "@/components/interactive/RevealCards";
 import TokenIllustrations from "@/components/interactive/TokenIllustrations";
-import SpecialProjectCapsule from "@/components/interactive/SpecialProjectCapsule";
 
 /* Шапка и подвал — в src/app/layout.tsx, они общие для всех страниц. */
 
@@ -35,18 +32,11 @@ export default function Home() {
     <>
       <LegacyHomeFragmentRedirect />
       <JsonLd data={PAGE_SEO.home.jsonLd!} />
-      <SpecialProjectCapsule />
 
-      {/* 2 — Hero + анимированный чат */}
-      <HeroWithChat />
-
-      {/* 3 — «Не тратьте часы…» со скролл-джекингом карточек */}
-      <HorizontalScrollCards>
-        <NoHours />
-      </HorizontalScrollCards>
+      <ResultsHero />
 
       {/* 4 — Логотипы клиентов */}
-      <Clients paddingClassName="pt-32 pb-48 md:pt-40 md:pb-64" />
+      <Clients paddingClassName="pt-[66px] pb-48 md:pt-[95px] md:pb-64" />
 
       {/* 5 — «Как работают ИИ-агенты» со stacking-скроллом */}
       <StackingCards>
@@ -54,7 +44,7 @@ export default function Home() {
       </StackingCards>
 
       {/* 6 — Метрики с counter-анимацией */}
-      <CountUp>
+      <CountUp className="md:max-[1080px]:[&_ul]:flex-col md:max-[1080px]:[&_ul]:items-center">
         <Metrics />
       </CountUp>
 

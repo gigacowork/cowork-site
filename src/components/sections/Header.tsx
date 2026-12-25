@@ -108,7 +108,7 @@ const NAV_ITEMS: NavItem[] = [
     label: "Центр знаний",
     children: [
       { label: "Академия", href: "/ai-academy" },
-      { label: "Кейсы", href: "/special-project/" },
+      { label: "Кейсы", href: "/success-stories/" },
       { label: "Медиа", href: "/media" },
     ],
   },
@@ -201,14 +201,14 @@ export function Header() {
   const [openMobile, setOpenMobile] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
-  const testHome = trimSlash(pathname) === "/test";
+  const page = trimSlash(pathname);
+  const testHome = page === "/test";
   const showHomePromo =
     promoVisible &&
-    (trimSlash(pathname) === "/" ||
-      testHome ||
-      pathname === "/ai-for-smb" ||
-      pathname.startsWith("/ai-for-smb/") ||
-      trimSlash(pathname) === "/ai-academy/course-smb");
+    (testHome ||
+      page === "/ai-academy/course-smb" ||
+      (matchesRoute(page, "/ai-for-smb") &&
+        !SMB_USE_CASES.some(({ slug }) => page === smbUseCasePath(slug))));
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -275,7 +275,7 @@ export function Header() {
     };
   }, []);
 
-  const surface = scrolled || menuOpen || pathname.startsWith("/special-project");
+  const surface = scrolled || menuOpen;
 
   return (
     /*
