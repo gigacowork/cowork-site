@@ -12,6 +12,12 @@ export function formatResultText(text: string) {
 
 export type ResultKind = Exclude<Kind, "news">;
 
+export const orderRuns = [15, 14, 13, 12, 11, 10, 9, 8].map(hour => ({
+  label: `Сегодня в ${hour}:00`,
+  hour,
+  status: "success",
+}));
+
 export function resultInputs(kind: ResultKind) {
   const { files, connection } = homeScenarios.find(item => item.kind === kind)!;
   const sources = kind === "report"
@@ -80,7 +86,7 @@ export const results: Record<ResultKind, Result> = {
   },
   "customer-request": {
     recurring: true,
-    answer: "В 10:00 проверил почту. За последние 15 минут пришёл один новый заказ от кофейни «Кофе на Парковой». Проверил, что в amoCRM такой сделки ещё нет, и создал её на 16 300 ₽. Рассчитал стоимость по прайсу типографии.",
+    answer: `В ${orderRuns[0].hour}:00 проверил почту. За последний час пришёл один новый заказ от кофейни «Кофе на Парковой». Проверил, что в amoCRM такой сделки ещё нет, и создал её на 16 300 ₽. Рассчитал стоимость по прайсу типографии.`,
     columns: ["Заказ", "Расчёт", "Сумма"],
     rows: [
       ["Круглые наклейки, 50 мм", "1 000 × 11 ₽", "11 000 ₽"],

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "@/components/ui/Image";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
-import { formatResultText, resultInputs, results, type Result, type ResultKind } from "./results";
+import { formatResultText, orderRuns, resultInputs, results, type Result, type ResultKind } from "./results";
 import { MobileChat, MobileIcon } from "./MobileChat";
 import styles from "./ResultChat.module.css";
 
@@ -17,6 +17,41 @@ const spaces: Record<ResultKind, string> = {
 
 function Glyph({ name }: { name: string }) {
   return <Icon src={`/img/test-chat/${name}.svg`} className="size-[16px]" />;
+}
+
+function RunHistory({ seen, markSeen }: { seen: number[]; markSeen: (index: number) => void }) {
+  const [expanded, setExpanded] = useState<number | null>(null);
+  return (
+    <details open className={styles.history}>
+      <summary>История запусков<Glyph name="collapse" /></summary>
+      <div className={styles.runs}>
+        {orderRuns.map(({ label, status }, index) => {
+          const open = expanded === index;
+          const success = status === "success";
+          return (
+            <div key={label}>
+              <button type="button" aria-expanded={open} data-selected={(expanded ?? 0) === index}
+                onClick={() => {
+                  setExpanded(open ? null : index);
+                  if (!seen.includes(index)) markSeen(index);
+                }}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" strokeLinecap="round"
+                  strokeLinejoin="round" aria-hidden="true">
+                  {success
+                    ? <path d="M1.25 8L5.5 12.25L14.75 3" stroke="#191919" strokeWidth="1.1" />
+                    : <g stroke="#e14140"><circle cx="8" cy="8" r="6.5" /><path d="M3.5 3.5l9 9" /></g>}
+                </svg>
+                {label}
+                <span className="sr-only">{success ? "Выполнено" : "Отменено"}</span>
+                {!seen.includes(index) && <span className={styles.newRun}>Новое</span>}
+              </button>
+              {open && <p>{success ? "Почта проверена. Черновик ответа готов." : "Запуск отменён. Почту не проверяли."}</p>}
+            </div>
+          );
+        })}
+      </div>
+    </details>
+  );
 }
 
 function DetailGroup({ title, mobile, children }: { title: ReactNode; mobile: boolean; children: ReactNode }) {
@@ -68,6 +103,7 @@ export default function ResultChat({ slides, index, select, close }: Props) {
   const { sources, files } = resultInputs(kind);
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [seenRuns, setSeenRuns] = useState([0]);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const thread = useRef<HTMLDivElement>(null);
   const space = spaces[kind];
@@ -123,6 +159,7 @@ export default function ResultChat({ slides, index, select, close }: Props) {
 
   const details = (
     <aside className={styles.details}>
+      {recurring && <RunHistory seen={seenRuns} markSeen={i => setSeenRuns(seen => [...seen, i])} />}
       <details open>
         <summary>Прогресс <span className={styles.percent}>100%</span><Glyph name="collapse" /></summary>
         <ul>{steps.map(step => <li key={step}><i><Glyph name="check" /></i>{formatResultText(step)}</li>)}</ul>
@@ -212,7 +249,7 @@ export default function ResultChat({ slides, index, select, close }: Props) {
           <span className="sr-only">Запрос. </span>{formatResultText(prompt)}
         </p>
         <p className={styles.status}>
-          {recurring ? "Регулярная задача · Следующая проверка в\u00a010:15" : "Выполнено"} · Демонстрационный пример
+          {recurring ? `Регулярная задача · Следующая проверка в\u00a0${orderRuns[0].hour + 1}:00` : "Выполнено"} · Демонстрационный пример
         </p>
         <p><span className="sr-only">Ответ агента. </span>{formatResultText(answer)}</p>
         {table}

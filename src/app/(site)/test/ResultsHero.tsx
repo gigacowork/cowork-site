@@ -89,6 +89,53 @@ export default function ResultsHero() {
   }, [playing, index]);
 
   useEffect(() => {
+    const element = hero.current;
+    if (!element || opened) return;
+
+    let distance = 0;
+    let lastWheel = 0;
+    let lastDelta = 0;
+    let movedAt: number | null = null;
+    function onWheel(event: WheelEvent) {
+      const { deltaMode, deltaX, deltaY, timeStamp } = event;
+      if (event.ctrlKey || event.metaKey || !deltaX) return;
+
+      // Give slow swipes more time to accumulate before the first card change.
+      const paused = timeStamp - lastWheel > (movedAt === null ? 220 : 140);
+      const horizontal = Math.abs(deltaX) > Math.abs(deltaY) * 1.15;
+      if (!horizontal) {
+        // Absorb rounding noise at the end of a horizontal swipe.
+        if (!paused && movedAt !== null && Math.abs(deltaY) <= 2 && event.cancelable) event.preventDefault();
+        return;
+      }
+      if (event.cancelable) event.preventDefault();
+
+      const unit = deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+        : deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerWidth : 1;
+      const dx = deltaX * unit;
+      // A second flick can reverse or accelerate before momentum has stopped.
+      const accelerated = movedAt !== null && timeStamp - movedAt > 80
+        && Math.abs(dx) >= Math.max(6, Math.abs(lastDelta) * 1.6);
+      if (paused || dx * lastDelta < 0 || accelerated) {
+        distance = 0;
+        movedAt = null;
+      }
+      lastWheel = timeStamp;
+      lastDelta = dx;
+      if (movedAt !== null) return;
+
+      distance += dx;
+      if (Math.abs(distance) >= 20) {
+        move(Math.sign(distance));
+        movedAt = timeStamp;
+      }
+    }
+
+    element.addEventListener("wheel", onWheel, { passive: false });
+    return () => element.removeEventListener("wheel", onWheel);
+  }, [opened]);
+
+  useEffect(() => {
     const kind = new URLSearchParams(location.search).get("scenario");
     const selected = slides.findIndex(slide => slide.kind === kind);
     if (selected >= 0) {

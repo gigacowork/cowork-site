@@ -81,7 +81,7 @@ export default function ResultPreview({ kind }: { kind: ResultKind }) {
           ))}
           <span className={styles.schedule}>
             <Icon src="/img/test-chat/repeat.svg" className="size-[1.2em]" />
-            Каждые 15 минут
+            Каждый час
           </span>
         </span>
       );
