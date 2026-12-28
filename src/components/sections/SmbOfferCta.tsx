@@ -1,4 +1,6 @@
 import { Button } from "@/components/ui/Button";
+import { AdAuditPixel } from "@/components/analytics/AdAuditPixel";
+import { AdDisclosure } from "@/components/sections/AdDisclosure";
 import { HeroImage } from "@/components/ui/HeroImage";
 import { asset } from "@/lib/asset";
 
@@ -13,8 +15,10 @@ export function SmbOfferCta() {
     <section
       id="final-cta"
       aria-labelledby="final-cta-title"
+      data-erid="2RanynwEaZS"
       className="relative isolate w-full overflow-hidden bg-[linear-gradient(233.27deg,#f0f8ff_20.714%,#f7f7f8_94.867%)] px-24 py-32 md:px-80 md:py-160"
     >
+      <AdDisclosure erid="2RanynwEaZS" className="right-16 top-16 md:right-24 md:top-24" />
       <HeroImage
         desktop="/img/cta/cta-mmb-bg.png"
         mobile="/img/cta/cta-mmb-bg-mob.png"
@@ -48,6 +52,7 @@ export function SmbOfferCta() {
           Оставить заявку
         </Button>
       </div>
+      <AdAuditPixel id="15187247" />
     </section>
   );
 }

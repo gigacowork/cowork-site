@@ -239,6 +239,13 @@ export const PARTNER_LOGOS: ClientLogo[] = [
     height: 32,
     sizeClassName: "h-[32px] w-auto",
   },
+  {
+    name: "DCLogic",
+    src: "/img/partners/logos/dclogic.svg",
+    width: 3455,
+    height: 817,
+    sizeClassName: "h-[26px] w-auto brightness-0 opacity-90",
+  },
 ];
 
 function LogoItem({
